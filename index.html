@@ -1895,6 +1895,12 @@
         <p class="footer-address">경기도 광명시 도덕로 56, 중앙하이츠상가동 3층 304호 · 운영 시간 10:00 ~ 20:00</p>
       </div>
       <div class="footer-right">
+        <div class="visitor-counter" data-visitor-counter data-site-key="imap" aria-label="방문자 수">
+          <span class="visitor-dot" aria-hidden="true"></span>
+          <span class="visitor-item">오늘 <strong data-vc-today>–</strong></span>
+          <span class="visitor-sep" aria-hidden="true">·</span>
+          <span class="visitor-item">전체 <strong data-vc-total>–</strong></span>
+        </div>
         <button type="button" class="staff-only-btn" id="staffOnlyBtn" title="Staff Only 통합 관리자 허브 접속">
           <span>🔒</span>
           <span>Staff Only</span>
@@ -1929,6 +1935,7 @@
   <!-- Supabase JS Client (CDN) -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="script.js?v=phase3_admin_20261115"></script>
+  <script src="visitor-counter.js?v=1"></script>
 </body>
 
 </html>

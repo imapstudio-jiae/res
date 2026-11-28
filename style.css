@@ -2355,7 +2355,56 @@ button {
 .footer-right {
   display: flex;
   align-items: center;
-  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px 14px;
+}
+
+/* Visitor Counter (오늘 · 전체) */
+.visitor-counter {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 13px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-full);
+  background: rgba(46, 64, 87, 0.45);
+  font-family: var(--font-ko);
+  font-size: 13px;
+  line-height: 1.25;
+  color: var(--text-body);
+  white-space: nowrap;
+}
+
+.visitor-counter.is-ready {
+  display: inline-flex;
+}
+
+.visitor-counter.is-hidden {
+  display: none !important;
+}
+
+.visitor-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mint-point);
+  box-shadow: 0 0 0 3px rgba(94, 234, 212, 0.16);
+  flex-shrink: 0;
+}
+
+.visitor-item strong {
+  font-family: var(--font-en);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-title);
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.visitor-sep {
+  color: var(--text-dim);
+  margin: 0 2px;
 }
 
 .staff-only-btn {
