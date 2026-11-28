@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/insight",
+      "destination": "https://music-and-insight.vercel.app"
+    },
+    {
+      "source": "/insight/:path*",
+      "destination": "https://music-and-insight.vercel.app/:path*"
+    }
+  ]
+}

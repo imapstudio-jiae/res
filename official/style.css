@@ -205,14 +205,31 @@ button {
   font-size: 13px;
   font-weight: 500;
   color: var(--text-body);
-  padding: 0 15px;
+  padding: 0 13px;
   height: 100%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   transition: background-color var(--transition), color var(--transition);
   white-space: nowrap;
+  text-decoration: none;
   border-right: 1px solid rgba(148, 173, 199, 0.08);
+}
+
+.nav-tab-insight {
+  color: var(--amber-point);
+  font-weight: 600;
+}
+
+.nav-tab-insight:hover {
+  color: var(--amber-point);
+  background-color: var(--amber-bg-hover);
+}
+
+.drawer-tab-insight {
+  text-decoration: none;
+  color: var(--amber-point);
+  font-weight: 600;
 }
 
 .nav-tab:last-child {
