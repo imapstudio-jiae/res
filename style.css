@@ -667,10 +667,16 @@ button {
 }
 
 .hero-slogan {
-  font-size: clamp(0.95rem, 1.5vw, 1.08rem);
+  /* 화면 폭에 따라 부드럽게 커지는 크기 (모바일 ~0.95rem, PC 1.08rem 고정) */
+  font-size: clamp(0.95rem, 0.72rem + 1.1vw, 1.08rem);
   font-weight: 400;
   color: var(--text-body);
   letter-spacing: -0.01em;
+  /* 마지막 글자(‘곳’)만 아랫줄로 떨어지지 않도록 줄 길이를 균형 있게 나눔 */
+  text-wrap: balance;
+  /* 한글 단어 중간에서 끊기지 않도록(‘서/사가’) 띄어쓰기 기준으로만 줄바꿈 */
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 /* Horizontal 2-Column Board */
