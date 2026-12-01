@@ -47,7 +47,7 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=phase3_admin_20261115">
+  <link rel="stylesheet" href="style.css?v=flyer_20261201">
 </head>
 
 <body class="studio-body">
@@ -407,6 +407,38 @@
             초등 고학년·중고등학생부터 성인 입문자까지 개별 목표에 맞춘 1:1 및 2:1·3:1 맞춤 레슨과, 함께 호흡을 맞추는 밴드·앙상블 커뮤니티를 운영합니다.
           </p>
         </header>
+
+        <!-- ── 레슨생 모집 팜플렛 (2026) ── -->
+        <div class="block-section">
+          <div class="flyer-panel">
+            <button type="button" class="flyer-thumb" data-flyer-open data-flyer-source="programs"
+              aria-label="2026 레슨생 모집 팜플렛 크게 보기">
+              <img src="images/imap-recruit-flyer-2026-thumb.jpg"
+                alt="IMAP Studio 2026 레슨생 모집 팜플렛 — 연습이 작품이 되고, 시간이 서사가 되는 곳" loading="lazy">
+              <span class="flyer-thumb-zoom">⤢ 크게 보기</span>
+            </button>
+
+            <div class="flyer-copy">
+              <span class="card-label">Lesson Flyer · 2026</span>
+              <h2 class="flyer-title">2026 레슨생 모집 팜플렛</h2>
+              <p class="flyer-desc">
+                모집 대상과 수업 형태, IMAP만의 세 가지 프로그램, 4단계 성장 사이클, 강사 소개까지 한 장에 담았습니다.
+                상담 전에 편하게 살펴보세요.
+              </p>
+              <ul class="flyer-points">
+                <li>초등학생부터 성인까지 — 입문 · 취미 · 심화 모두 환영</li>
+                <li>1:1 맞춤 레슨 · 2:1~3:1 소그룹 · 학생 밴드 · 성인 앙상블</li>
+                <li>A4 한 장 · 인쇄해서 가져오셔도 좋습니다</li>
+              </ul>
+              <div class="flyer-actions">
+                <button type="button" class="flyer-btn-primary" data-flyer-open data-flyer-source="programs">⤢ 팜플렛
+                  크게 보기</button>
+                <a class="flyer-btn-outline" href="files/imap-recruit-flyer-2026-A4.pdf"
+                  download="IMAP-STUDIO-레슨팜플렛-2026.pdf" data-flyer-pdf>PDF 저장 (A4)</a>
+              </div>
+            </div>
+          </div>
+        </div>
 
         <!-- 1:1 & Small Group Lessons -->
         <div class="block-section">
@@ -813,6 +845,31 @@
           </div>
         </div>
 
+
+        <!-- ── 한눈에 보는 레슨 팜플렛 ── -->
+        <div class="block-section">
+          <div class="flyer-banner">
+            <button type="button" class="flyer-banner-thumb" data-flyer-open data-flyer-source="booking"
+              aria-label="2026 레슨생 모집 팜플렛 크게 보기">
+              <img src="images/imap-recruit-flyer-2026-thumb.jpg"
+                alt="IMAP Studio 2026 레슨생 모집 팜플렛 표지" loading="lazy">
+            </button>
+
+            <div class="flyer-banner-text">
+              <span class="card-label">Lesson Flyer</span>
+              <h2 class="flyer-banner-title">한눈에 보는 레슨 팜플렛</h2>
+              <p class="flyer-banner-desc">
+                방문 상담 전에 모집 대상과 수업 형태, 4단계 성장 사이클을 먼저 확인해 보세요.
+              </p>
+            </div>
+
+            <div class="flyer-banner-actions">
+              <button type="button" class="flyer-btn-primary" data-flyer-open data-flyer-source="booking">⤢ 크게 보기</button>
+              <a class="flyer-btn-outline" href="files/imap-recruit-flyer-2026-A4.pdf"
+                download="IMAP-STUDIO-레슨팜플렛-2026.pdf" data-flyer-pdf>PDF 저장</a>
+            </div>
+          </div>
+        </div>
         <!-- Live Booking Widget Area (Phase 2 Integrated) -->
         <div class="block-section" id="bookingWidgetPlaceholder">
           <div class="booking-widget-card">
@@ -1913,6 +1970,36 @@
     </div>
   </footer>
 
+
+  <!-- Recruit Flyer Lightbox Modal (2026 레슨생 모집 팜플렛 크게 보기) -->
+  <div id="flyerModal" class="flyer-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="flyerModalTitle"
+    aria-hidden="true">
+    <div class="flyer-modal-card">
+      <div class="flyer-modal-head">
+        <div class="flyer-modal-head-text">
+          <span class="flyer-modal-eyebrow">IMAP STUDIO · Lesson Recruit</span>
+          <strong class="flyer-modal-title" id="flyerModalTitle">2026 레슨생 모집 팜플렛</strong>
+        </div>
+        <button type="button" class="flyer-modal-close" data-flyer-close aria-label="팜플렛 닫기">✕</button>
+      </div>
+
+      <div class="flyer-modal-body">
+        <div class="flyer-modal-skeleton" id="flyerModalSkeleton">팜플렛을 불러오는 중…</div>
+        <img id="flyerModalImage" data-src="images/imap-recruit-flyer-2026-web.jpg" data-loaded="0" width="1400"
+          height="1981"
+          alt="IMAP Studio 2026 레슨생 모집 팜플렛 전체 — 모집 대상, 수업 형태, IMAP만의 세 가지, 4단계 성장 사이클, 강사 소개">
+      </div>
+
+      <div class="flyer-modal-foot">
+        <a class="flyer-btn-primary" href="files/imap-recruit-flyer-2026-A4.pdf"
+          download="IMAP-STUDIO-레슨팜플렛-2026.pdf" data-flyer-pdf>PDF 저장 (A4)</a>
+        <a class="flyer-btn-outline" href="images/imap-recruit-flyer-2026.png" target="_blank"
+          rel="noopener noreferrer">원본 크게 열기 ↗</a>
+        <button type="button" class="flyer-btn-outline" data-flyer-close>닫기</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Staff Only Security Login Modal -->
   <div id="staffModal" class="staff-modal-overlay" style="display: none;">
     <div class="staff-modal-card">
@@ -1937,7 +2024,7 @@
 
   <!-- Supabase JS Client (CDN) -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="script.js?v=phase3_admin_20261115"></script>
+  <script src="script.js?v=flyer_20261201"></script>
 </body>
 
 </html>

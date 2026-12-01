@@ -2543,3 +2543,88 @@ document.addEventListener('DOMContentLoaded', async () => {
   syncFullScoreLinks();
   window.addEventListener('resize', syncFullScoreLinks);
 });
+
+// ──────────────────────────────────────────────────────────────────────────
+// Recruit Flyer Lightbox (2026 레슨생 모집 팜플렛 크게 보기)
+// ──────────────────────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  const modal = document.getElementById('flyerModal');
+  if (!modal) return;
+
+  const image = document.getElementById('flyerModalImage');
+  const skeleton = document.getElementById('flyerModalSkeleton');
+  const closeTargets = modal.querySelectorAll('[data-flyer-close]');
+  const closeBtn = modal.querySelector('.flyer-modal-close');
+  const modalBody = modal.querySelector('.flyer-modal-body');
+  let lastFocused = null;
+
+  function sendFlyerEvent(name, params) {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', name, params || {});
+    }
+  }
+
+  function loadFlyerImage() {
+    if (!image || image.getAttribute('data-loaded') === '1') return;
+    const src = image.getAttribute('data-src');
+    if (!src) return;
+
+    image.addEventListener('load', () => {
+      image.setAttribute('data-loaded', '1');
+      if (skeleton) skeleton.style.display = 'none';
+    }, { once: true });
+
+    image.addEventListener('error', () => {
+      if (skeleton) {
+        skeleton.style.display = 'flex';
+        skeleton.textContent = '팜플렛 이미지를 불러오지 못했습니다. 아래 PDF 저장을 이용해 주세요.';
+      }
+    }, { once: true });
+
+    image.setAttribute('src', src);
+  }
+
+  function openFlyer(trigger) {
+    lastFocused = trigger || document.activeElement;
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('flyer-modal-open');
+    if (modalBody) modalBody.scrollTop = 0;
+    loadFlyerImage();
+    window.setTimeout(() => {
+      if (closeBtn) closeBtn.focus();
+    }, 60);
+    sendFlyerEvent('flyer_open', {
+      source: (trigger && trigger.getAttribute('data-flyer-source')) || 'site'
+    });
+  }
+
+  function closeFlyer() {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('flyer-modal-open');
+    if (lastFocused && typeof lastFocused.focus === 'function') {
+      lastFocused.focus();
+    }
+  }
+
+  document.querySelectorAll('[data-flyer-open]').forEach((trigger) => {
+    trigger.addEventListener('click', () => openFlyer(trigger));
+  });
+
+  closeTargets.forEach((el) => el.addEventListener('click', closeFlyer));
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeFlyer();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('open')) closeFlyer();
+  });
+
+  document.querySelectorAll('[data-flyer-pdf]').forEach((link) => {
+    link.addEventListener('click', () => {
+      sendFlyerEvent('flyer_pdf_download', { file: 'imap-recruit-flyer-2026-A4.pdf' });
+    });
+  });
+});
