@@ -232,11 +232,13 @@
   <script>
     (function () {
       var box = document.getElementById('posterLightbox');
-      var opener = document.querySelector('[data-lightbox-open]');
-      if (opener && box) {
-        opener.addEventListener('click', function () {
-          box.classList.add('open');
-          document.body.style.overflow = 'hidden';
+      var openers = document.querySelectorAll('[data-lightbox-open]');
+      if (openers.length && box) {
+        openers.forEach(function (opener) {
+          opener.addEventListener('click', function () {
+            box.classList.add('open');
+            document.body.style.overflow = 'hidden';
+          });
         });
         box.addEventListener('click', function (e) {
           if (e.target === box || e.target.hasAttribute('data-lightbox-close')) {
@@ -257,7 +259,8 @@
         btn.addEventListener('click', function () {
           var url = btn.getAttribute('data-copy-link') || location.href;
           var done = function () {
-            var note = btn.parentElement.querySelector('.copy-note');
+            var note = (btn.parentElement && btn.parentElement.querySelector('.copy-note'))
+              || document.querySelector('.copy-note');
             if (note) {
               note.textContent = '링크를 복사했어요. 카톡에 붙여넣으세요!';
               setTimeout(function () { note.textContent = ''; }, 4000);
