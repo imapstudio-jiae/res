@@ -106,6 +106,8 @@
     rel="stylesheet">
 
   <link rel="stylesheet" href="style.css?v=flyer_20261201">
+  <!-- 공지사항 게시판 (목록 전용 스타일) -->
+  <link rel="stylesheet" href="/notice.css?v=notice_20261202">
 </head>
 
 <body class="studio-body">
@@ -134,6 +136,7 @@
         <button type="button" class="nav-tab" data-goto="production">Production &amp; JI.Stage</button>
         <button type="button" class="nav-tab" data-goto="directors">Directors</button>
         <button type="button" class="nav-tab" data-goto="booking">Booking &amp; Contact</button>
+        <a href="/notice/" class="nav-tab nav-tab-notice">Notice</a>
         <a href="/insight" class="nav-tab nav-tab-insight">Music &amp; Insight</a>
       </nav>
     </div>
@@ -142,7 +145,7 @@
     <div class="mobile-quick-bar" aria-label="모바일 핵심 메뉴">
       <nav class="mobile-quick-links" aria-label="핵심 메뉴">
         <button type="button" class="mobile-quick-tab" data-goto="programs">Programs</button>
-        <button type="button" class="mobile-quick-tab" data-goto="directors">Directors</button>
+        <a href="/notice/" class="mobile-quick-tab mobile-quick-notice">Notice</a>
         <button type="button" class="mobile-quick-tab" data-goto="booking">Booking</button>
         <a href="/insight" class="mobile-quick-tab mobile-quick-insight">Insight</a>
       </nav>
@@ -163,6 +166,7 @@
         <button type="button" class="drawer-tab" data-goto="production">Production &amp; JI.Stage</button>
         <button type="button" class="drawer-tab" data-goto="directors">Directors</button>
         <button type="button" class="drawer-tab" data-goto="booking">Booking &amp; Contact</button>
+        <a href="/notice/" class="drawer-tab drawer-tab-notice">Notice ↗</a>
         <a href="/insight" class="drawer-tab drawer-tab-insight">Music &amp; Insight ↗</a>
       </div>
     </div>
@@ -178,6 +182,16 @@
          ────────────────────────────────────────────────────────────────── -->
     <section class="page-view active" id="view-home" data-view="home">
       <div class="view-container">
+
+        <!-- 12월 공지 바로가기 배너 (첫 화면에서 바로 보이도록 히어로 위에 배치) -->
+        <div class="nb-banner" role="navigation" aria-label="12월 공지 바로가기">
+          <span class="nb-banner-label"><span aria-hidden="true">📢</span> 12월 공지</span>
+          <span class="nb-banner-chips">
+            <a class="nb-chip" href="/notice/2026-12-house-concert/">하우스 콘서트 <em>12.12</em></a>
+            <a class="nb-chip" href="/notice/2026-12-christmas-party/">크리스마스 파티 <em>12.25</em></a>
+          </span>
+          <a class="nb-banner-all" href="/notice/">전체 보기 →</a>
+        </div>
 
         <!-- Centered Hero Header with Signwall Photo -->
         <div class="home-hero-center home-hero-banner">
@@ -330,46 +344,42 @@
 
         </div>
 
-        <!-- Studio News · December Notices (Static HTML for SEO) -->
-        <section class="home-extra-section home-notice-section" aria-labelledby="decemberNoticeTitle">
-          <div class="home-extra-header">
-            <span class="eyebrow">Studio News · December 2026</span>
-            <h2 class="home-extra-title" id="decemberNoticeTitle">스튜디오 소식 · 12월 공지사항</h2>
+        <!-- Studio News · Notice Board (Static HTML for SEO) -->
+        <section class="home-extra-section home-notice-section" id="notices" aria-labelledby="decemberNoticeTitle">
+          <div class="home-extra-header nb-head">
+            <div>
+              <span class="eyebrow">Studio News · Notice</span>
+              <h2 class="home-extra-title" id="decemberNoticeTitle">스튜디오 소식 · 공지사항</h2>
+            </div>
+            <a class="nb-all-link" href="/notice/">공지사항 전체 보기 →</a>
           </div>
 
-          <div class="notice-card-grid">
-            <article class="slate-card notice-card">
-              <div class="notice-card-top">
-                <span class="notice-badge">House Concert</span>
-                <span class="notice-date">2026.12.12 (토)</span>
-              </div>
-              <h3 class="notice-card-title">12월 하우스 콘서트</h3>
-              <p class="notice-card-desc">
-                <strong>2026년 12월 12일(토) 오후 3시 30분</strong> · 성인 수강생 참여 소규모 연주회
-              </p>
-            </article>
+          <div class="nb-board">
+            <a class="nb-row" href="/notice/2026-12-house-concert/">
+              <span class="nb-date">
+                <span class="nb-date-day">12.12</span>
+                <span class="nb-date-dow">토</span>
+              </span>
+              <span class="nb-main">
+                <span class="nb-tags"><span class="nb-tag nb-tag-stage">공연 소식</span></span>
+                <span class="nb-title">12월 하우스 콘서트 안내 · 팜플렛</span>
+                <span class="nb-summary">12월 12일(토) 오후 3시 30분, 성인 수강생들이 함께하는 작은 연주회 — 연주 순서와 팜플렛</span>
+              </span>
+              <span class="nb-arrow" aria-hidden="true">→</span>
+            </a>
 
-            <article class="slate-card-steel notice-card">
-              <div class="notice-card-top">
-                <span class="notice-badge">Year-End Stage</span>
-                <span class="notice-date">2026.12.25 (금)</span>
-              </div>
-              <h3 class="notice-card-title">크리스마스 파티 &amp; 작은 무대</h3>
-              <p class="notice-card-desc">
-                <strong>2026년 12월 25일(금) 오후 2시</strong> · 편하게 즐기는 연말 자율 참여 파티
-              </p>
-            </article>
-
-            <article class="slate-card notice-card">
-              <div class="notice-card-top">
-                <span class="notice-badge">Winter Break</span>
-                <span class="notice-date">2026.12.28 ~ 2027.01.03</span>
-              </div>
-              <h3 class="notice-card-title">겨울방학 휴강 안내</h3>
-              <p class="notice-card-desc">
-                <strong>2026년 12월 28일(월) ~ 2027년 1월 3일(일)</strong> (5주차 휴강 기간)
-              </p>
-            </article>
+            <a class="nb-row" href="/notice/2026-12-christmas-party/">
+              <span class="nb-date">
+                <span class="nb-date-day">12.25</span>
+                <span class="nb-date-dow">금</span>
+              </span>
+              <span class="nb-main">
+                <span class="nb-tags"><span class="nb-tag nb-tag-party">스튜디오 행사</span></span>
+                <span class="nb-title">크리스마스 파티 안내</span>
+                <span class="nb-summary">12월 25일(금) 오후 2시, 진명교회에서 함께하는 연말 파티 — 종교와 상관없이 누구나, 자율 참여</span>
+              </span>
+              <span class="nb-arrow" aria-hidden="true">→</span>
+            </a>
           </div>
         </section>
 
