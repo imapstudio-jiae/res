@@ -38,6 +38,64 @@
   <meta name="twitter:description" content="Inwoong Music Adventure Playground. 음악 레슨, 음원·영상 제작 및 문화 기획이 함께하는 크리에이티브 스튜디오입니다.">
   <meta name="twitter:image" content="https://imap.jistage.kr/images/hero-signwall.jpg">
 
+  <!-- Schema.org FAQPage Structured Data (SEO) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "악기를 한 번도 다뤄보지 않은 왕초보나 초등학생, 직장인도 배울 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네, 가능합니다. 초등학생부터 성인·시니어까지 연령과 목표에 맞춰 1:1 맞춤 레슨과 소그룹 합주 수업을 진행합니다. (클래식기타, 통기타, 일렉기타, 베이스기타, 드럼)"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "개인 악기가 아직 없는데 레슨을 받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네, 레슨 시 스튜디오에 비치된 악기를 자유롭게 사용하실 수 있습니다. 첫 악기 구매를 고민하시는 분께는 체형과 취향에 맞는 입문용 악기 선택도 함께 도와드립니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "레슨 진도와 성장 기록은 어떻게 관리되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "수강생 전용 성장 일지 앱 'Music & Insight'를 통해 매주 연습 포인트와 피드백을 기록해 드리며, 곡 완성 시 연주 영상 촬영도 함께 진행합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "배운 곡을 발표해 볼 수 있는 무대나 합주 수업도 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네, 두 달 주기의 하우스 콘서트와 토요 합주·앙상블 프로그램, 봄·가을 야외 피크닉 등을 통해 함께 연주하는 즐거움을 경험하실 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "상담이나 1회 체험 레슨은 어떻게 예약하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "홈페이지 'Booking & Contact' 또는 전화·문자(010-6247-3363)로 편하신 시간대를 남겨 주시면 맞춤 상담 일정을 잡아드립니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "스튜디오 위치와 오시는 길은 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "경기도 광명시 도덕로 56, 중앙하이츠상가동 3층 304호에 위치해 있습니다. (지하철 7호선 철산역 인근, 광명시 하안·철산·광명동 접근 편리)"
+          }
+        }
+      ]
+    }
+  </script>
+
   <!-- Fonts: Pretendard + Plus Jakarta Sans + Cormorant Garamond -->
   <link rel="stylesheet" as="style" crossorigin
     href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
@@ -78,9 +136,17 @@
         <button type="button" class="nav-tab" data-goto="booking">Booking &amp; Contact</button>
         <a href="/insight" class="nav-tab nav-tab-insight">Music &amp; Insight</a>
       </nav>
+    </div>
 
-      <!-- Mobile Hamburger Button -->
-      <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="메뉴 열기/닫기" aria-expanded="false">
+    <!-- Mobile Quick Bar (4 Core Links + Full Menu Hamburger in One Line) -->
+    <div class="mobile-quick-bar" aria-label="모바일 핵심 메뉴">
+      <nav class="mobile-quick-links" aria-label="핵심 메뉴">
+        <button type="button" class="mobile-quick-tab" data-goto="programs">Programs</button>
+        <button type="button" class="mobile-quick-tab" data-goto="directors">Directors</button>
+        <button type="button" class="mobile-quick-tab" data-goto="booking">Booking</button>
+        <a href="/insight" class="mobile-quick-tab mobile-quick-insight">Insight</a>
+      </nav>
+      <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="전체 메뉴 열기/닫기" aria-expanded="false">
         <span></span>
         <span></span>
         <span></span>
@@ -263,6 +329,125 @@
           </div>
 
         </div>
+
+        <!-- Studio News · December Notices (Static HTML for SEO) -->
+        <section class="home-extra-section home-notice-section" aria-labelledby="decemberNoticeTitle">
+          <div class="home-extra-header">
+            <span class="eyebrow">Studio News · December 2026</span>
+            <h2 class="home-extra-title" id="decemberNoticeTitle">스튜디오 소식 · 12월 공지사항</h2>
+          </div>
+
+          <div class="notice-card-grid">
+            <article class="slate-card notice-card">
+              <div class="notice-card-top">
+                <span class="notice-badge">House Concert</span>
+                <span class="notice-date">2026.12.12 (토)</span>
+              </div>
+              <h3 class="notice-card-title">12월 하우스 콘서트</h3>
+              <p class="notice-card-desc">
+                <strong>2026년 12월 12일(토) 오후 3시 30분</strong> · 성인 수강생 참여 소규모 연주회
+              </p>
+            </article>
+
+            <article class="slate-card-steel notice-card">
+              <div class="notice-card-top">
+                <span class="notice-badge">Year-End Stage</span>
+                <span class="notice-date">2026.12.25 (금)</span>
+              </div>
+              <h3 class="notice-card-title">크리스마스 파티 &amp; 작은 무대</h3>
+              <p class="notice-card-desc">
+                <strong>2026년 12월 25일(금) 오후 2시</strong> · 편하게 즐기는 연말 자율 참여 파티
+              </p>
+            </article>
+
+            <article class="slate-card notice-card">
+              <div class="notice-card-top">
+                <span class="notice-badge">Winter Break</span>
+                <span class="notice-date">2026.12.28 ~ 2027.01.03</span>
+              </div>
+              <h3 class="notice-card-title">겨울방학 휴강 안내</h3>
+              <p class="notice-card-desc">
+                <strong>2026년 12월 28일(월) ~ 2027년 1월 3일(일)</strong> (5주차 휴강 기간)
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Frequently Asked Questions (Static HTML Accordion for SEO) -->
+        <section class="home-extra-section home-faq-section" aria-labelledby="homeFaqTitle">
+          <div class="home-extra-header">
+            <span class="eyebrow">Frequently Asked Questions</span>
+            <h2 class="home-extra-title" id="homeFaqTitle">자주 묻는 질문 (Q&amp;A)</h2>
+          </div>
+
+          <div class="faq-accordion-list">
+            <details class="faq-item" open>
+              <summary class="faq-question">
+                <span class="faq-q-badge">Q1</span>
+                <span class="faq-q-text">악기를 한 번도 다뤄보지 않은 왕초보나 초등학생, 직장인도 배울 수 있나요?</span>
+                <span class="faq-chevron" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-answer">
+                <p>네, 가능합니다. 초등학생부터 성인·시니어까지 연령과 목표에 맞춰 1:1 맞춤 레슨과 소그룹 합주 수업을 진행합니다. (클래식기타, 통기타, 일렉기타, 베이스기타, 드럼)</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                <span class="faq-q-badge">Q2</span>
+                <span class="faq-q-text">개인 악기가 아직 없는데 레슨을 받을 수 있나요?</span>
+                <span class="faq-chevron" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-answer">
+                <p>네, 레슨 시 스튜디오에 비치된 악기를 자유롭게 사용하실 수 있습니다. 첫 악기 구매를 고민하시는 분께는 체형과 취향에 맞는 입문용 악기 선택도 함께 도와드립니다.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                <span class="faq-q-badge">Q3</span>
+                <span class="faq-q-text">레슨 진도와 성장 기록은 어떻게 관리되나요?</span>
+                <span class="faq-chevron" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-answer">
+                <p>수강생 전용 성장 일지 앱 'Music &amp; Insight'를 통해 매주 연습 포인트와 피드백을 기록해 드리며, 곡 완성 시 연주 영상 촬영도 함께 진행합니다.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                <span class="faq-q-badge">Q4</span>
+                <span class="faq-q-text">배운 곡을 발표해 볼 수 있는 무대나 합주 수업도 있나요?</span>
+                <span class="faq-chevron" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-answer">
+                <p>네, 두 달 주기의 하우스 콘서트와 토요 합주·앙상블 프로그램, 봄·가을 야외 피크닉 등을 통해 함께 연주하는 즐거움을 경험하실 수 있습니다.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                <span class="faq-q-badge">Q5</span>
+                <span class="faq-q-text">상담이나 1회 체험 레슨은 어떻게 예약하나요?</span>
+                <span class="faq-chevron" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-answer">
+                <p>홈페이지 'Booking &amp; Contact' 또는 전화·문자(010-6247-3363)로 편하신 시간대를 남겨 주시면 맞춤 상담 일정을 잡아드립니다.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                <span class="faq-q-badge">Q6</span>
+                <span class="faq-q-text">스튜디오 위치와 오시는 길은 어떻게 되나요?</span>
+                <span class="faq-chevron" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-answer">
+                <p>경기도 광명시 도덕로 56, 중앙하이츠상가동 3층 304호에 위치해 있습니다. (지하철 7호선 철산역 인근, 광명시 하안·철산·광명동 접근 편리)</p>
+              </div>
+            </details>
+          </div>
+        </section>
 
       </div>
     </section>

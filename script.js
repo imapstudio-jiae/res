@@ -364,6 +364,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const views = document.querySelectorAll('.page-view');
   const navTabs = document.querySelectorAll('.nav-tab[data-goto]');
   const drawerTabs = document.querySelectorAll('.drawer-tab[data-goto]');
+  const mobileQuickTabs = document.querySelectorAll('.mobile-quick-tab[data-goto]');
   const gotoTriggers = document.querySelectorAll('[data-goto]');
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
   const mobileDrawer = document.getElementById('mobileDrawer');
@@ -417,6 +418,9 @@ document.addEventListener('DOMContentLoaded', async () => {
       tab.classList.toggle('active', tab.getAttribute('data-goto') === targetId);
     });
     drawerTabs.forEach(tab => {
+      tab.classList.toggle('active', tab.getAttribute('data-goto') === targetId);
+    });
+    mobileQuickTabs.forEach(tab => {
       tab.classList.toggle('active', tab.getAttribute('data-goto') === targetId);
     });
 
