@@ -736,6 +736,21 @@ body.notice-body a {
   font-weight: 700;
 }
 
+/* 안내 표 안의 전화번호 (번호가 두 개일 때 한 줄에 하나씩) */
+.notice-info-row dd .info-phone {
+  display: block;
+  white-space: nowrap;
+  font-size: 15px;
+  line-height: 1.75;
+  letter-spacing: 0.01em;
+}
+
+.notice-info-row dd .info-phone a {
+  color: #FFFFFF;
+  font-weight: 700;
+  border-bottom: 1px solid rgba(250, 204, 21, 0.55);
+}
+
 /* 본문 */
 .notice-body-copy {
   font-size: 15px;
@@ -1288,5 +1303,315 @@ body.notice-body a {
 
   .notice-pager-spacer {
     display: none;
+  }
+}
+
+/* ==========================================================================
+   참석 여부 알려주기 (RSVP) — 크리스마스 파티 공지
+   다크 네이비 · 골드 톤 유지, 노안 배려로 글씨 진하고 버튼 크게
+   ========================================================================== */
+.rsvp-card {
+  position: relative;
+  margin: 28px 0 32px;
+  padding: 24px 22px 22px;
+  border-radius: 18px;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(250, 204, 21, 0.10), rgba(250, 204, 21, 0) 58%),
+    linear-gradient(165deg, #2C3E54 0%, #1E2B3A 100%);
+  border: 1px solid rgba(250, 204, 21, 0.38);
+  box-shadow: 0 20px 44px -30px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.rsvp-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, var(--nb-amber), var(--nb-mint));
+}
+
+.rsvp-eyebrow {
+  margin: 0 0 6px;
+  font-family: var(--nb-font-en);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.10em;
+  color: var(--nb-amber);
+}
+
+.rsvp-title {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.rsvp-lead {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: #CBD9E6;
+  word-break: keep-all;
+}
+
+.rsvp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.rsvp-label {
+  display: block;
+  margin: 0 0 8px;
+  padding: 0;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #FFE873;
+  letter-spacing: -0.01em;
+}
+
+.rsvp-input {
+  width: 100%;
+  min-height: 54px;
+  padding: 0 16px;
+  font-family: var(--nb-font-ko);
+  font-size: 17px;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: #182330;
+  border: 2px solid var(--nb-line-strong);
+  border-radius: 12px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.rsvp-input::placeholder {
+  color: #8699AD;
+  font-weight: 500;
+}
+
+.rsvp-input:focus {
+  outline: none;
+  border-color: var(--nb-amber);
+  box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.18);
+}
+
+.rsvp-choice {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.rsvp-choice-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.rsvp-opt {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 82px;
+  padding: 12px 10px;
+  font-family: var(--nb-font-ko);
+  border: 2px solid var(--nb-line-strong);
+  border-radius: 14px;
+  background: #1B2737;
+  color: #E7EEF5;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.rsvp-opt:hover {
+  border-color: #B9C9D9;
+  background: #223046;
+}
+
+.rsvp-opt-icon {
+  font-size: 21px;
+  line-height: 1;
+}
+
+.rsvp-opt-text {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.rsvp-opt[aria-checked="true"]::after {
+  content: "✓";
+  position: absolute;
+  top: 7px;
+  right: 10px;
+  font-size: 13px;
+  font-weight: 900;
+  opacity: 0.9;
+}
+
+.rsvp-opt.is-yes[aria-checked="true"] {
+  background: rgba(94, 234, 212, 0.16);
+  border-color: var(--nb-mint);
+  color: #EAFFF9;
+  box-shadow: 0 0 0 4px rgba(94, 234, 212, 0.12);
+}
+
+.rsvp-opt.is-no[aria-checked="true"] {
+  background: rgba(250, 204, 21, 0.14);
+  border-color: var(--nb-amber);
+  color: #FFF6D8;
+  box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.10);
+}
+
+.rsvp-submit {
+  min-height: 58px;
+  width: 100%;
+  margin-top: 2px;
+  font-family: var(--nb-font-ko);
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  color: #10161F;
+  background: var(--nb-amber);
+  border: 0;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.rsvp-submit:hover {
+  background: #FFE873;
+}
+
+.rsvp-submit:active {
+  transform: translateY(1px);
+}
+
+.rsvp-submit:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
+
+.rsvp-status {
+  margin: 0;
+  min-height: 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: #C7F5E9;
+  word-break: keep-all;
+}
+
+.rsvp-status.is-error {
+  color: #FFC6BC;
+}
+
+.rsvp-status:empty {
+  display: none;
+}
+
+.rsvp-hint {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #9DB0C4;
+  word-break: keep-all;
+}
+
+.rsvp-card [hidden] {
+  display: none !important;
+}
+
+/* 응답을 마치면 인사말은 접어 둡니다 */
+.rsvp-card.is-done .rsvp-lead {
+  display: none;
+}
+
+.rsvp-done {
+  margin-top: 18px;
+  padding: 20px 18px;
+  text-align: center;
+  border-radius: 14px;
+  background: rgba(94, 234, 212, 0.10);
+  border: 1px solid rgba(94, 234, 212, 0.42);
+}
+
+.rsvp-done-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: #C9FFF2;
+}
+
+.rsvp-done-line {
+  margin: 8px 0 0;
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.rsvp-done-sub {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: #A9C6C0;
+  word-break: keep-all;
+}
+
+.rsvp-again {
+  margin-top: 14px;
+  padding: 10px 18px;
+  font-family: var(--nb-font-ko);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--nb-text);
+  background: transparent;
+  border: 1px solid var(--nb-line-strong);
+  border-radius: 9999px;
+  cursor: pointer;
+}
+
+.rsvp-again:hover {
+  border-color: #FFFFFF;
+  background: rgba(148, 173, 199, 0.12);
+}
+
+@media (min-width: 721px) {
+  /* 넓은 화면에서 입력 칸이 지나치게 늘어나지 않게 */
+  .rsvp-form > .rsvp-field,
+  .rsvp-form > .rsvp-choice,
+  .rsvp-form > .rsvp-submit {
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 720px) {
+  .rsvp-card {
+    margin: 24px 0 28px;
+    padding: 20px 16px 18px;
+    border-radius: 16px;
+  }
+
+  .rsvp-title {
+    font-size: 18.5px;
+  }
+
+  .rsvp-opt {
+    min-height: 78px;
+  }
+
+  .rsvp-opt-text {
+    font-size: 15.5px;
+  }
+
+  .rsvp-submit {
+    min-height: 56px;
+    font-size: 17px;
   }
 }
