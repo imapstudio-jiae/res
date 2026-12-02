@@ -897,6 +897,31 @@ body.notice-body a {
   padding: 0;
 }
 
+/* 글 제목 바로 아래에 놓는 첫 화면 팜플렛 */
+.notice-body-top {
+  margin: 0 0 26px;
+}
+
+.poster-fig-top {
+  margin-top: 0;
+}
+
+/* 글 제목 아래에 놓는 「초대의 글」 이미지 (버튼 없는 정적 이미지) */
+.invitation-fig {
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.invitation-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--nb-line-strong);
+  border-radius: 12px;
+  background: rgba(24, 35, 48, 0.55);
+}
+
 .poster-frame {
   display: block;
   width: 100%;

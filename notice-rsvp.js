@@ -170,7 +170,7 @@
       })
       .catch(function (err) {
         console.warn('[RSVP] 저장 실패:', err);
-        setStatus('지금은 응답을 보내지 못했어요. 잠시 뒤 다시 시도하시거나 010-6247-3363으로 알려 주세요.', true);
+        setStatus('지금은 응답을 보내지 못했어요. 잠시 뒤 다시 시도하시거나 스튜디오 홈페이지의 문의하기(예약/문의)로 알려 주세요.', true);
       })
       .then(function () {
         busy = false;
