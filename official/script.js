@@ -83,13 +83,34 @@ const DEFAULT_MEMOS = [
 
 const DEFAULT_EMAIL_CONFIG = {
   enabled: true,
-  recipientEmail: 'jeje1120@nate.com',
-  provider: 'gas',
+  recipientEmail: 'jeje423914@gmail.com',
+  provider: 'formsubmit',
   gasWebhookUrl: '',
   emailjsServiceId: '',
   emailjsTemplateId: '',
   emailjsPublicKey: ''
 };
+
+// 예전 기본값(수신: 네이트 · GAS · 웹훅 없음)은 실제 설정이 아니므로 새 기본값으로 넘긴다.
+const LEGACY_EMAIL_RECIPIENT = 'jeje1120@nate.com';
+
+function normalizeEmailConfig(saved) {
+  const merged = { ...DEFAULT_EMAIL_CONFIG, ...(saved && typeof saved === 'object' ? saved : {}) };
+  const recipient = String(merged.recipientEmail || '').trim();
+  const provider = String(merged.provider || '').trim();
+  const gasUsable = provider === 'gas' && !!String(merged.gasWebhookUrl || '').trim();
+
+  // 수신 주소가 비었거나, 웹훅 없는 GAS와 함께 남은 예전 기본 주소(nate.com)면 새 기본 주소로 넘긴다.
+  merged.recipientEmail = (!recipient || (!gasUsable && recipient === LEGACY_EMAIL_RECIPIENT))
+    ? DEFAULT_EMAIL_CONFIG.recipientEmail
+    : recipient;
+  // 발송 방식이 비었거나, 웹훅 URL 없이 GAS로만 남아 있으면 FormSubmit으로 넘긴다.
+  merged.provider = (!provider || (provider === 'gas' && !gasUsable))
+    ? DEFAULT_EMAIL_CONFIG.provider
+    : provider;
+  merged.enabled = merged.enabled !== false;
+  return merged;
+}
 
 const TIME_SLOTS_30 = [
   '10:00', '10:30', '11:00', '11:30',
@@ -211,9 +232,7 @@ function loadOpsLocalData() {
   }
 
   const savedEmailCfg = readLocal(STORAGE_KEYS.EMAIL_CONFIG, null);
-  _cache.emailConfig = savedEmailCfg && typeof savedEmailCfg === 'object'
-    ? { ...DEFAULT_EMAIL_CONFIG, ...savedEmailCfg }
-    : { ...DEFAULT_EMAIL_CONFIG };
+  _cache.emailConfig = normalizeEmailConfig(savedEmailCfg);
 
   const savedEmailLogs = readLocal(STORAGE_KEYS.EMAIL_LOGS, null);
   _cache.emailLogs = Array.isArray(savedEmailLogs) ? savedEmailLogs : [];
@@ -1091,9 +1110,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   function renderEmailConfigForm() {
     const cfg = _cache.emailConfig || DEFAULT_EMAIL_CONFIG;
     if (emailEl.enabled) emailEl.enabled.checked = cfg.enabled !== false;
-    if (emailEl.recipient) emailEl.recipient.value = cfg.recipientEmail || 'jeje1120@nate.com';
+    if (emailEl.recipient) emailEl.recipient.value = cfg.recipientEmail || DEFAULT_EMAIL_CONFIG.recipientEmail;
     if (emailEl.provider) {
-      emailEl.provider.value = cfg.provider || 'gas';
+      emailEl.provider.value = cfg.provider || DEFAULT_EMAIL_CONFIG.provider;
       toggleProviderFields(emailEl.provider.value);
     }
     if (emailEl.gasWebhookUrl) emailEl.gasWebhookUrl.value = cfg.gasWebhookUrl || '';
@@ -1105,8 +1124,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   function readEmailConfigFromForm() {
     const cfg = {
       enabled: emailEl.enabled ? emailEl.enabled.checked : true,
-      recipientEmail: emailEl.recipient ? emailEl.recipient.value.trim() || 'jeje1120@nate.com' : 'jeje1120@nate.com',
-      provider: emailEl.provider ? emailEl.provider.value : 'gas',
+      recipientEmail: emailEl.recipient ? emailEl.recipient.value.trim() || DEFAULT_EMAIL_CONFIG.recipientEmail : DEFAULT_EMAIL_CONFIG.recipientEmail,
+      provider: emailEl.provider ? emailEl.provider.value || DEFAULT_EMAIL_CONFIG.provider : DEFAULT_EMAIL_CONFIG.provider,
       gasWebhookUrl: emailEl.gasWebhookUrl ? emailEl.gasWebhookUrl.value.trim() : '',
       emailjsServiceId: emailEl.emailjsServiceId ? emailEl.emailjsServiceId.value.trim() : '',
       emailjsTemplateId: emailEl.emailjsTemplateId ? emailEl.emailjsTemplateId.value.trim() : '',
@@ -1149,7 +1168,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   async function sendBookingNotificationEmail(booking, isTest = false) {
     const cfg = isTest
       ? readEmailConfigFromForm()
-      : (_cache.emailConfig || readLocal(STORAGE_KEYS.EMAIL_CONFIG, DEFAULT_EMAIL_CONFIG));
+      : normalizeEmailConfig(_cache.emailConfig || readLocal(STORAGE_KEYS.EMAIL_CONFIG, DEFAULT_EMAIL_CONFIG));
     const nowTime = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
 
     if (!isTest && !cfg.enabled) {
