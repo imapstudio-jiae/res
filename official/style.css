@@ -2521,6 +2521,11 @@ button {
   color: var(--text-muted);
 }
 
+.footer-copy a {
+  color: inherit;
+  border-bottom: 1px solid var(--border-strong);
+}
+
 .footer-address {
   font-size: 12px;
   color: var(--text-dim);
