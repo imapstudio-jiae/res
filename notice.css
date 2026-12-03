@@ -1640,3 +1640,138 @@ body.notice-body a {
     font-size: 17px;
   }
 }
+
+/* ==========================================================================
+   소리샘 회원분들의 노래 영상 모음 — 영상 링크 목록
+   다크 네이비 · 골드 톤 유지, 노안 배려로 제목 굵고 크게
+   ========================================================================== */
+.nb-tag-video {
+  color: #C3DCF6;
+  background: rgba(120, 170, 230, 0.14);
+  border-color: rgba(140, 180, 235, 0.42);
+}
+
+.video-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 4px 0 10px;
+}
+
+.video-card {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 20px;
+  background: rgba(24, 35, 48, 0.46);
+  border: 1px solid var(--nb-line);
+  border-radius: 12px;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.video-card:hover,
+.video-card:focus-visible {
+  border-color: rgba(250, 204, 21, 0.48);
+  background: rgba(43, 62, 85, 0.72);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.video-play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(250, 204, 21, 0.14);
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  color: #FFE873;
+  font-size: 11px;
+  line-height: 1;
+  padding-left: 1px;
+}
+
+.video-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.video-title {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  word-break: keep-all;
+}
+
+.video-title em {
+  font-style: normal;
+  font-weight: 500;
+  color: var(--nb-muted);
+  font-size: 15px;
+}
+
+.video-perf {
+  font-size: 13px;
+  color: #C7D6E4;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.video-perf .dot {
+  opacity: 0.55;
+  padding: 0 2px;
+}
+
+.video-cta {
+  font-family: var(--nb-font-ko);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--nb-amber);
+  white-space: nowrap;
+}
+
+.video-note {
+  margin: 0 0 4px;
+  font-size: 12.5px;
+  color: var(--nb-dim);
+  line-height: 1.7;
+}
+
+@media (max-width: 720px) {
+  .video-card {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 12px;
+    padding: 13px 15px;
+  }
+
+  .video-play {
+    align-self: start;
+    width: 30px;
+    height: 30px;
+    margin-top: 2px;
+    font-size: 10px;
+  }
+
+  .video-title {
+    font-size: 15.5px;
+  }
+
+  .video-title em {
+    font-size: 14px;
+  }
+
+  .video-perf {
+    font-size: 12.5px;
+  }
+
+  .video-cta {
+    grid-column: 2 / -1;
+    font-size: 12px;
+  }
+}
