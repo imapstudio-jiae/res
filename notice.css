@@ -1,27 +1,28 @@
 /* ==========================================================================
    IMAP STUDIO — 공지사항 게시판 (목록 · 상세)
-   기존 style.css의 톤앤매너(딥 슬레이트 블루 + 앰버 포인트)만 이어받은 독립 스타일.
+   기존 style.css의 톤앤매너(슬레이트 블루 + 앰버 포인트)만 이어받은 독립 스타일.
+   style.css와 같이 색조는 그대로 두고 배경·카드 명도를 한두 톤 올린 팔레트.
    메인 페이지의 게시판 목록은 .nb-* 클래스만 사용해 기존 디자인과 충돌하지 않는다.
    ========================================================================== */
 
 :root {
-  --nb-bg-deep: #1E2B3A;
-  --nb-bg-alt: #243344;
-  --nb-nav: #182330;
-  --nb-card: #2C3E54;
-  --nb-card-soft: #26374B;
-  --nb-line: rgba(148, 173, 199, 0.20);
-  --nb-line-strong: rgba(148, 173, 199, 0.34);
-  --nb-text: #DCE4EC;
+  --nb-bg-deep: #2F4359;
+  --nb-bg-alt: #364C64;
+  --nb-nav: #27394F;
+  --nb-card: #3D5673;
+  --nb-card-soft: #35506C;
+  --nb-line: rgba(168, 193, 217, 0.22);
+  --nb-line-strong: rgba(168, 193, 217, 0.38);
+  --nb-text: #E3EBF3;
   --nb-title: #FFFFFF;
-  --nb-muted: #A9BCCE;
-  --nb-dim: #8CA0B5;
-  --nb-amber: #FACC15;
-  --nb-mint: #5EEAD4;
-  --nb-violet: #B6A2FF;
-  --nb-amber-soft: rgba(250, 204, 21, 0.13);
-  --nb-mint-soft: rgba(94, 234, 212, 0.13);
-  --nb-violet-soft: rgba(182, 162, 255, 0.14);
+  --nb-muted: #CBD9E6;
+  --nb-dim: #BFCFDD;
+  --nb-amber: #FFD84A;
+  --nb-mint: #8CF3E0;
+  --nb-violet: #C9B8FF;
+  --nb-amber-soft: rgba(255, 216, 74, 0.13);
+  --nb-mint-soft: rgba(140, 243, 224, 0.13);
+  --nb-violet-soft: rgba(201, 184, 255, 0.14);
   --nb-font-ko: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --nb-font-en: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --nb-radius: 14px;
@@ -37,8 +38,8 @@
   flex-wrap: wrap;
   margin: 0 0 16px;
   padding: 10px 15px;
-  background: rgba(24, 35, 48, 0.72);
-  border: 1px solid rgba(250, 204, 21, 0.30);
+  background: rgba(35, 49, 67, 0.72);
+  border: 1px solid rgba(255, 216, 74, 0.30);
   border-radius: 12px;
 }
 
@@ -69,7 +70,7 @@
   gap: 5px;
   padding: 5px 12px;
   border-radius: 9999px;
-  background: rgba(92, 116, 142, 0.22);
+  background: rgba(110, 137, 165, 0.22);
   border: 1px solid var(--nb-line);
   font-family: var(--nb-font-ko);
   font-size: 12.5px;
@@ -90,7 +91,7 @@
 .nb-chip:hover,
 .nb-chip:focus-visible {
   background: var(--nb-amber-soft);
-  border-color: rgba(250, 204, 21, 0.55);
+  border-color: rgba(255, 216, 74, 0.55);
   color: #FFFFFF;
   outline: none;
 }
@@ -191,7 +192,7 @@
   font-weight: 600;
   color: var(--nb-amber);
   padding: 6px 12px;
-  border: 1px solid rgba(250, 204, 21, 0.42);
+  border: 1px solid rgba(255, 216, 74, 0.42);
   border-radius: 9999px;
   white-space: nowrap;
   transition: background-color 0.2s ease, color 0.2s ease;
@@ -207,7 +208,7 @@
 .nb-board {
   display: flex;
   flex-direction: column;
-  background: rgba(24, 35, 48, 0.34);
+  background: rgba(35, 49, 67, 0.34);
   border: 1px solid var(--nb-line);
   border-radius: var(--nb-radius);
   overflow: hidden;
@@ -231,12 +232,12 @@
 
 .nb-row:hover,
 .nb-row:focus-visible {
-  background: rgba(92, 116, 142, 0.20);
+  background: rgba(110, 137, 165, 0.20);
   outline: none;
 }
 
 .nb-row:focus-visible {
-  box-shadow: inset 0 0 0 2px rgba(250, 204, 21, 0.55);
+  box-shadow: inset 0 0 0 2px rgba(255, 216, 74, 0.55);
 }
 
 .nb-date {
@@ -248,7 +249,7 @@
   padding: 8px 4px;
   border: 1px solid var(--nb-line-strong);
   border-radius: 10px;
-  background: rgba(30, 43, 58, 0.55);
+  background: rgba(44, 60, 80, 0.55);
 }
 
 .nb-date-day {
@@ -296,7 +297,7 @@
 .nb-tag-stage {
   color: #FFE873;
   background: var(--nb-amber-soft);
-  border-color: rgba(250, 204, 21, 0.40);
+  border-color: rgba(255, 216, 74, 0.40);
 }
 
 .nb-tag-party {
@@ -313,7 +314,7 @@
 
 .nb-tag-muted {
   color: var(--nb-muted);
-  background: rgba(92, 116, 142, 0.22);
+  background: rgba(110, 137, 165, 0.22);
   border-color: var(--nb-line);
 }
 
@@ -420,7 +421,7 @@ body.notice-body a {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(24, 35, 48, 0.96);
+  background: rgba(39, 57, 79, 0.94);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--nb-line);
 }
@@ -474,7 +475,7 @@ body.notice-body a {
 
 .notice-nav-link:hover,
 .notice-nav-link:focus-visible {
-  background: rgba(92, 116, 142, 0.26);
+  background: rgba(110, 137, 165, 0.26);
   border-color: var(--nb-line);
   color: #FFFFFF;
   outline: none;
@@ -548,8 +549,8 @@ body.notice-body a {
 
 .notice-item:hover,
 .notice-item:focus-visible {
-  border-color: rgba(250, 204, 21, 0.45);
-  background: #2B3E55;
+  border-color: rgba(255, 216, 74, 0.45);
+  background: #3F5A76;
   transform: translateY(-2px);
   outline: none;
 }
@@ -558,7 +559,7 @@ body.notice-body a {
   width: 116px;
   border-radius: 10px;
   overflow: hidden;
-  background: rgba(24, 35, 48, 0.5);
+  background: rgba(35, 49, 67, 0.5);
   border: 1px solid var(--nb-line);
   aspect-ratio: 3 / 4;
 }
@@ -578,7 +579,7 @@ body.notice-body a {
   font-family: var(--nb-font-en);
   font-size: 26px;
   color: var(--nb-muted);
-  background: linear-gradient(160deg, #31465E, #253547);
+  background: linear-gradient(160deg, #44607D, #33495F);
 }
 
 .notice-item-body {
@@ -652,7 +653,7 @@ body.notice-body a {
   border: 1px solid var(--nb-line);
   border-radius: 18px;
   padding: 40px 42px 44px;
-  box-shadow: 0 18px 44px rgba(8, 15, 24, 0.30);
+  box-shadow: 0 18px 44px rgba(14, 23, 34, 0.24);
 }
 
 .notice-article-head {
@@ -696,7 +697,7 @@ body.notice-body a {
 
 /* 사실 정보 박스 */
 .notice-info {
-  background: rgba(24, 35, 48, 0.48);
+  background: rgba(35, 49, 67, 0.48);
   border: 1px solid var(--nb-line);
   border-left: 3px solid var(--nb-amber);
   border-radius: 12px;
@@ -709,7 +710,7 @@ body.notice-body a {
   grid-template-columns: 74px minmax(0, 1fr);
   gap: 10px;
   padding: 7px 0;
-  border-bottom: 1px dashed rgba(148, 173, 199, 0.16);
+  border-bottom: 1px dashed rgba(168, 193, 217, 0.16);
 }
 
 .notice-info-row:last-child {
@@ -748,7 +749,7 @@ body.notice-body a {
 .notice-info-row dd .info-phone a {
   color: #FFFFFF;
   font-weight: 700;
-  border-bottom: 1px solid rgba(250, 204, 21, 0.55);
+  border-bottom: 1px solid rgba(255, 216, 74, 0.55);
 }
 
 /* 본문 */
@@ -781,9 +782,9 @@ body.notice-body a {
 .notice-quote {
   margin: 0 0 18px;
   padding: 14px 18px;
-  background: rgba(250, 204, 21, 0.08);
+  background: rgba(255, 216, 74, 0.08);
   border-radius: 10px;
-  border: 1px solid rgba(250, 204, 21, 0.22);
+  border: 1px solid rgba(255, 216, 74, 0.22);
   font-size: 14px;
   color: #F3EAD1;
 }
@@ -826,7 +827,7 @@ body.notice-body a {
   grid-template-columns: 34px minmax(0, 1fr);
   gap: 10px;
   padding: 11px 2px;
-  border-bottom: 1px solid rgba(148, 173, 199, 0.14);
+  border-bottom: 1px solid rgba(168, 193, 217, 0.14);
 }
 
 .prog-num {
@@ -859,7 +860,7 @@ body.notice-body a {
 .apply-box {
   margin: 18px 0 24px;
   padding: 20px 22px;
-  background: rgba(24, 35, 48, 0.5);
+  background: rgba(35, 49, 67, 0.5);
   border: 1px solid var(--nb-line-strong);
   border-radius: 12px;
 }
@@ -919,7 +920,7 @@ body.notice-body a {
   height: auto;
   border: 1px solid var(--nb-line-strong);
   border-radius: 12px;
-  background: rgba(24, 35, 48, 0.55);
+  background: rgba(35, 49, 67, 0.55);
 }
 
 .poster-frame {
@@ -929,7 +930,7 @@ body.notice-body a {
   border: 1px solid var(--nb-line-strong);
   border-radius: 12px;
   overflow: hidden;
-  background: rgba(24, 35, 48, 0.55);
+  background: rgba(35, 49, 67, 0.55);
   cursor: zoom-in;
 }
 
@@ -973,12 +974,14 @@ body.notice-body a {
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-.n-btn-primary {
+/* body.notice-body a(color: inherit)보다 우선하도록 선택자를 구체화 —
+   앰버 버튼 위 글자가 배경색을 따라가 보이지 않던 문제 수정 */
+.n-btn.n-btn-primary {
   background: var(--nb-amber);
   color: #10161F;
 }
 
-.n-btn-primary:hover {
+.n-btn.n-btn-primary:hover {
   background: #FFE873;
 }
 
@@ -990,17 +993,17 @@ body.notice-body a {
 
 .n-btn-outline:hover {
   border-color: #FFFFFF;
-  background: rgba(148, 173, 199, 0.12);
+  background: rgba(168, 193, 217, 0.12);
 }
 
 .n-btn-ghost {
-  background: rgba(92, 116, 142, 0.20);
+  background: rgba(110, 137, 165, 0.20);
   color: var(--nb-text);
   border-color: var(--nb-line);
 }
 
 .n-btn-ghost:hover {
-  background: rgba(92, 116, 142, 0.32);
+  background: rgba(110, 137, 165, 0.32);
   color: #FFFFFF;
 }
 
@@ -1045,7 +1048,7 @@ body.notice-body a {
   flex-direction: column;
   gap: 3px;
   padding: 14px 18px;
-  background: rgba(24, 35, 48, 0.4);
+  background: rgba(35, 49, 67, 0.4);
   border: 1px solid var(--nb-line);
   border-radius: 12px;
   min-width: 0;
@@ -1058,8 +1061,8 @@ body.notice-body a {
 }
 
 .notice-pager-link:hover {
-  border-color: rgba(250, 204, 21, 0.45);
-  background: rgba(24, 35, 48, 0.6);
+  border-color: rgba(255, 216, 74, 0.45);
+  background: rgba(35, 49, 67, 0.6);
 }
 
 .notice-pager-label {
@@ -1106,7 +1109,7 @@ body.notice-body a {
 .notice-contact {
   margin-top: 30px;
   padding: 22px 24px;
-  background: rgba(24, 35, 48, 0.42);
+  background: rgba(35, 49, 67, 0.42);
   border: 1px solid var(--nb-line);
   border-radius: 14px;
   display: flex;
@@ -1147,7 +1150,7 @@ body.notice-body a {
 
 .notice-foot a {
   color: var(--nb-muted);
-  border-bottom: 1px solid rgba(169, 188, 206, 0.35);
+  border-bottom: 1px solid rgba(191, 207, 221, 0.35);
 }
 
 /* 라이트박스 */
@@ -1156,7 +1159,7 @@ body.notice-body a {
   inset: 0;
   z-index: 90;
   display: none;
-  background: rgba(8, 14, 21, 0.94);
+  background: rgba(14, 22, 32, 0.92);
   padding: 24px 16px 16px;
   overflow: auto;
 }
@@ -1341,9 +1344,9 @@ body.notice-body a {
   padding: 24px 22px 22px;
   border-radius: 18px;
   background:
-    radial-gradient(120% 90% at 100% 0%, rgba(250, 204, 21, 0.10), rgba(250, 204, 21, 0) 58%),
-    linear-gradient(165deg, #2C3E54 0%, #1E2B3A 100%);
-  border: 1px solid rgba(250, 204, 21, 0.38);
+    radial-gradient(120% 90% at 100% 0%, rgba(255, 216, 74, 0.10), rgba(255, 216, 74, 0) 58%),
+    linear-gradient(165deg, #3D5673 0%, #2F4359 100%);
+  border: 1px solid rgba(255, 216, 74, 0.38);
   box-shadow: 0 20px 44px -30px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.06);
   overflow: hidden;
 }
@@ -1406,7 +1409,7 @@ body.notice-body a {
   font-size: 17px;
   font-weight: 700;
   color: #FFFFFF;
-  background: #182330;
+  background: #27394F;
   border: 2px solid var(--nb-line-strong);
   border-radius: 12px;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
@@ -1420,7 +1423,7 @@ body.notice-body a {
 .rsvp-input:focus {
   outline: none;
   border-color: var(--nb-amber);
-  box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.18);
+  box-shadow: 0 0 0 4px rgba(255, 216, 74, 0.18);
 }
 
 .rsvp-choice {
@@ -1447,7 +1450,7 @@ body.notice-body a {
   font-family: var(--nb-font-ko);
   border: 2px solid var(--nb-line-strong);
   border-radius: 14px;
-  background: #1B2737;
+  background: #2A3D56;
   color: #E7EEF5;
   cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease,
@@ -1455,8 +1458,8 @@ body.notice-body a {
 }
 
 .rsvp-opt:hover {
-  border-color: #B9C9D9;
-  background: #223046;
+  border-color: #C6D6E2;
+  background: #31475F;
 }
 
 .rsvp-opt-icon {
@@ -1488,10 +1491,10 @@ body.notice-body a {
 }
 
 .rsvp-opt.is-no[aria-checked="true"] {
-  background: rgba(250, 204, 21, 0.14);
+  background: rgba(255, 216, 74, 0.14);
   border-color: var(--nb-amber);
   color: #FFF6D8;
-  box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.10);
+  box-shadow: 0 0 0 4px rgba(255, 216, 74, 0.10);
 }
 
 .rsvp-submit {
@@ -1545,7 +1548,7 @@ body.notice-body a {
   margin: 0;
   font-size: 12.5px;
   line-height: 1.65;
-  color: #9DB0C4;
+  color: #B4C6D6;
   word-break: keep-all;
 }
 
@@ -1604,7 +1607,7 @@ body.notice-body a {
 
 .rsvp-again:hover {
   border-color: #FFFFFF;
-  background: rgba(148, 173, 199, 0.12);
+  background: rgba(168, 193, 217, 0.12);
 }
 
 @media (min-width: 721px) {
@@ -1664,7 +1667,7 @@ body.notice-body a {
   align-items: center;
   gap: 16px;
   padding: 15px 20px;
-  background: rgba(24, 35, 48, 0.46);
+  background: rgba(35, 49, 67, 0.46);
   border: 1px solid var(--nb-line);
   border-radius: 12px;
   transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
@@ -1672,8 +1675,8 @@ body.notice-body a {
 
 .video-card:hover,
 .video-card:focus-visible {
-  border-color: rgba(250, 204, 21, 0.48);
-  background: rgba(43, 62, 85, 0.72);
+  border-color: rgba(255, 216, 74, 0.48);
+  background: rgba(56, 78, 104, 0.72);
   transform: translateY(-1px);
   outline: none;
 }
@@ -1685,8 +1688,8 @@ body.notice-body a {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: rgba(250, 204, 21, 0.14);
-  border: 1px solid rgba(250, 204, 21, 0.45);
+  background: rgba(255, 216, 74, 0.14);
+  border: 1px solid rgba(255, 216, 74, 0.45);
   color: #FFE873;
   font-size: 11px;
   line-height: 1;

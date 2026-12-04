@@ -1,42 +1,43 @@
 /* ==========================================================================
-   IMAP STUDIO - Deep Slate Blue & Fog Grey Tone-on-Tone Design System
-   Background: Deep Slate Blue (#1E2B3A ~ #243344)
-   Navbar: Deepest Slate Blue (#182330)
-   Cards: Mid Slate Blue (#2E4057), Steel Blue (#3B506B), Mute Blue (#5C748E)
+   IMAP STUDIO - Soft Slate Blue & Fog Grey Tone-on-Tone Design System
+   배경/카드의 색조(hue)는 그대로 두고 명도만 한두 톤 올린 팔레트
+   Background: Soft Slate Blue (#2F4359 ~ #364C64)
+   Navbar: Lightened Slate Blue (#27394F)
+   Cards: Mid Slate Blue (#3F5876), Steel Blue (#4B6689), Mute Blue (#5E7793)
    Typography: Pretendard + Plus Jakarta Sans + Cormorant Garamond
    Layout: Standalone Multi-View Architecture
    ========================================================================== */
 
 :root {
   /* Slate Blue & Fog Grey Palette */
-  --bg-nav: #182330;
-  --bg-deep: #1E2B3A;
-  --bg-deep-alt: #243344;
-  --bg-card: #2E4057;
-  --bg-steel: #3B506B;
-  --bg-steel-2: #3E5066;
-  --bg-mute: #5C748E;
-  --bg-mute-blue: #647D94;
-  --pale-cool: #B9CAD6;
-  --bg-tab-bar: #28384D;
+  --bg-nav: #27394F;
+  --bg-deep: #2F4359;
+  --bg-deep-alt: #364C64;
+  --bg-card: #3F5876;
+  --bg-steel: #4B6689;
+  --bg-steel-2: #4F6683;
+  --bg-mute: #5E7793;
+  --bg-mute-blue: #5C7691;
+  --pale-cool: #D8E4ED;
+  --bg-tab-bar: #384E6B;
   --error-soft: #FCA5A5;
 
   /* 3-Tone Point Color System (Amber Yellow / Sage Mint / Soft Violet) */
-  --amber-point: #FACC15;
-  --amber-border: rgba(250, 204, 21, 0.35);
-  --amber-bg-hover: rgba(250, 204, 21, 0.14);
+  --amber-point: #FFD84A;
+  --amber-border: rgba(255, 216, 74, 0.38);
+  --amber-bg-hover: rgba(255, 216, 74, 0.14);
 
-  --mint-point: #5EEAD4;
-  --mint-border: rgba(94, 234, 212, 0.35);
-  --mint-bg-hover: rgba(94, 234, 212, 0.14);
+  --mint-point: #8CF3E0;
+  --mint-border: rgba(140, 243, 224, 0.38);
+  --mint-bg-hover: rgba(140, 243, 224, 0.14);
 
-  --light-mint-point: #99F6E4;
-  --light-mint-border: rgba(153, 246, 228, 0.35);
-  --light-mint-bg-hover: rgba(153, 246, 228, 0.14);
+  --light-mint-point: #A5F7E8;
+  --light-mint-border: rgba(165, 247, 232, 0.38);
+  --light-mint-bg-hover: rgba(165, 247, 232, 0.14);
 
-  --violet-point: #A78BFA;
-  --violet-border: rgba(167, 139, 250, 0.35);
-  --violet-bg-hover: rgba(167, 139, 250, 0.14);
+  --violet-point: #C9B8FF;
+  --violet-border: rgba(201, 184, 255, 0.38);
+  --violet-bg-hover: rgba(201, 184, 255, 0.14);
 
   /* Active Page Point Color (Defaults to Amber Yellow) */
   --page-accent: var(--amber-point);
@@ -44,15 +45,15 @@
   --page-accent-hover: var(--amber-bg-hover);
 
   /* Borders */
-  --border-card: rgba(148, 173, 199, 0.18);
-  --border-strong: rgba(148, 173, 199, 0.34);
-  --border-outline-btn: rgba(220, 228, 236, 0.6);
+  --border-card: rgba(168, 193, 217, 0.20);
+  --border-strong: rgba(168, 193, 217, 0.36);
+  --border-outline-btn: rgba(224, 233, 241, 0.62);
 
   /* Text Colors */
   --text-title: #FFFFFF;
-  --text-body: #DCE4EC;
-  --text-muted: #9FB1C4;
-  --text-dim: #7F93A8;
+  --text-body: #E3EBF3;
+  --text-muted: #C2D2E0;
+  --text-dim: #BCCBD9;
 
   /* Fonts */
   --font-ko: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -67,8 +68,8 @@
   --radius-full: 9999px;
 
   /* Shadows */
-  --shadow-card: 0 10px 30px rgba(10, 18, 28, 0.28);
-  --shadow-hover: 0 14px 36px rgba(10, 18, 28, 0.38);
+  --shadow-card: 0 10px 30px rgba(12, 21, 32, 0.20);
+  --shadow-hover: 0 16px 38px rgba(12, 21, 32, 0.28);
 
   /* Transitions */
   --transition: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
@@ -88,7 +89,9 @@ html {
 
 body.studio-body {
   font-family: var(--font-ko);
-  background: linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-deep-alt) 100%);
+  background:
+    radial-gradient(1200px 560px at 50% -6%, rgba(150, 180, 208, 0.13) 0%, rgba(150, 180, 208, 0) 70%),
+    linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-deep-alt) 100%);
   background-attachment: fixed;
   color: var(--text-body);
   font-size: 14.5px;
@@ -150,18 +153,18 @@ button {
   font-family: var(--font-en);
   font-size: 12.5px;
   font-weight: 600;
-  color: #FB7185 !important;
+  color: #FF96A5 !important;
   padding: 5px 11px;
   border-radius: var(--radius-sm);
-  border: 1px solid #FB7185 !important;
+  border: 1px solid #FF96A5 !important;
   background: transparent;
   transition: all var(--transition);
 }
 
 .gstage-link:hover {
-  background: rgba(251, 113, 133, 0.12);
-  border-color: #FB7185 !important;
-  color: #FB7185 !important;
+  background: rgba(255, 150, 165, 0.14);
+  border-color: #FF96A5 !important;
+  color: #FF96A5 !important;
 }
 
 .nav-divider {
@@ -213,7 +216,7 @@ button {
   transition: background-color var(--transition), color var(--transition);
   white-space: nowrap;
   text-decoration: none;
-  border-right: 1px solid rgba(148, 173, 199, 0.08);
+  border-right: 1px solid rgba(168, 193, 217, 0.08);
 }
 
 .nav-tab-insight {
@@ -461,7 +464,7 @@ button {
   justify-content: center;
   gap: 8px;
   padding: 9px 20px;
-  background: rgba(24, 35, 48, 0.45);
+  background: rgba(35, 49, 67, 0.45);
   color: var(--amber-point);
   border: 1px solid var(--amber-point);
   border-radius: var(--radius-sm);
@@ -546,6 +549,14 @@ button {
   line-height: 1.75;
 }
 
+/* 밝힌 보조 카드( slate-card-mute · outdoor-panel ) 위에서는 본문을 흰색으로 올려 대비 확보 */
+.slate-card-mute .card-text,
+.slate-card-mute .bullet-list li,
+.outdoor-panel .card-text,
+.outdoor-panel .bullet-list li {
+  color: #FFFFFF;
+}
+
 .tag-row {
   display: flex;
   flex-wrap: wrap;
@@ -614,7 +625,7 @@ button {
   border: 1px solid var(--border-card);
   padding: 54px 24px;
   margin-bottom: 28px;
-  background: #0F172A;
+  background: #2A3B4F;
   box-shadow: var(--shadow-card);
 }
 
@@ -639,9 +650,9 @@ button {
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(15, 23, 42, 0.82) 0%,
-    rgba(15, 23, 42, 0.68) 50%,
-    rgba(15, 23, 42, 0.85) 100%
+    rgba(24, 37, 54, 0.42) 0%,
+    rgba(24, 37, 54, 0.20) 48%,
+    rgba(24, 37, 54, 0.52) 100%
   );
   z-index: 1;
 }
@@ -649,6 +660,22 @@ button {
 .home-hero-content {
   position: relative;
   z-index: 2;
+  text-shadow: 0 2px 14px rgba(10, 18, 28, 0.55);
+}
+
+/* 사진을 덮는 어두운 오버레이 대신, 글자 뒤에만 은은한 스크림을 둔다 */
+.home-hero-banner .home-hero-content::before {
+  content: "";
+  position: absolute;
+  inset: -26px -90px;
+  z-index: -1;
+  border-radius: 40px;
+  background: linear-gradient(180deg,
+      rgba(16, 28, 42, 0) 0%,
+      rgba(16, 28, 42, 0.30) 26%,
+      rgba(16, 28, 42, 0.36) 68%,
+      rgba(16, 28, 42, 0) 100%);
+  pointer-events: none;
 }
 
 .hero-sub-label {
@@ -659,6 +686,7 @@ button {
   text-transform: uppercase;
   color: var(--page-accent);
   margin-bottom: 8px;
+  text-shadow: 0 1px 3px rgba(10, 18, 28, 0.95), 0 2px 12px rgba(10, 18, 28, 0.75);
 }
 
 .hero-main-brand {
@@ -669,6 +697,8 @@ button {
   color: #FFFFFF;
   line-height: 1.15;
   margin-bottom: 12px;
+  /* 오버레이를 옅게 걷어낸 만큼 글자에 은은한 그림자를 더해 또렷하게 */
+  text-shadow: 0 2px 14px rgba(10, 18, 28, 0.55);
 }
 
 .hero-slogan {
@@ -794,8 +824,8 @@ button {
   display: flex;
   align-items: center;
   gap: 10px;
-  background: rgba(24, 35, 48, 0.35);
-  border: 1px solid rgba(148, 173, 199, 0.12);
+  background: rgba(35, 49, 67, 0.35);
+  border: 1px solid rgba(168, 193, 217, 0.12);
   border-radius: var(--radius-sm);
   padding: 9px 12px;
 }
@@ -865,7 +895,7 @@ button {
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--text-body);
 }
 
 .matrix-tile:hover .matrix-en {
@@ -885,7 +915,7 @@ button {
 }
 
 .studio-summary-box {
-  background: rgba(24, 35, 48, 0.35);
+  background: rgba(35, 49, 67, 0.35);
   border: 1px solid var(--border-card);
   border-radius: var(--radius-md);
   padding: 16px 18px;
@@ -973,7 +1003,7 @@ button {
   font-size: 11.5px;
   font-weight: 500;
   color: var(--pale-cool);
-  background: rgba(24, 35, 48, 0.55);
+  background: rgba(35, 49, 67, 0.55);
   border: 1px solid var(--border-card);
   padding: 2px 8px;
   border-radius: var(--radius-full);
@@ -1042,7 +1072,7 @@ button {
   font-size: 12px;
   font-weight: 700;
   color: var(--page-accent);
-  background: rgba(24, 35, 48, 0.65);
+  background: rgba(35, 49, 67, 0.65);
   border: 1px solid var(--page-accent-border);
   padding: 3px 8px;
   border-radius: var(--radius-sm);
@@ -1077,7 +1107,7 @@ button {
 
 .faq-answer {
   padding: 0 20px 18px 60px;
-  border-top: 1px solid rgba(148, 173, 199, 0.12);
+  border-top: 1px solid rgba(168, 193, 217, 0.12);
 }
 
 .faq-answer p {
@@ -1150,7 +1180,7 @@ button {
 .gallery-img-wrap {
   overflow: hidden;
   border-radius: 12px;
-  background: #0F172A;
+  background: #2A3B4F;
   border-bottom: 1px solid var(--border-card);
   aspect-ratio: 16 / 10;
 }
@@ -1334,7 +1364,7 @@ button {
 
 .prod-mini-item {
   margin: 0;
-  background: rgba(15, 23, 42, 0.45);
+  background: rgba(30, 44, 64, 0.45);
   border: 1px solid var(--border-card);
   border-radius: 12px;
   overflow: hidden;
@@ -1365,20 +1395,20 @@ button {
 
 #view-production .gstage-card .gstage-action .btn-mute {
   background: transparent;
-  border: 1px solid #FB7185 !important;
-  color: #FB7185 !important;
+  border: 1px solid #FFB9C4 !important;
+  color: #FFC2CC !important;
   font-weight: 600;
 }
 
 #view-production .gstage-card .gstage-action .btn-mute .ext-arrow {
-  color: #FB7185 !important;
+  color: #FFC2CC !important;
 }
 
 #view-production .gstage-card .gstage-action .btn-mute:hover {
-  background: rgba(251, 113, 133, 0.12);
-  border-color: #FB7185 !important;
-  color: #FB7185 !important;
-  box-shadow: 0 4px 16px rgba(251, 113, 133, 0.16);
+  background: rgba(255, 150, 165, 0.18);
+  border-color: #FFC2CC !important;
+  color: #FFC2CC !important;
+  box-shadow: 0 4px 16px rgba(255, 150, 165, 0.16);
 }
 
 /* ==========================================================================
@@ -1414,7 +1444,7 @@ button {
 .director-en-role {
   font-family: var(--font-en);
   font-size: 12px;
-  color: var(--text-muted);
+  color: var(--text-body);
   line-height: 1.4;
   margin-top: 6px;
 }
@@ -1582,7 +1612,7 @@ button {
 .type-card.selected {
   background: var(--bg-mute-blue);
   border-color: var(--pale-cool);
-  box-shadow: 0 4px 16px rgba(10, 18, 28, 0.25);
+  box-shadow: 0 4px 16px rgba(16, 26, 38, 0.25);
 }
 
 .type-card-inner {
@@ -1629,11 +1659,16 @@ button {
   font-weight: 700;
 }
 
+/* 선택된 상담 유형 카드 위 보조설명도 또렷하게 */
+.type-card.selected .type-sub {
+  color: #FFFFFF;
+}
+
 /* Sub Chips */
 .sub-category-panel {
   display: none;
   padding: 14px;
-  background: rgba(24, 35, 48, 0.42);
+  background: rgba(35, 49, 67, 0.42);
   border: 1px solid var(--border-card);
   border-radius: var(--radius-md);
 }
@@ -1680,7 +1715,7 @@ button {
 
 .calendar-box,
 .time-box {
-  background: rgba(24, 35, 48, 0.48);
+  background: rgba(35, 49, 67, 0.48);
   border: 1px solid var(--border-card);
   border-radius: var(--radius-md);
   padding: 18px;
@@ -1787,9 +1822,9 @@ button {
 }
 
 .day-cell.disabled {
-  background: rgba(24, 35, 48, 0.35);
+  background: rgba(35, 49, 67, 0.35);
   border-color: transparent;
-  color: rgba(159, 177, 196, 0.35);
+  color: rgba(180, 198, 215, 0.35);
   cursor: not-allowed;
 }
 
@@ -1825,7 +1860,7 @@ button {
 }
 
 .legend-dot.disabled {
-  background: rgba(159, 177, 196, 0.25);
+  background: rgba(180, 198, 215, 0.25);
 }
 
 /* Time Slots Column */
@@ -1925,16 +1960,16 @@ button {
 
 .slot-btn.booked,
 .slot-btn:disabled {
-  background: rgba(24, 35, 48, 0.4);
-  border-color: rgba(148, 173, 199, 0.08);
-  color: rgba(159, 177, 196, 0.42);
+  background: rgba(35, 49, 67, 0.4);
+  border-color: rgba(168, 193, 217, 0.08);
+  color: rgba(180, 198, 215, 0.42);
   cursor: not-allowed;
 }
 
 .slot-status-tag {
   font-size: 10px;
   margin-top: 1px;
-  color: rgba(159, 177, 196, 0.55);
+  color: rgba(180, 198, 215, 0.55);
 }
 
 /* Applicant Inputs */
@@ -1978,7 +2013,7 @@ button {
 .slate-textarea:focus {
   outline: none;
   border-color: var(--pale-cool);
-  box-shadow: 0 0 0 2px rgba(185, 202, 214, 0.2);
+  box-shadow: 0 0 0 2px rgba(200, 216, 228, 0.2);
 }
 
 .contact-method-group {
@@ -2024,7 +2059,7 @@ button {
 
 /* Booking Summary & Submit */
 .booking-review-panel {
-  background: rgba(24, 35, 48, 0.55);
+  background: rgba(35, 49, 67, 0.55);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
   padding: 20px;
@@ -2086,7 +2121,7 @@ button {
   padding: 11px 24px;
   font-size: 14px;
   font-weight: 600;
-  background: rgba(24, 35, 48, 0.55);
+  background: rgba(35, 49, 67, 0.55);
   color: var(--amber-point);
   border: 1px solid var(--amber-point);
 }
@@ -2178,8 +2213,8 @@ button {
   font-size: 15px;
   font-weight: 700;
   color: var(--pale-cool);
-  background: rgba(185, 202, 214, 0.12);
-  border: 1px solid rgba(185, 202, 214, 0.3);
+  background: rgba(200, 216, 228, 0.12);
+  border: 1px solid rgba(200, 216, 228, 0.3);
   padding: 5px 12px;
   border-radius: var(--radius-sm);
 }
@@ -2211,7 +2246,7 @@ button {
 
 .notch-line {
   width: 100%;
-  border-top: 1px dashed rgba(185, 202, 214, 0.35);
+  border-top: 1px dashed rgba(200, 216, 228, 0.35);
   margin: 0 12px;
 }
 
@@ -2252,7 +2287,7 @@ button {
 }
 
 .ticket-bottom-note {
-  background: rgba(24, 35, 48, 0.5);
+  background: rgba(35, 49, 67, 0.5);
   padding: 12px 22px;
   font-size: 12px;
   color: var(--text-muted);
@@ -2322,8 +2357,8 @@ button {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(to right, rgba(148, 173, 199, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 173, 199, 0.08) 1px, transparent 1px);
+    linear-gradient(to right, rgba(168, 193, 217, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(168, 193, 217, 0.08) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
@@ -2333,7 +2368,7 @@ button {
   left: 0;
   width: 100%;
   height: 12px;
-  background: rgba(92, 116, 142, 0.28);
+  background: rgba(110, 137, 165, 0.28);
   transform: rotate(-4deg);
 }
 
@@ -2343,7 +2378,7 @@ button {
   left: 36%;
   width: 10px;
   height: 100%;
-  background: rgba(92, 116, 142, 0.22);
+  background: rgba(110, 137, 165, 0.22);
   transform: rotate(8deg);
 }
 
@@ -2353,11 +2388,11 @@ button {
   display: flex;
   align-items: center;
   gap: 10px;
-  background: rgba(24, 35, 48, 0.92);
+  background: rgba(35, 49, 67, 0.92);
   border: 1px solid var(--pale-cool);
   border-radius: var(--radius-md);
   padding: 9px 14px;
-  box-shadow: 0 6px 18px rgba(10, 18, 28, 0.45);
+  box-shadow: 0 6px 18px rgba(16, 26, 38, 0.45);
   max-width: 92%;
 }
 
@@ -2415,7 +2450,7 @@ button {
 }
 
 .footer-channels-box {
-  background: rgba(30, 43, 58, 0.72);
+  background: rgba(44, 60, 80, 0.72);
   border: 1px solid var(--border-card);
   border-radius: var(--radius-md);
   padding: 16px 20px;
@@ -2471,7 +2506,7 @@ button {
   width: 32px;
   height: 32px;
   border-radius: var(--radius-sm);
-  background: rgba(46, 64, 87, 0.65);
+  background: rgba(60, 82, 110, 0.65);
   color: var(--text-body);
   display: inline-flex;
   align-items: center;
@@ -2548,7 +2583,7 @@ button {
   padding: 5px 13px;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-full);
-  background: rgba(46, 64, 87, 0.45);
+  background: rgba(60, 82, 110, 0.45);
   font-family: var(--font-ko);
   font-size: 13px;
   line-height: 1.25;
@@ -2626,7 +2661,7 @@ button {
 .staff-modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(16, 24, 34, 0.78);
+  background: rgba(20, 30, 42, 0.78);
   backdrop-filter: blur(8px);
   z-index: 2000;
   display: flex;
@@ -2723,7 +2758,7 @@ button {
 .form-textarea:focus {
   outline: none;
   border-color: var(--pale-cool);
-  box-shadow: 0 0 0 2px rgba(185, 202, 214, 0.2);
+  box-shadow: 0 0 0 2px rgba(200, 216, 228, 0.2);
 }
 
 .admin-hub-header {
@@ -2817,7 +2852,7 @@ button {
 .admin-tab-badge {
   background: var(--bg-nav);
   color: var(--pale-cool);
-  border: 1px solid rgba(185, 202, 214, 0.3);
+  border: 1px solid rgba(200, 216, 228, 0.3);
   border-radius: var(--radius-full);
   padding: 2px 9px;
   font-size: 11.5px;
@@ -2912,7 +2947,7 @@ button {
 
 .admin-table td {
   padding: 12px 14px;
-  border-bottom: 1px solid rgba(148, 173, 199, 0.1);
+  border-bottom: 1px solid rgba(168, 193, 217, 0.1);
   color: var(--text-body);
   vertical-align: middle;
 }
@@ -2922,7 +2957,7 @@ button {
 }
 
 .admin-table tbody tr:hover {
-  background: rgba(59, 80, 107, 0.25);
+  background: rgba(75, 102, 137, 0.25);
 }
 
 .booking-id-code {
@@ -2971,7 +3006,7 @@ button {
 }
 
 .status-badge.completed {
-  background: rgba(185, 202, 214, 0.18);
+  background: rgba(200, 216, 228, 0.18);
   border: 1px solid var(--pale-cool);
   color: #FFFFFF;
 }
@@ -3191,8 +3226,8 @@ button {
 }
 
 .quick-lock-btn.is-external-blocked {
-  background: rgba(185, 202, 214, 0.12);
-  border-color: rgba(185, 202, 214, 0.35);
+  background: rgba(200, 216, 228, 0.12);
+  border-color: rgba(200, 216, 228, 0.35);
   color: var(--pale-cool);
   cursor: not-allowed;
 }
@@ -3418,7 +3453,7 @@ button {
 }
 
 .email-status-banner.info {
-  background: rgba(185, 202, 214, 0.14);
+  background: rgba(200, 216, 228, 0.14);
   border: 1px solid var(--border-strong);
   color: var(--pale-cool);
 }
@@ -3472,8 +3507,8 @@ button {
   gap: 5px;
   padding: 3px 10px;
   border-radius: var(--radius-full);
-  background: rgba(185, 202, 214, 0.14);
-  border: 1px solid rgba(185, 202, 214, 0.35);
+  background: rgba(200, 216, 228, 0.14);
+  border: 1px solid rgba(200, 216, 228, 0.35);
   color: var(--pale-cool);
   font-size: 11.5px;
   font-weight: 600;
@@ -3534,7 +3569,7 @@ button {
   text-align: center;
   padding: 10px 6px;
   border-bottom: 1px solid var(--border-card);
-  border-right: 1px solid rgba(148, 173, 199, 0.1);
+  border-right: 1px solid rgba(168, 193, 217, 0.1);
 }
 
 .ops-timetable-table th.col-time {
@@ -3550,15 +3585,15 @@ button {
 }
 
 .ops-tt-time-cell {
-  background: rgba(24, 35, 48, 0.72);
+  background: rgba(35, 49, 67, 0.72);
   color: var(--text-muted);
   font-family: var(--font-en);
   font-size: 11.5px;
   font-weight: 600;
   text-align: center;
   padding: 8px 4px;
-  border-bottom: 1px solid rgba(148, 173, 199, 0.1);
-  border-right: 1px solid rgba(148, 173, 199, 0.14);
+  border-bottom: 1px solid rgba(168, 193, 217, 0.1);
+  border-right: 1px solid rgba(168, 193, 217, 0.14);
 }
 
 .ops-tt-cell {
@@ -3566,18 +3601,18 @@ button {
   height: 48px;
   padding: 4px;
   vertical-align: top;
-  border-bottom: 1px solid rgba(148, 173, 199, 0.1);
-  border-right: 1px solid rgba(148, 173, 199, 0.08);
+  border-bottom: 1px solid rgba(168, 193, 217, 0.1);
+  border-right: 1px solid rgba(168, 193, 217, 0.08);
   transition: background var(--transition);
   cursor: pointer;
 }
 
 .ops-tt-cell:hover {
-  background: rgba(92, 116, 142, 0.14);
+  background: rgba(110, 137, 165, 0.14);
 }
 
 .ops-tt-cell.drag-over {
-  background: rgba(185, 202, 214, 0.24);
+  background: rgba(200, 216, 228, 0.24);
   outline: 2px dashed var(--pale-cool);
   outline-offset: -2px;
 }
@@ -3601,7 +3636,7 @@ button {
 
 .ops-lesson-card:hover {
   background: var(--bg-mute-blue);
-  box-shadow: 0 4px 12px rgba(10, 18, 28, 0.35);
+  box-shadow: 0 4px 12px rgba(16, 26, 38, 0.35);
 }
 
 .ops-lesson-card.dragging {
@@ -3653,7 +3688,7 @@ button {
 }
 
 .ops-lesson-badge {
-  background: rgba(24, 35, 48, 0.55);
+  background: rgba(35, 49, 67, 0.55);
   border-radius: 4px;
   padding: 1px 5px;
   font-size: 10px;
@@ -3861,7 +3896,7 @@ button {
 
 .photo-story-img {
   overflow: hidden;
-  background: #0F172A;
+  background: #2A3B4F;
   aspect-ratio: 16 / 9;
   border-bottom: 1px solid var(--border-card);
 }
@@ -4101,6 +4136,12 @@ button {
     font-size: 17px;
   }
 
+  /* 히어로 상단 라벨이 두 줄로 접히지 않도록 */
+  .hero-sub-label {
+    font-size: 10.5px;
+    letter-spacing: 0.11em;
+  }
+
   .gstage-link {
     font-size: 11.5px;
     padding: 4px 8px;
@@ -4200,7 +4241,7 @@ button {
   background: #F4ECE2;
   overflow: hidden;
   cursor: zoom-in;
-  box-shadow: 0 12px 28px rgba(8, 14, 22, 0.46);
+  box-shadow: 0 12px 28px rgba(14, 22, 32, 0.46);
   transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
 }
 
@@ -4213,7 +4254,7 @@ button {
 .flyer-thumb:hover {
   transform: translateY(-3px);
   border-color: rgba(232, 196, 168, 0.62);
-  box-shadow: 0 18px 34px rgba(8, 14, 22, 0.56);
+  box-shadow: 0 18px 34px rgba(14, 22, 32, 0.56);
 }
 
 /* 팜플렛 표지 아래 붙는 '크게 보기' 라벨 (표지 내용을 가리지 않도록 이미지 밖에 둔다) */
@@ -4224,7 +4265,7 @@ button {
   gap: 6px;
   padding: 8px 10px;
   border-top: 1px solid rgba(232, 196, 168, 0.3);
-  background: rgba(24, 35, 48, 0.96);
+  background: rgba(35, 49, 67, 0.96);
   color: #FFFFFF;
   font-size: 11.5px;
   font-weight: 600;
@@ -4311,7 +4352,7 @@ button {
   background: var(--page-accent);
   border: 1px solid var(--page-accent);
   color: var(--bg-nav);
-  box-shadow: 0 6px 18px rgba(10, 18, 28, 0.35);
+  box-shadow: 0 6px 18px rgba(16, 26, 38, 0.35);
 }
 
 .flyer-btn-primary:hover {
@@ -4355,7 +4396,7 @@ button {
   background: #F4ECE2;
   overflow: hidden;
   cursor: zoom-in;
-  box-shadow: 0 8px 18px rgba(8, 14, 22, 0.4);
+  box-shadow: 0 8px 18px rgba(14, 22, 32, 0.4);
   transition: transform var(--transition), border-color var(--transition);
 }
 
@@ -4407,7 +4448,7 @@ button {
   align-items: center;
   justify-content: center;
   padding: 22px;
-  background: rgba(10, 16, 24, 0.9);
+  background: rgba(12, 20, 30, 0.9);
   backdrop-filter: blur(10px);
 }
 
@@ -4495,7 +4536,7 @@ button {
   height: auto;
   margin: 0 auto;
   border-radius: 6px;
-  box-shadow: 0 16px 40px rgba(6, 12, 20, 0.55);
+  box-shadow: 0 16px 40px rgba(10, 18, 28, 0.55);
 }
 
 .flyer-modal-skeleton {
