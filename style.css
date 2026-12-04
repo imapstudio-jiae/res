@@ -3826,6 +3826,94 @@ button {
 /* ==========================================================================
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
+/* ==========================================================================
+   PHOTO STORY PANELS (스튜디오 사진 · 2026-12)
+   ========================================================================== */
+.photo-block {
+  margin-top: 42px;
+}
+
+.photo-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.photo-duo {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.photo-story {
+  margin: 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--transition);
+}
+
+.photo-story:hover {
+  border-color: var(--light-mint-border);
+}
+
+.photo-story-img {
+  overflow: hidden;
+  background: #0F172A;
+  aspect-ratio: 16 / 9;
+  border-bottom: 1px solid var(--border-card);
+}
+
+.photo-story-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.photo-story:hover .photo-story-img img {
+  transform: scale(1.02);
+}
+
+.photo-story-portrait {
+  aspect-ratio: 4 / 5;
+}
+
+/* 연주 영상 스틸 — 원본 비율 그대로(1708x935 크롭본) */
+.photo-story-film {
+  aspect-ratio: 1580 / 865;
+}
+
+.photo-story-body {
+  padding: 14px 18px 16px;
+}
+
+.photo-story-label {
+  display: inline-block;
+  font-family: var(--font-en);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--light-mint-point);
+  margin-bottom: 5px;
+}
+
+.photo-story-desc {
+  font-size: 14px;
+  color: var(--text-body);
+  line-height: 1.6;
+}
+
+@media (max-width: 640px) {
+  .photo-duo {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 1080px) {
   .nav-tab {
     padding: 0 10px;
