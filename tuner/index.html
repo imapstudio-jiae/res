@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>IMAP 튜너</title>
+<meta name="description" content="기타·베이스 기준음 튜너. 기타 표준·Drop D·반음 내림(Eb)·베이스 4현, A4 440/442Hz, 계속 울리기·3초만.">
+<meta name="theme-color" content="#B45309">
+<meta name="application-name" content="IMAP 튜너">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="IMAP 튜너">
+<link rel="canonical" href="https://imap.jistage.kr/tuner/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IMAP Studio">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="IMAP 튜너">
+<meta property="og:description" content="기타·베이스 기준음 튜너. 표준·Drop D·반음 내림·베이스 4현, A4 440/442Hz.">
+<meta property="og:url" content="https://imap.jistage.kr/tuner/">
+<meta property="og:image" content="https://imap.jistage.kr/tuner/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="IMAP 튜너">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="IMAP 튜너">
+<meta name="twitter:image" content="https://imap.jistage.kr/tuner/og.png">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<style>
+  :root {
+    --bg: #F6F4EE;
+    --surface: #FFFFFF;
+    --surface-2: #ECE8DE;
+    --ink: #111827;
+    --ink-muted: #374151;
+    --accent: #B45309;
+    --accent-strong: #92400E;
+    --accent-soft: #FEF3C7;
+    --active-bg: #1D4ED8;
+    --border: #D6D0C4;
+    --danger: #DC2626;
+    --shadow: 0 4px 16px rgba(17, 24, 39, 0.08);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0D1117;
+      --surface: #161B22;
+      --surface-2: #21262D;
+      --ink: #F9FAFB;
+      --ink-muted: #D1D5DB;
+      --accent: #FBBF24;
+      --accent-strong: #F59E0B;
+      --accent-soft: rgba(251, 191, 36, 0.16);
+      --active-bg: #2563EB;
+      --border: #30363D;
+      --danger: #F87171;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  .app {
+    max-width: 520px;
+    margin: 0 auto;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding: 14px 16px calc(20px + env(safe-area-inset-bottom));
+    gap: 14px;
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .brand-title {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .hz-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  /* Now Playing Banner */
+  .now-card {
+    background: #111827;
+    color: #FFFFFF;
+    border-radius: 20px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  .now-left {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .now-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #CBD5E1;
+  }
+
+  .now-note {
+    font-family: 'JetBrains Mono', 'Pretendard', monospace;
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+
+  .now-freq {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    color: #93C5FD;
+  }
+
+  .stop-btn {
+    padding: 12px 18px;
+    border-radius: 14px;
+    border: none;
+    background: var(--danger);
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .stop-btn:disabled {
+    background: #334155;
+    color: #94A3B8;
+    cursor: default;
+  }
+
+  /* Tuning Tabs */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    min-width: 0;
+  }
+
+  .tab-btn {
+    flex: 0 0 auto;
+    padding: 9px 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .tab-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+
+  /* Mode Bar */
+  .mode-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 8px 12px;
+    gap: 10px;
+  }
+
+  .mode-label {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink-muted);
+  }
+
+  .mode-btns {
+    display: flex;
+    gap: 6px;
+  }
+
+  .mode-btn {
+    padding: 7px 12px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .mode-btn.active {
+    background: var(--active-bg);
+    border-color: var(--active-bg);
+    color: #FFFFFF;
+  }
+
+  /* String Buttons */
+  .strings-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .string-btn {
+    width: 100%;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 18px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-align: left;
+    transition: transform 0.06s ease-out, border-color 0.1s ease;
+  }
+
+  .string-btn:active {
+    transform: scale(0.985);
+  }
+
+  .string-btn.playing {
+    background: var(--active-bg);
+    border-color: var(--active-bg);
+    color: #FFFFFF;
+  }
+
+  .str-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .str-num {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .string-btn.playing .str-num {
+    background: rgba(255, 255, 255, 0.22);
+    color: #FFFFFF;
+  }
+
+  .str-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .str-note {
+    font-family: 'JetBrains Mono', 'Pretendard', monospace;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+
+  .str-sub {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-muted);
+  }
+
+  .string-btn.playing .str-sub {
+    color: #DBEAFE;
+  }
+
+  .str-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .str-hz {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink-muted);
+  }
+
+  .string-btn.playing .str-hz {
+    color: #E0E7FF;
+  }
+
+  .str-icon {
+    font-size: 20px;
+  }
+
+  .tip {
+    margin-top: auto;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    text-align: center;
+    padding-top: 4px;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="brand-title">🎸 IMAP 튜너</div>
+    <button class="hz-pill" id="refPitchBtn" type="button">A4 = 440Hz</button>
+  </div>
+
+  <div class="now-card">
+    <div class="now-left">
+      <div class="now-label" id="nowLabel">줄을 누르면 기준음이 나와요</div>
+      <div class="now-note" id="nowNote">—</div>
+      <div class="now-freq" id="nowFreq">대기 중</div>
+    </div>
+    <button class="stop-btn" id="stopBtn" type="button" disabled>■ 정지</button>
+  </div>
+
+  <div class="tabs" id="tuningTabs">
+    <button class="tab-btn active" data-tuning="guitar-std" type="button">기타 표준</button>
+    <button class="tab-btn" data-tuning="guitar-dropd" type="button">Drop D</button>
+    <button class="tab-btn" data-tuning="guitar-eb" type="button">반음 내림 (Eb)</button>
+    <button class="tab-btn" data-tuning="bass-std" type="button">베이스 (4현)</button>
+  </div>
+
+  <div class="mode-bar">
+    <span class="mode-label">재생 방식</span>
+    <div class="mode-btns">
+      <button class="mode-btn active" data-mode="loop" type="button">계속 울리기</button>
+      <button class="mode-btn" data-mode="once" type="button">3초만</button>
+    </div>
+  </div>
+
+  <div class="strings-list" id="stringsList"></div>
+
+  <div class="tip">폰 스피커에서도 낮은 줄이 잘 들리게 배음을 섞어 울려요.</div>
+</div>
+
+<script>
+(() => {
+  const TUNINGS = {
+    'guitar-std': [
+      { num: '6번', note: 'E2', ko: '미 (가장 굵은 줄)', midi: 40 },
+      { num: '5번', note: 'A2', ko: '라', midi: 45 },
+      { num: '4번', note: 'D3', ko: '레', midi: 50 },
+      { num: '3번', note: 'G3', ko: '솔', midi: 55 },
+      { num: '2번', note: 'B3', ko: '시', midi: 59 },
+      { num: '1번', note: 'E4', ko: '미 (가장 가는 줄)', midi: 64 }
+    ],
+    'guitar-dropd': [
+      { num: '6번', note: 'D2', ko: '레 (Drop D)', midi: 38 },
+      { num: '5번', note: 'A2', ko: '라', midi: 45 },
+      { num: '4번', note: 'D3', ko: '레', midi: 50 },
+      { num: '3번', note: 'G3', ko: '솔', midi: 55 },
+      { num: '2번', note: 'B3', ko: '시', midi: 59 },
+      { num: '1번', note: 'E4', ko: '미', midi: 64 }
+    ],
+    'guitar-eb': [
+      { num: '6번', note: 'Eb2', ko: '미♭', midi: 39 },
+      { num: '5번', note: 'Ab2', ko: '라♭', midi: 44 },
+      { num: '4번', note: 'Db3', ko: '레♭', midi: 49 },
+      { num: '3번', note: 'Gb3', ko: '솔♭', midi: 54 },
+      { num: '2번', note: 'Bb3', ko: '시♭', midi: 58 },
+      { num: '1번', note: 'Eb4', ko: '미♭', midi: 63 }
+    ],
+    'bass-std': [
+      { num: '4번', note: 'E1', ko: '미 (가장 굵은 줄)', midi: 28 },
+      { num: '3번', note: 'A1', ko: '라', midi: 33 },
+      { num: '2번', note: 'D2', ko: '레', midi: 38 },
+      { num: '1번', note: 'G2', ko: '솔', midi: 43 }
+    ]
+  };
+
+  let currentTuning = localStorage.getItem('tuner_tuning') || 'guitar-std';
+  let playMode = localStorage.getItem('tuner_mode') || 'loop';
+  let refA4 = Number(localStorage.getItem('tuner_a4')) || 440;
+  if (!TUNINGS[currentTuning]) currentTuning = 'guitar-std';
+
+  let audioCtx = null;
+  let activeNodes = null;
+  let activeIndex = -1;
+  let stopTimeout = null;
+
+  const stringsList = document.getElementById('stringsList');
+  const nowLabel = document.getElementById('nowLabel');
+  const nowNote = document.getElementById('nowNote');
+  const nowFreq = document.getElementById('nowFreq');
+  const stopBtn = document.getElementById('stopBtn');
+  const refPitchBtn = document.getElementById('refPitchBtn');
+  const tuningTabs = Array.from(document.querySelectorAll('.tab-btn'));
+  const modeBtns = Array.from(document.querySelectorAll('.mode-btn'));
+
+  function midiToFreq(midi) {
+    return refA4 * Math.pow(2, (midi - 69) / 12);
+  }
+
+  function ensureAudio() {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return null;
+    if (!audioCtx) audioCtx = new Ctx();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+
+  function stopTone() {
+    if (stopTimeout) {
+      clearTimeout(stopTimeout);
+      stopTimeout = null;
+    }
+    if (activeNodes && audioCtx) {
+      const { master, oscs } = activeNodes;
+      const now = audioCtx.currentTime;
+      try {
+        master.gain.cancelScheduledValues(now);
+        master.gain.setValueAtTime(master.gain.value, now);
+        master.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
+        oscs.forEach(o => o.stop(now + 0.09));
+      } catch (e) {}
+      activeNodes = null;
+    }
+    activeIndex = -1;
+    nowLabel.textContent = '줄을 누르면 기준음이 나와요';
+    nowNote.textContent = '—';
+    nowFreq.textContent = '대기 중';
+    stopBtn.disabled = true;
+    renderStrings();
+  }
+
+  function playString(index) {
+    if (activeIndex === index) {
+      stopTone();
+      return;
+    }
+    stopTone();
+
+    const item = TUNINGS[currentTuning][index];
+    if (!item) return;
+    const freq = midiToFreq(item.midi);
+
+    const ctx = ensureAudio();
+    activeIndex = index;
+    nowLabel.textContent = `${item.num} 줄 · ${item.ko}`;
+    nowNote.textContent = item.note;
+    nowFreq.textContent = `${freq.toFixed(2)} Hz`;
+    stopBtn.disabled = false;
+    renderStrings();
+
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    const master = ctx.createGain();
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(Math.min(3600, freq * 6), now);
+
+    // Rich warm tone with harmonics so low E2/E1 is clearly audible on phone speakers
+    const ratios = [
+      { mult: 1, type: 'triangle', vol: 0.55 },
+      { mult: 2, type: 'sine', vol: 0.30 },
+      { mult: 3, type: 'sine', vol: 0.14 }
+    ];
+
+    const oscs = ratios.map(r => {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = r.type;
+      osc.frequency.setValueAtTime(freq * r.mult, now);
+      g.gain.setValueAtTime(r.vol, now);
+      osc.connect(g);
+      g.connect(filter);
+      osc.start(now);
+      return osc;
+    });
+
+    master.gain.setValueAtTime(0.001, now);
+    master.gain.exponentialRampToValueAtTime(0.55, now + 0.03);
+    filter.connect(master);
+    master.connect(ctx.destination);
+
+    activeNodes = { master, oscs };
+
+    if (playMode === 'once') {
+      stopTimeout = setTimeout(() => {
+        stopTone();
+      }, 3000);
+    }
+  }
+
+  function renderStrings() {
+    const list = TUNINGS[currentTuning];
+    stringsList.innerHTML = '';
+    list.forEach((item, idx) => {
+      const freq = midiToFreq(item.midi);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'string-btn' + (activeIndex === idx ? ' playing' : '');
+      btn.innerHTML = `
+        <div class="str-left">
+          <div class="str-num">${item.num}</div>
+          <div class="str-info">
+            <div class="str-note">${item.note}</div>
+            <div class="str-sub">${item.ko}</div>
+          </div>
+        </div>
+        <div class="str-right">
+          <div class="str-hz">${freq.toFixed(1)} Hz</div>
+          <div class="str-icon">${activeIndex === idx ? '🔊' : '▶'}</div>
+        </div>
+      `;
+      btn.addEventListener('click', () => playString(idx));
+      stringsList.appendChild(btn);
+    });
+  }
+
+  tuningTabs.forEach(tab => {
+    tab.classList.toggle('active', tab.dataset.tuning === currentTuning);
+    tab.addEventListener('click', () => {
+      stopTone();
+      currentTuning = tab.dataset.tuning;
+      localStorage.setItem('tuner_tuning', currentTuning);
+      tuningTabs.forEach(t => t.classList.toggle('active', t.dataset.tuning === currentTuning));
+      renderStrings();
+    });
+  });
+
+  modeBtns.forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === playMode);
+    btn.addEventListener('click', () => {
+      playMode = btn.dataset.mode;
+      localStorage.setItem('tuner_mode', playMode);
+      modeBtns.forEach(b => b.classList.toggle('active', b.dataset.mode === playMode));
+    });
+  });
+
+  refPitchBtn.textContent = `A4 = ${refA4}Hz`;
+  refPitchBtn.addEventListener('click', () => {
+    refA4 = refA4 === 440 ? 442 : 440;
+    localStorage.setItem('tuner_a4', String(refA4));
+    refPitchBtn.textContent = `A4 = ${refA4}Hz`;
+    if (activeIndex >= 0) {
+      const idx = activeIndex;
+      stopTone();
+      playString(idx);
+    } else {
+      renderStrings();
+    }
+  });
+
+  stopBtn.addEventListener('click', stopTone);
+  renderStrings();
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>

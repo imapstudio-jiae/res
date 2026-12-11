@@ -1,0 +1,20 @@
+{
+  "id": "/metronome/",
+  "name": "IMAP 메트로놈",
+  "short_name": "IMAP 메트로놈",
+  "description": "광고 없이 큰 글씨로 쓰는 연습용 메트로놈. 박자(2/4·3/4·4/4·6/8), 소리 3가지, TAP 템포, 연습 타이머.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/metronome/",
+  "scope": "/metronome/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait",
+  "background_color": "#F6F4EE",
+  "theme_color": "#1D4ED8",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

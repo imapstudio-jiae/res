@@ -1,0 +1,20 @@
+{
+  "id": "/tuner/",
+  "name": "IMAP 튜너",
+  "short_name": "IMAP 튜너",
+  "description": "기타·베이스 기준음 튜너. 기타 표준·Drop D·반음 내림(Eb)·베이스 4현, A4 440/442Hz, 계속 울리기·3초만.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/tuner/",
+  "scope": "/tuner/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait",
+  "background_color": "#F6F4EE",
+  "theme_color": "#B45309",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
