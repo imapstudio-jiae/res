@@ -590,7 +590,10 @@
     if (!Ctx) return null;
     if (!audioCtx) audioCtx = new Ctx();
     if (audioCtx.state === 'suspended') {
-      audioCtx.resume();
+      try {
+        const p = audioCtx.resume();
+        if (p && p.catch) p.catch(() => {});
+      } catch (e) {}
     }
     return audioCtx;
   }
@@ -676,8 +679,25 @@
     playBtn.classList.add('playing');
 
     if (ctx) {
-      nextNoteTime = ctx.currentTime + 0.04;
-      schedulerId = setInterval(scheduler, 25);
+      // 화면을 벗어나면 AudioContext를 suspend 하므로, 다시 시작할 때는
+      // resume이 끝난 뒤에 첫 박을 잡아야 한다.
+      const beginSchedule = () => {
+        if (!isPlaying || !audioCtx) return;
+        nextNoteTime = audioCtx.currentTime + 0.06;
+        if (schedulerId) clearInterval(schedulerId);
+        schedulerId = setInterval(scheduler, 25);
+      };
+      if (ctx.state === 'running') {
+        beginSchedule();
+      } else {
+        try {
+          const p = ctx.resume();
+          if (p && p.then) p.then(beginSchedule).catch(beginSchedule);
+          else beginSchedule();
+        } catch (e) {
+          beginSchedule();
+        }
+      }
     }
 
     if (!timerId) {
@@ -705,6 +725,27 @@
       d.classList.remove('active-accent', 'active-normal');
     });
   }
+
+  // 화면을 닫거나 다른 화면으로 갈 때 소리를 즉시 끈다.
+  function pauseForPageHide() {
+    if (isPlaying) stopMetronome();
+    Array.from(beatStage.children).forEach(d => {
+      d.classList.remove('active-accent', 'active-normal');
+    });
+    if (audioCtx && audioCtx.state === 'running') {
+      try {
+        const p = audioCtx.suspend();
+        if (p && p.catch) p.catch(() => {});
+      } catch (e) {}
+    }
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) pauseForPageHide();
+  });
+  window.addEventListener('pagehide', pauseForPageHide);
+  window.addEventListener('freeze', pauseForPageHide);
+  window.addEventListener('beforeunload', pauseForPageHide);
 
   playBtn.addEventListener('click', () => {
     if (isPlaying) stopMetronome();

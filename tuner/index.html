@@ -433,6 +433,7 @@
   let activeNodes = null;
   let activeIndex = -1;
   let stopTimeout = null;
+  let playToken = 0;
 
   const stringsList = document.getElementById('stringsList');
   const nowLabel = document.getElementById('nowLabel');
@@ -451,7 +452,12 @@
     const Ctx = window.AudioContext || window.webkitAudioContext;
     if (!Ctx) return null;
     if (!audioCtx) audioCtx = new Ctx();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
+    if (audioCtx.state === 'suspended') {
+      try {
+        const p = audioCtx.resume();
+        if (p && p.catch) p.catch(() => {});
+      } catch (e) {}
+    }
     return audioCtx;
   }
 
@@ -472,6 +478,7 @@
       activeNodes = null;
     }
     activeIndex = -1;
+    playToken++;
     nowLabel.textContent = '줄을 누르면 기준음이 나와요';
     nowNote.textContent = '—';
     nowFreq.textContent = '대기 중';
@@ -500,42 +507,60 @@
 
     if (!ctx) return;
 
-    const now = ctx.currentTime;
-    const master = ctx.createGain();
-    const filter = ctx.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(Math.min(3600, freq * 6), now);
+    const token = ++playToken;
+    const build = () => {
+      if (token !== playToken || activeIndex !== index) return;
+      const now = ctx.currentTime;
+      const master = ctx.createGain();
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(Math.min(3600, freq * 6), now);
 
-    // Rich warm tone with harmonics so low E2/E1 is clearly audible on phone speakers
-    const ratios = [
-      { mult: 1, type: 'triangle', vol: 0.55 },
-      { mult: 2, type: 'sine', vol: 0.30 },
-      { mult: 3, type: 'sine', vol: 0.14 }
-    ];
+      // Rich warm tone with harmonics so low E2/E1 is clearly audible on phone speakers
+      const ratios = [
+        { mult: 1, type: 'triangle', vol: 0.55 },
+        { mult: 2, type: 'sine', vol: 0.30 },
+        { mult: 3, type: 'sine', vol: 0.14 }
+      ];
 
-    const oscs = ratios.map(r => {
-      const osc = ctx.createOscillator();
-      const g = ctx.createGain();
-      osc.type = r.type;
-      osc.frequency.setValueAtTime(freq * r.mult, now);
-      g.gain.setValueAtTime(r.vol, now);
-      osc.connect(g);
-      g.connect(filter);
-      osc.start(now);
-      return osc;
-    });
+      const oscs = ratios.map(r => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = r.type;
+        osc.frequency.setValueAtTime(freq * r.mult, now);
+        g.gain.setValueAtTime(r.vol, now);
+        osc.connect(g);
+        g.connect(filter);
+        osc.start(now);
+        return osc;
+      });
 
-    master.gain.setValueAtTime(0.001, now);
-    master.gain.exponentialRampToValueAtTime(0.55, now + 0.03);
-    filter.connect(master);
-    master.connect(ctx.destination);
+      master.gain.setValueAtTime(0.001, now);
+      master.gain.exponentialRampToValueAtTime(0.55, now + 0.03);
+      filter.connect(master);
+      master.connect(ctx.destination);
 
-    activeNodes = { master, oscs };
+      activeNodes = { master, oscs };
 
-    if (playMode === 'once') {
-      stopTimeout = setTimeout(() => {
-        stopTone();
-      }, 3000);
+      if (playMode === 'once') {
+        stopTimeout = setTimeout(() => {
+          stopTone();
+        }, 3000);
+      }
+    };
+
+    // 화면을 벗어날 때 AudioContext를 suspend 하므로, 다시 울릴 때는
+    // resume이 끝난 뒤에 소리를 만든다.
+    if (ctx.state === 'running') {
+      build();
+    } else {
+      try {
+        const p = ctx.resume();
+        if (p && p.then) p.then(build).catch(() => {});
+        else build();
+      } catch (e) {
+        build();
+      }
     }
   }
 
@@ -600,6 +625,25 @@
   });
 
   stopBtn.addEventListener('click', stopTone);
+
+  // 화면을 닫거나 다른 화면으로 갈 때 소리를 즉시 끈다.
+  function pauseForPageHide() {
+    stopTone();
+    if (audioCtx && audioCtx.state === 'running') {
+      try {
+        const p = audioCtx.suspend();
+        if (p && p.catch) p.catch(() => {});
+      } catch (e) {}
+    }
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) pauseForPageHide();
+  });
+  window.addEventListener('pagehide', pauseForPageHide);
+  window.addEventListener('freeze', pauseForPageHide);
+  window.addEventListener('beforeunload', pauseForPageHide);
+
   renderStrings();
 })();
 </script>
