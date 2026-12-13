@@ -4242,6 +4242,11 @@ button {
   }
 }
 
+.brand-nowrap {
+  white-space: nowrap;
+  display: inline;
+}
+
 /* Mobile Typography & Touch Readability (<= 768px) */
 @media (max-width: 768px) {
   .nav-inner {
@@ -4253,58 +4258,68 @@ button {
   }
 
   .main-stage {
-    padding-top: 104px;
+    padding-top: 106px;
   }
 
   .gstage-link {
-    font-size: 13.5px;
+    font-size: 14px;
     padding: 4px 9px;
   }
 
   .brand-btn {
-    font-size: 20px;
-    letter-spacing: 0.05em;
+    font-size: 20.5px;
+    letter-spacing: 0.04em;
   }
 
   .mobile-quick-bar {
-    height: 50px;
-    padding: 0 10px;
-    gap: 5px;
-  }
-
-  .mobile-quick-links {
+    height: 52px;
+    padding: 0 8px;
     gap: 4px;
   }
 
+  .mobile-quick-links {
+    justify-content: space-between;
+    gap: 2px;
+  }
+
   .mobile-quick-tab {
-    height: 36px;
-    padding: 0 4px;
-    font-size: 13.8px;
-    letter-spacing: -0.01em;
+    flex: 0 1 auto;
+    height: 38px;
+    padding: 0 6px;
+    font-size: 15.5px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
+  .mobile-quick-bar .mobile-toggle {
+    width: 32px;
+    height: 32px;
   }
 
   .hero-sub-label {
-    font-size: 11.5px;
-    letter-spacing: 0.08em;
+    font-size: 12px;
+    letter-spacing: 0.06em;
   }
 
   .hero-slogan {
-    font-size: 1.125rem;
+    font-size: 1.2rem;
     line-height: 1.55;
     letter-spacing: -0.02em;
     font-weight: 500;
   }
 
   .panel-heading {
-    font-size: 22px;
+    font-size: 23.5px;
     letter-spacing: -0.02em;
+    word-break: keep-all;
   }
 
   .card-title,
   .block-title,
   .home-extra-title {
-    font-size: 19px;
+    font-size: 20.5px;
     letter-spacing: -0.02em;
+    word-break: keep-all;
   }
 
   .panel-mini-desc,
@@ -4317,7 +4332,7 @@ button {
   .summary-check-list li,
   .photo-story-desc,
   .info-val {
-    font-size: 16.5px;
+    font-size: 17.5px;
     line-height: 1.65;
     letter-spacing: -0.02em;
     word-break: keep-all;
@@ -4325,8 +4340,9 @@ button {
   }
 
   .faq-q-text {
-    font-size: 16px;
+    font-size: 17px;
     letter-spacing: -0.02em;
+    word-break: keep-all;
   }
 
   .tone-tabs-bar {
@@ -4334,19 +4350,19 @@ button {
   }
 
   .tone-tab-btn {
-    font-size: 14px;
-    padding: 7px 11px;
+    font-size: 14.5px;
+    padding: 7px 10px;
     letter-spacing: -0.02em;
     white-space: nowrap;
   }
 
   .cycle-mini-name {
-    font-size: 15.5px;
+    font-size: 16.5px;
     letter-spacing: -0.02em;
   }
 
   .matrix-title {
-    font-size: 14.5px;
+    font-size: 15.5px;
   }
 }
 

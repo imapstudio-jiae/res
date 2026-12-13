@@ -27,6 +27,11 @@
   --nb-radius: 14px;
 }
 
+.brand-nowrap {
+  white-space: nowrap;
+  display: inline;
+}
+
 /* ==========================================================================
    0. 메인 페이지 상단 공지 바로가기 배너 + 메뉴 연결
    ========================================================================== */
@@ -145,13 +150,13 @@
 
 @media (max-width: 768px) {
   .nb-banner {
-    gap: 8px;
-    padding: 11px 13px;
+    gap: 9px;
+    padding: 12px 14px;
     margin-bottom: 14px;
   }
 
   .nb-banner-label {
-    font-size: 14.5px;
+    font-size: 16px;
   }
 
   .nb-banner-chips {
@@ -161,8 +166,8 @@
   }
 
   .nb-chip {
-    font-size: 14px;
-    padding: 6px 12px;
+    font-size: 15px;
+    padding: 6px 13px;
   }
 
   .nb-chip em {
@@ -171,7 +176,7 @@
 
   .nb-banner-all {
     margin-left: auto;
-    font-size: 14.5px;
+    font-size: 15.5px;
   }
 }
 
@@ -369,11 +374,11 @@
   }
 
   .nb-title {
-    font-size: 17px;
+    font-size: 18px;
   }
 
   .nb-summary {
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.65;
     letter-spacing: -0.02em;
     display: -webkit-box;
@@ -383,7 +388,7 @@
   }
 
   .nb-all-link {
-    font-size: 14.5px;
+    font-size: 15.5px;
     padding: 6px 12px;
   }
 }
