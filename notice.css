@@ -151,7 +151,7 @@
   }
 
   .nb-banner-label {
-    font-size: 13.5px;
+    font-size: 14.5px;
   }
 
   .nb-banner-chips {
@@ -161,7 +161,7 @@
   }
 
   .nb-chip {
-    font-size: 13px;
+    font-size: 14px;
     padding: 6px 12px;
   }
 
@@ -171,7 +171,7 @@
 
   .nb-banner-all {
     margin-left: auto;
-    font-size: 13.5px;
+    font-size: 14.5px;
   }
 }
 
@@ -369,12 +369,13 @@
   }
 
   .nb-title {
-    font-size: 16px;
+    font-size: 17px;
   }
 
   .nb-summary {
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.65;
+    letter-spacing: -0.02em;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -382,7 +383,7 @@
   }
 
   .nb-all-link {
-    font-size: 13.5px;
+    font-size: 14.5px;
     padding: 6px 12px;
   }
 }

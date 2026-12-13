@@ -54,7 +54,7 @@ const DEFAULT_TODOS = [
   { id: 'todo-1', text: '레슨비 입금 상황 확인', tag: '행정/입금', done: true },
   { id: 'todo-2', text: '성인 앙상블 신곡 합주 준비', tag: '합주/레슨', done: true },
   { id: 'todo-3', text: '신규 대면 상담 예약자 일정 안내 연락', tag: '상담/일반', done: false },
-  { id: 'todo-4', text: '컨트롤 룸 및 레코딩 부스 마이크 라인 점검', tag: '장비/시설', done: false }
+  { id: 'todo-4', text: '컨트롤룸 및 레코딩 부스 마이크 라인 점검', tag: '장비/시설', done: false }
 ];
 
 const DEFAULT_MEMOS = [
