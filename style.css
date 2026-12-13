@@ -4242,6 +4242,88 @@ button {
   }
 }
 
+/* Mobile Typography & Touch Readability (<= 768px) */
+@media (max-width: 768px) {
+  .nav-inner {
+    height: 54px;
+  }
+
+  .nav-left {
+    gap: 10px;
+  }
+
+  .main-stage {
+    padding-top: 102px;
+  }
+
+  .gstage-link {
+    font-size: 13px;
+    padding: 5px 10px;
+  }
+
+  .brand-btn {
+    font-size: 19px;
+    letter-spacing: 0.06em;
+  }
+
+  .mobile-quick-bar {
+    height: 48px;
+    padding: 0 12px;
+    gap: 6px;
+  }
+
+  .mobile-quick-links {
+    gap: 6px;
+  }
+
+  .mobile-quick-tab {
+    height: 34px;
+    padding: 0 6px;
+    font-size: 13px;
+  }
+
+  .hero-slogan {
+    font-size: 1.06rem;
+    line-height: 1.55;
+    font-weight: 500;
+  }
+
+  .panel-heading {
+    font-size: 21px;
+  }
+
+  .card-title {
+    font-size: 18px;
+  }
+
+  .panel-mini-desc {
+    font-size: 15.5px;
+    line-height: 1.68;
+  }
+
+  .card-text,
+  .view-lead,
+  .gallery-caption-desc,
+  .notice-card-desc,
+  .faq-answer p {
+    font-size: 15.5px;
+    line-height: 1.68;
+  }
+
+  .faq-q-text {
+    font-size: 15px;
+  }
+
+  .tone-tab-btn {
+    font-size: 13px;
+    padding: 7px 12px;
+  }
+
+  .cycle-mini-name {
+    font-size: 14.5px;
+  }
+}
+
 /* ==========================================================================
    RECRUIT FLYER · 2026 레슨생 모집 팜플렛 (Programs / Booking 공용)
    - 팜플렛 카드/배너 + 크게 보기(라이트박스) 모달
