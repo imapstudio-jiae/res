@@ -1160,7 +1160,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     emailEl.logList.innerHTML = logs.map(log => `
       <div class="email-log-item">
         <span><strong>${escapeHtml(log.bookingId)}</strong> · ${escapeHtml(log.summary)}</span>
-        <span style="color: ${log.ok ? '#99F6E4' : '#FCA5A5'}; white-space: nowrap;">${escapeHtml(log.statusText)} (${escapeHtml(log.timeLabel)})</span>
+        <span style="color: ${log.ok ? 'var(--mint-point)' : 'var(--error-soft)'}; white-space: nowrap;">${escapeHtml(log.statusText)} (${escapeHtml(log.timeLabel)})</span>
       </div>
     `).join('');
   }
