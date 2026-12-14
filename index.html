@@ -111,6 +111,101 @@
     rel="stylesheet">
 
   <link rel="stylesheet" href="style.css?v=light_20261213d">
+
+  <!-- 야외 활동 사진 (운동회) -->
+  <style>
+    .sd-gallery {
+      margin-top: 14px;
+    }
+
+    .sd-shot {
+      margin: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .sd-shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .sd-shot.is-group img {
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .sd-shot figcaption {
+      padding: 10px 14px 12px;
+      font-family: var(--font-ko);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-body);
+      letter-spacing: -0.01em;
+      word-break: keep-all;
+    }
+
+    .sd-shot figcaption strong {
+      color: var(--text-title);
+      font-weight: 600;
+    }
+
+    .sd-shot-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .sd-shot-row .sd-shot img {
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .sd-more {
+      margin-top: 12px;
+      font-family: var(--font-ko);
+      font-size: 14px;
+    }
+
+    .sd-more a {
+      color: var(--page-accent);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid var(--page-accent-border);
+    }
+
+    .sd-more a:hover {
+      border-bottom-color: var(--page-accent);
+    }
+
+    @media (max-width: 900px) {
+      .sd-shot-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .sd-shot-row .sd-shot:last-child {
+        grid-column: 1 / -1;
+      }
+
+      .sd-shot-row .sd-shot:last-child img {
+        aspect-ratio: 16 / 9;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .sd-shot-row {
+        grid-template-columns: 1fr;
+      }
+
+      .sd-shot-row .sd-shot:last-child {
+        grid-column: auto;
+      }
+    }
+  </style>
   <!-- 공지사항 게시판 (목록 전용 스타일) -->
   <link rel="stylesheet" href="/notice.css?v=light_20261213d">
 </head>
@@ -192,7 +287,7 @@
         <div class="nb-banner" role="navigation" aria-label="12월 공지 바로가기">
           <span class="nb-banner-label"><span aria-hidden="true">📢</span> 12월 공지</span>
           <span class="nb-banner-chips">
-            <a class="nb-chip" href="/notice/2026-12-house-concert/">하우스 콘서트 <em>12.12</em></a>
+            <a class="nb-chip" href="/notice/2026-12-house-concert/">하우스 콘서트 후기 <em>12.12</em></a>
             <a class="nb-chip" href="/notice/2026-12-christmas-party/">크리스마스 파티 <em>12.25</em></a>
           </span>
           <a class="nb-banner-all" href="/notice/">전체 보기 →</a>
@@ -362,13 +457,13 @@
           <div class="nb-board">
             <a class="nb-row" href="/notice/2026-12-house-concert/">
               <span class="nb-date">
-                <span class="nb-date-day">12.12</span>
-                <span class="nb-date-dow">토</span>
+                <span class="nb-date-day">12.14</span>
+                <span class="nb-date-dow">월</span>
               </span>
               <span class="nb-main">
-                <span class="nb-tags"><span class="nb-tag nb-tag-stage">공연 소식</span></span>
-                <span class="nb-title">12월 하우스 콘서트 안내 · 팜플렛</span>
-                <span class="nb-summary">12월 12일(토) 오후 3시 30분, 성인 수강생들이 함께하는 음악회 — 연주 순서와 팜플렛</span>
+                <span class="nb-tags"><span class="nb-tag nb-tag-stage">공연 후기</span></span>
+                <span class="nb-title">12월 하우스 콘서트, 잘 마쳤습니다</span>
+                <span class="nb-summary">12월 12일(토) 13순서 무대를 마쳤습니다 — 솔로·듀오·앙상블부터 노래와 댄스까지, 그날의 사진</span>
               </span>
               <span class="nb-arrow" aria-hidden="true">→</span>
             </a>
@@ -769,6 +864,32 @@
                 건강한 스튜디오 커뮤니티를 이어갑니다.
               </p>
             </div>
+          </div>
+
+          <div class="sd-gallery">
+            <figure class="sd-shot is-group">
+              <img src="images/notice/sports-day-2026-10/group.jpg" width="1600" height="900" loading="lazy"
+                alt="가을 운동회를 마치고 풋살장에서 함께 찍은 IMAP 스튜디오 단체 사진">
+              <figcaption><strong>2026 가을 운동회</strong> · 10월 24일(토), 함께 뛰고 웃었던 하루</figcaption>
+            </figure>
+            <div class="sd-shot-row">
+              <figure class="sd-shot">
+                <img src="images/notice/sports-day-2026-10/tug-of-war.jpg" width="1600" height="900" loading="lazy"
+                  alt="줄다리기에서 양 팀이 힘껏 줄을 당기는 장면">
+                <figcaption>줄다리기</figcaption>
+              </figure>
+              <figure class="sd-shot">
+                <img src="images/notice/sports-day-2026-10/dodgeball.jpg" width="1600" height="900" loading="lazy"
+                  alt="피구에서 빨간 공을 들고 웃는 학생들">
+                <figcaption>피구</figcaption>
+              </figure>
+              <figure class="sd-shot">
+                <img src="images/notice/sports-day-2026-10/three-leg.jpg" width="1600" height="900" loading="lazy"
+                  alt="발을 함께 묶고 걷는 2인삼각 경기">
+                <figcaption>2인삼각</figcaption>
+              </figure>
+            </div>
+            <p class="sd-more"><a href="/notice/2026-10-sports-day/">가을 운동회 사진·영상 더 보기 →</a></p>
           </div>
         </div>
 
