@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12월 하우스 콘서트 만족도 및 의견 조사 | IMAP STUDIO</title>
+  <meta name="description" content="12월 12일(토) IMAP Studio 하우스 콘서트에 함께해 주신 분들의 짧은 의견을 모읍니다. 1~2분이면 끝나고, 익명으로 참여하실 수 있어요.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+  <!-- Open Graph (카톡으로 링크를 보냈을 때 미리보기) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="IMAP STUDIO">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://imap.jistage.kr/survey/">
+  <meta property="og:title" content="12월 하우스 콘서트 만족도 및 의견 조사">
+  <meta property="og:description" content="12월 12일(토) 하우스 콘서트, 함께해 주셔서 감사합니다. 1~2분이면 끝나는 짧은 의견 조사예요. 익명으로도 참여하실 수 있어요.">
+  <meta property="og:image" content="https://imap.jistage.kr/images/notice/og-2026-12-house-concert.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="12월 하우스 콘서트 만족도 및 의견 조사">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="12월 하우스 콘서트 만족도 및 의견 조사">
+  <meta name="twitter:description" content="12월 12일(토) 하우스 콘서트, 함께해 주셔서 감사합니다. 1~2분이면 끝나는 짧은 의견 조사예요.">
+  <meta name="twitter:image" content="https://imap.jistage.kr/images/notice/og-2026-12-house-concert.jpg">
+
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/notice.css?v=light_20261214a">
+  <link rel="stylesheet" href="/survey/survey.css?v=20261214c">
+</head>
+
+<body class="notice-body survey-body">
+  <div class="sv-preview" id="svPreview" hidden>
+    <strong>미리보기 화면이에요.</strong> 여기서 보낸 응답은 실제로 저장되지 않습니다.
+  </div>
+
+  <header class="notice-nav">
+    <div class="notice-nav-inner">
+      <a class="notice-brand" href="/">
+        IMAP STUDIO<span class="brand-sub">설문</span>
+      </a>
+      <nav class="notice-nav-links" aria-label="상단 메뉴">
+        <a class="notice-nav-link" href="/notice/">공지사항</a>
+        <a class="notice-nav-link is-primary" href="/">홈페이지</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="notice-main sv-main">
+    <header class="sv-head">
+      <p class="sv-eyebrow">2026.12.12 SAT · HOUSE CONCERT</p>
+      <h1 class="sv-title">12월 하우스 콘서트<br class="sv-title-br"> 만족도 및 의견 조사</h1>
+      <p class="sv-lead">
+        12월 12일(토) IMAP Studio 하우스 콘서트에 함께해 주셔서 감사합니다^^ 다음 음악회를 조금씩 더 잘 준비하기 위해
+        솔직한 의견을 듣고 싶어요. 좋았던 점도, 아쉬웠던 점도 편하게 남겨 주시면 큰 도움이 됩니다! (약 1~2분 · 익명 가능)
+      </p>
+      <ul class="sv-meta" aria-label="설문 안내">
+        <li>약 1~2분</li>
+        <li>익명으로도 참여 가능</li>
+        <li>이름은 선택</li>
+      </ul>
+    </header>
+
+    <section class="sv-card" id="survey" aria-labelledby="surveyCardTitle">
+      <h2 class="sv-sr-title" id="surveyCardTitle">하우스 콘서트 의견 조사</h2>
+
+      <form class="sv-form" id="surveyForm" novalidate>
+        <!-- 1 · 자리 선택 (여기서 질문이 갈립니다) -->
+        <fieldset class="sv-q" id="q-role">
+          <legend class="sv-legend">
+            <span class="sv-num" aria-hidden="true">1</span>
+            <span class="sv-q-text">이번 음악회에 어떤 자리로 함께하셨나요?</span>
+            <span class="sv-req" aria-hidden="true">필수</span>
+          </legend>
+          <div class="sv-choice-row">
+            <label class="sv-opt">
+              <input class="sv-radio" type="radio" name="role" value="student" required>
+              <span class="sv-opt-icon" aria-hidden="true">🎸</span>
+              <span class="sv-opt-text">수강생<br>(연주 참여자)</span>
+            </label>
+            <label class="sv-opt">
+              <input class="sv-radio" type="radio" name="role" value="guest">
+              <span class="sv-opt-icon" aria-hidden="true">👏</span>
+              <span class="sv-opt-text">초대 손님<br>(관객)</span>
+            </label>
+          </div>
+          <p class="sv-branch-hint" id="branchHint">고르신 자리에 맞춰 아래 질문이 바뀌어요.</p>
+        </fieldset>
+
+        <div class="sv-branch" id="svBranch">
+          <!-- ─────────── 수강생 (연주 참여자) ─────────── -->
+          <section class="sv-track" id="track-student" data-track="student" aria-label="수강생 설문" hidden>
+            <!-- 2 -->
+            <fieldset class="sv-q" id="q-rating-student">
+              <legend class="sv-legend">
+                <span class="sv-num" aria-hidden="true">2</span>
+                <span class="sv-q-text">이번 음악회 전반적인 만족도는 어떠셨나요?</span>
+                <span class="sv-req" aria-hidden="true">필수</span>
+              </legend>
+              <div class="sv-score-row" role="radiogroup" aria-describedby="scoreCaption-student">
+                <label class="sv-score">
+                  <input class="sv-radio" type="radio" name="rating-student" value="1" aria-label="1점, 아쉬워요">
+                  <span class="sv-score-num">1<span class="sv-score-p">점</span></span>
+                </label>
+                <label class="sv-score">
+                  <input class="sv-radio" type="radio" name="rating-student" value="2" aria-label="2점, 조금 아쉬워요">
+                  <span class="sv-score-num">2<span class="sv-score-p">점</span></span>
+                </label>
+                <label class="sv-score">
+                  <input class="sv-radio" type="radio" name="rating-student" value="3" aria-label="3점, 보통이에요">
+                  <span class="sv-score-num">3<span class="sv-score-p">점</span></span>
+                </label>
+                <label class="sv-score">
+                  <input class="sv-radio" type="radio" name="rating-student" value="4" aria-label="4점, 좋았어요">
+                  <span class="sv-score-num">4<span class="sv-score-p">점</span></span>
+                </label>
+                <label class="sv-score">
+                  <input class="sv-radio" type="radio" name="rating-student" value="5" aria-label="5점, 아주 좋았어요">
+                  <span class="sv-score-num">5<span class="sv-score-p">점</span></span>
+                </label>
+              </div>
+              <p class="sv-score-caption" id="scoreCaption-student" aria-live="polite">1점 아쉬워요 ~ 5점 아주 좋았어요</p>
+            </fieldset>
+
+            <!-- 3 -->
+            <div class="sv-q">
+              <label class="sv-legend" for="q3-student">
+                <span class="sv-num" aria-hidden="true">3</span>
+                <span class="sv-q-text">무대 준비(곡 연습·리허설·진행 안내 등)에서 좋았던 점이나 아쉬웠던 점이 있었나요?</span>
+              </label>
+              <textarea class="sv-textarea" id="q3-student" name="q3" rows="3" maxlength="500"
+                placeholder="예: 리허설 때 순서를 미리 맞춰 봐서 마음이 편했어요"></textarea>
+              <p class="sv-counter" data-counter-for="q3-student">0 / 500</p>
+            </div>
+
+            <!-- 4 -->
+            <div class="sv-q">
+              <label class="sv-legend" for="q4-student">
+                <span class="sv-num" aria-hidden="true">4</span>
+                <span class="sv-q-text">이번에는 옆 홀에서 진행했는데, 소리(음향)나 자리 배치는 연주하기 편하셨나요?</span>
+              </label>
+              <textarea class="sv-textarea" id="q4-student" name="q4" rows="3" maxlength="500"
+                placeholder="예: 옆 홀이라 소리가 가까이 들려서 연주하기 편했어요"></textarea>
+              <p class="sv-counter" data-counter-for="q4-student">0 / 500</p>
+            </div>
+
+            <!-- 5 -->
+            <div class="sv-q">
+              <label class="sv-legend" for="q5-student">
+                <span class="sv-num" aria-hidden="true">5</span>
+                <span class="sv-q-text">직접 무대에 서 보시면서 가장 기억에 남았던 순간이나 새롭게 느낀 점이 있다면 알려주세요.</span>
+              </label>
+              <textarea class="sv-textarea" id="q5-student" name="q5" rows="3" maxlength="500"
+                placeholder="예: 마지막 인사할 때 박수 소리가 크게 들려서 좋았어요"></textarea>
+              <p class="sv-counter" data-counter-for="q5-student">0 / 500</p>
+            </div>
+
+            <!-- 6 -->
+            <div class="sv-q">
+              <label class="sv-legend" for="q6-student">
+                <span class="sv-num" aria-hidden="true">6</span>
+                <span class="sv-q-text">다음 음악회(정기 연주회)에서 해 보고 싶은 곡이나 바라는 점이 있나요?</span>
+              </label>
+              <textarea class="sv-textarea" id="q6-student" name="q6" rows="3" maxlength="500"
+                placeholder="예: 다음엔 듀오로 한 곡 해 보고 싶어요"></textarea>
+              <p class="sv-counter" data-counter-for="q6-student">0 / 500</p>
+            </div>
+
+            <!-- 7 -->
+            <div class="sv-q">
+              <label class="sv-legend" for="name-student">
+                <span class="sv-num" aria-hidden="true">7</span>
+                <span class="sv-q-text">성함</span>
+                <span class="sv-opt-mark">선택 입력 · 적지 않으셔도 됩니다</span>
+              </label>
+              <input class="sv-input" id="name-student" name="name" type="text" maxlength="20" autocomplete="name"
+                placeholder="적지 않으셔도 됩니다">
+            </div>
+          </section>
+
+          <!-- ─────────── 초대 손님 (관객) ─────────── -->
+          <section class="sv-track" id="track-guest" data-track="guest" aria-label="초대 손님 설문" hidden>
+            <!-- 2 -->
+            <fieldset class="sv-q" id="q-rating-guest">
+              <legend class="sv-legend">
+                <span class="sv-num" aria-hidden="true">2</span>
+                <span class="sv-q-text">오늘 음악회 분위기와 전체적인 진행은 어떠셨나요?</span>
+                <span class="sv-req" aria-hidden="true">필수</span>
+              </legend>
+              <div class="sv-score-row" role="radiogroup" aria-describedby="scoreCaption-guest">
+                <label class="sv-score">
+                  <input class="sv-radio" type="radio" name="rating-guest" value="1" aria-label="1점, 아쉬워요">
+                  <span class="sv-score-num">1<span class="sv-score-p">점</span></span>
+                </label>
+                <label class="sv-score">
+                  <input class="sv-radio" type="radio" name="rating-guest" value="2" aria-label="2점, 조금 아쉬워요">
+                  <span class="sv-score-num">2<span class="sv-score-p">점</span></span>
+                </label>
+                <label class="sv-score">
+                  <input class="sv-radio" type="radio" name="rating-guest" value="3" aria-label="3점, 보통이에요">
+                  <span class="sv-score-num">3<span class="sv-score-p">점</span></span>
+                </label>
+                <label class="sv-score">
+                  <input class="sv-radio" type="radio" name="rating-guest" value="4" aria-label="4점, 좋았어요">
+                  <span class="sv-score-num">4<span class="sv-score-p">점</span></span>
+                </label>
+                <label class="sv-score">
+                  <input class="sv-radio" type="radio" name="rating-guest" value="5" aria-label="5점, 아주 좋았어요">
+                  <span class="sv-score-num">5<span class="sv-score-p">점</span></span>
+                </label>
+              </div>
+              <p class="sv-score-caption" id="scoreCaption-guest" aria-live="polite">1점 아쉬워요 ~ 5점 아주 좋았어요</p>
+            </fieldset>
+
+            <!-- 3 -->
+            <div class="sv-q">
+              <label class="sv-legend" for="q3-guest">
+                <span class="sv-num" aria-hidden="true">3</span>
+                <span class="sv-q-text">가장 인상 깊었거나 기억에 남았던 무대가 있다면 알려주세요.</span>
+              </label>
+              <textarea class="sv-textarea" id="q3-guest" name="q3" rows="3" maxlength="500"
+                placeholder="예: 마지막 앙상블 무대가 특히 좋았어요"></textarea>
+              <p class="sv-counter" data-counter-for="q3-guest">0 / 500</p>
+            </div>
+
+            <!-- 4 -->
+            <div class="sv-q">
+              <label class="sv-legend" for="q4-guest">
+                <span class="sv-num" aria-hidden="true">4</span>
+                <span class="sv-q-text">이번에는 옆 홀에서 소박하게 진행했는데, 자리나 소리(음향), 관람하시는 데 불편한 점은 없으셨나요?</span>
+              </label>
+              <textarea class="sv-textarea" id="q4-guest" name="q4" rows="3" maxlength="500"
+                placeholder="예: 뒤쪽 자리에서도 소리가 잘 들려서 좋았어요"></textarea>
+              <p class="sv-counter" data-counter-for="q4-guest">0 / 500</p>
+            </div>
+
+            <!-- 5 -->
+            <div class="sv-q">
+              <label class="sv-legend" for="q5-guest">
+                <span class="sv-num" aria-hidden="true">5</span>
+                <span class="sv-q-text">전체 진행 시간(약 1시간 반)이나 순서지는 보시고 따라가기에 적당했나요?</span>
+              </label>
+              <textarea class="sv-textarea" id="q5-guest" name="q5" rows="3" maxlength="500"
+                placeholder="예: 1시간 반이라 지루하지 않게 잘 봤어요"></textarea>
+              <p class="sv-counter" data-counter-for="q5-guest">0 / 500</p>
+            </div>
+
+            <!-- 6 -->
+            <div class="sv-q">
+              <label class="sv-legend" for="q6-guest">
+                <span class="sv-num" aria-hidden="true">6</span>
+                <span class="sv-q-text">다음에도 이런 하우스 콘서트가 열린다면 다시 오고 싶으신가요? 스튜디오에 전하고 싶은 말도 자유롭게 남겨 주세요.</span>
+              </label>
+              <textarea class="sv-textarea" id="q6-guest" name="q6" rows="3" maxlength="500"
+                placeholder="예: 다음에도 꼭 오고 싶어요. 아이가 음악을 더 좋아하게 된 것 같아요"></textarea>
+              <p class="sv-counter" data-counter-for="q6-guest">0 / 500</p>
+            </div>
+
+            <!-- 7 -->
+            <div class="sv-q">
+              <label class="sv-legend" for="name-guest">
+                <span class="sv-num" aria-hidden="true">7</span>
+                <span class="sv-q-text">성함</span>
+                <span class="sv-opt-mark">선택 입력 · 적지 않으셔도 됩니다</span>
+              </label>
+              <input class="sv-input" id="name-guest" name="name" type="text" maxlength="20" autocomplete="name"
+                placeholder="적지 않으셔도 됩니다">
+            </div>
+          </section>
+        </div>
+
+        <div class="sv-submit-wrap" id="svSubmitWrap" hidden>
+          <button type="submit" class="sv-submit" id="surveySubmit">보내기</button>
+          <p class="sv-status" id="surveyStatus" role="status" aria-live="polite"></p>
+          <p class="sv-privacy">
+            적어 주신 내용은 다음 무대와 수업을 준비하는 데에만 씁니다. 이름을 적지 않으셔도 괜찮아요.
+          </p>
+        </div>
+      </form>
+
+      <div class="sv-done" id="surveyDone" hidden>
+        <div class="sv-done-icon" aria-hidden="true">✓</div>
+        <p class="sv-done-title">잘 받았어요. 고맙습니다^^</p>
+        <p class="sv-done-line" id="surveyDoneLine">남겨 주신 의견은 다음 무대와 수업을 준비하는 데에 소중히 쓰겠습니다.</p>
+        <div class="sv-done-actions">
+          <a class="n-btn n-btn-outline" href="/">스튜디오 홈페이지</a>
+          <button type="button" class="n-btn n-btn-ghost" id="surveyAgain">한 번 더 보내기</button>
+        </div>
+        <p class="sv-done-hint">가족이 함께 오셨다면 이 버튼으로 이어서 남길 수 있어요.</p>
+      </div>
+
+      <noscript>
+        <p class="sv-noscript">지금 화면에서는 설문을 보낼 수 없어요. 스튜디오 홈페이지의 문의하기로 편하게 알려 주세요.</p>
+      </noscript>
+    </section>
+  </main>
+
+  <footer class="notice-foot">
+    <p>IMAP Studio · 인웅 뮤직 어드벤처 플레이그라운드</p>
+    <p>경기도 광명시 도덕로 56, 중앙하이츠상가동 3층 304호</p>
+    <p><a href="/">스튜디오 홈페이지</a> · <a href="/notice/">공지사항 전체 보기</a></p>
+    <p>© 2026 IMAP STUDIO. All rights reserved. · Managed by Jiae Kim</p>
+  </footer>
+
+  <script src="/survey/survey.js?v=20261214c"></script>
+</body>
+
+</html>

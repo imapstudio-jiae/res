@@ -94,7 +94,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="/notice.css?v=light_20261213d">
+  <link rel="stylesheet" href="/notice.css?v=light_20261214a">
 
   <!-- 후기 글 전용 스타일 (사진 그리드) -->
   <style>
@@ -136,10 +136,10 @@
     }
 
     .rc-photo figcaption {
-      padding: 9px 13px 11px;
+      padding: 10px 14px 12px;
       font-family: var(--nb-font-ko);
-      font-size: 12.5px;
-      line-height: 1.55;
+      font-size: 15px;
+      line-height: 1.6;
       color: var(--nb-muted);
       letter-spacing: -0.01em;
       word-break: keep-all;
@@ -149,6 +149,15 @@
       .rc-photos {
         grid-template-columns: 1fr;
         gap: 10px;
+      }
+    }
+
+    /* 휴대폰에서 사진 설명도 읽기 편하게 */
+    @media (max-width: 720px) {
+      .rc-photo figcaption {
+        font-size: 15.5px;
+        line-height: 1.6;
+        color: var(--nb-text);
       }
     }
   </style>
@@ -208,14 +217,14 @@
             <div class="notice-info-row"><dt>일시</dt><dd><strong>2026년 12월 12일(토) 오후 3시 30분~5시</strong></dd></div>
             <div class="notice-info-row"><dt>장소</dt><dd>IMAP Studio · 경기도 광명시 도덕로 56, 중앙하이츠상가동 3층 304호</dd></div>
             <div class="notice-info-row"><dt>무대</dt><dd>13순서 — 솔로 · 듀오 · 앙상블 · 노래 · 댄스</dd></div>
-            <div class="notice-info-row"><dt>함께한 사람</dt><dd>성인 수강생 · 선생님 · 가족과 지인</dd></div>
+            <div class="notice-info-row"><dt>함께한 사람</dt><dd>성인 수강생 · 초·중등 찬조 학생 · 선생님 · 가족과 지인</dd></div>
             <div class="notice-info-row"><dt>문의</dt><dd><span class="info-phone"><a href="/#booking">홈페이지 온라인 문의</a></span></dd></div>
       </dl>
 
       <div class="notice-body-copy">
 
         <p>12월 12일(토) 오후 3시 30분, 스튜디오에서 <strong>12월 하우스 콘서트</strong>를 열었습니다.
-          2시 30분부터 모여 줄을 풀고 리허설을 한 뒤, 세 시 반에 첫 무대를 올렸습니다.</p>
+          2시 30분부터 모여 손을 풀고 리허설을 한 뒤, 세 시 반에 첫 무대를 올렸습니다.</p>
         <p>〈에델바이스〉로 문을 열고 솔로와 듀오, 앙상블, 최수연 님의 편지 낭독, 셔플 댄스,
           그리고 다 같이 부르는 노래까지 13순서를 이어 갔습니다.</p>
         <p>무대에 설수록 여유가 생기고 소리도 점점 풍성해지는 게 느껴졌습니다.
@@ -280,8 +289,8 @@
           </figure>
           <figure class="rc-photo">
             <img src="/images/notice/recap-2026-12-12/ensemble.jpg" width="1600" height="842" loading="lazy"
-              alt="여럿이 맞춰 연주한 앙상블 무대">
-            <figcaption>여럿이 맞춰 연주한 앙상블 무대</figcaption>
+              alt="학생들이 찬조 출연해 함께 연주한 앙상블 무대">
+            <figcaption>학생들이 찬조 출연해 주어 선생님, 성인 수강생, 초·중등 학생이 함께 만든 무대</figcaption>
           </figure>
           <figure class="rc-photo">
             <img src="/images/notice/recap-2026-12-12/signboard.jpg" width="1300" height="975" loading="lazy"

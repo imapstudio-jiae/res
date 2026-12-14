@@ -1,0 +1,819 @@
+/* ==========================================================================
+   IMAP STUDIO — 12월 하우스 콘서트 만족도 및 의견 조사 (/survey/)
+   쿨화이트 & 아이스 블루 라이트 테마 · notice.css의 토큰과 버튼을 그대로 씁니다.
+   노안 배려: 글씨는 크고 진하게(본문 17~18px, 힌트 15px 이상),
+   버튼·입력칸은 넉넉하게(최소 56~62px), 대비는 높게.
+   ========================================================================== */
+
+.survey-body {
+  --sv-blue: #1E4E8C;
+  --sv-blue-strong: #163B6B;
+  --sv-blue-soft: #EAF2FC;
+  --sv-blue-line: #BBD3EE;
+  --sv-teal: #0F766E;
+  --sv-teal-soft: #F0FDFA;
+  --sv-ink: #16233A;
+  --sv-body: #26364E;
+  --sv-hint: #44546B;
+}
+
+.sv-main {
+  max-width: 760px;
+  padding-top: 34px;
+}
+
+/* 이 페이지에서는 상단 버튼도 페이지 색(아이스 블루)으로 맞춥니다 */
+.survey-body .notice-nav-link.is-primary {
+  background: var(--sv-blue);
+}
+
+.survey-body .notice-nav-link.is-primary:hover,
+.survey-body .notice-nav-link.is-primary:focus-visible {
+  background: var(--sv-blue-strong);
+  color: #FFFFFF;
+}
+
+.survey-body .notice-nav-link {
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.survey-body .notice-brand span.brand-sub {
+  font-size: 12.5px;
+}
+
+/* 스크롤로 이동할 때 붙박이 머리말에 글자가 가리지 않게 */
+.sv-q,
+.sv-head {
+  scroll-margin-top: 86px;
+}
+
+/* ── 미리보기 안내 (운영 도메인에서는 JS가 숨김) ─────────────────────── */
+.sv-preview {
+  margin: 0;
+  padding: 11px 18px;
+  background: #FEF3C7;
+  border-bottom: 1px solid #F5D48A;
+  color: #6B2E08;
+  font-size: 15px;
+  line-height: 1.6;
+  text-align: center;
+  word-break: keep-all;
+}
+
+.sv-preview strong {
+  font-weight: 800;
+}
+
+/* ── 머리말 ──────────────────────────────────────────────────────────── */
+.sv-head {
+  margin: 6px 0 22px;
+}
+
+.sv-eyebrow {
+  margin: 0 0 10px;
+  font-family: var(--nb-font-en);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--sv-blue);
+}
+
+.sv-title {
+  margin: 0 0 14px;
+  font-size: 31px;
+  line-height: 1.32;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--sv-ink);
+  word-break: keep-all;
+}
+
+.sv-lead {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.85;
+  color: var(--sv-body);
+  word-break: keep-all;
+}
+
+.sv-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 15px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sv-meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  border: 1px solid var(--nb-line);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--sv-hint);
+  white-space: nowrap;
+}
+
+.sv-meta li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sv-blue-line);
+}
+
+/* ── 카드 ────────────────────────────────────────────────────────────── */
+.sv-card {
+  position: relative;
+  margin: 0 0 26px;
+  padding: 28px 26px 26px;
+  border-radius: 20px;
+  background:
+    radial-gradient(130% 80% at 100% 0%, rgba(30, 78, 140, 0.07), rgba(30, 78, 140, 0) 60%),
+    linear-gradient(170deg, #FFFFFF 0%, #F6FAFE 100%);
+  border: 1px solid var(--nb-line);
+  box-shadow: 0 14px 38px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+
+.sv-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, var(--sv-blue) 0%, #2F7BB8 55%, var(--sv-teal) 100%);
+}
+
+.sv-sr-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.sv-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ── 문항 ────────────────────────────────────────────────────────────── */
+.sv-q {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.sv-legend {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 13px;
+  padding: 0;
+  font-size: 17.5px;
+  font-weight: 800;
+  line-height: 1.55;
+  letter-spacing: -0.02em;
+  color: var(--sv-ink);
+  word-break: keep-all;
+  cursor: default;
+}
+
+label.sv-legend {
+  cursor: pointer;
+}
+
+.sv-num {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--sv-blue-soft);
+  border: 1px solid var(--sv-blue-line);
+  color: var(--sv-blue);
+  font-family: var(--nb-font-en);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.sv-q-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sv-req,
+.sv-opt-mark {
+  flex: 0 0 auto;
+  margin-top: 4px;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.sv-req {
+  background: var(--sv-blue);
+  color: #FFFFFF;
+}
+
+.sv-opt-mark {
+  background: #F1F5F9;
+  border: 1px solid var(--nb-line);
+  color: #334155;
+}
+
+/* 라디오는 보이지 않게 감추되 키보드 포커스는 살립니다 */
+.sv-radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── 1번: 자리 선택 ──────────────────────────────────────────────────── */
+.sv-choice-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sv-opt {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 112px;
+  padding: 16px 10px;
+  text-align: center;
+  background: #FFFFFF;
+  border: 2px solid var(--nb-line-strong);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sv-opt:hover {
+  background: #F0F6FC;
+  border-color: #94A3B8;
+}
+
+.sv-opt-icon {
+  font-size: 23px;
+  line-height: 1;
+}
+
+.sv-opt-text {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.5;
+  color: var(--sv-ink);
+  word-break: keep-all;
+}
+
+.sv-opt.is-checked {
+  background: var(--sv-blue-soft);
+  border-color: var(--sv-blue);
+  box-shadow: 0 0 0 4px rgba(30, 78, 140, 0.12);
+}
+
+.sv-opt.is-checked::after {
+  content: "✓";
+  position: absolute;
+  top: 8px;
+  right: 11px;
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--sv-blue);
+}
+
+.sv-opt.is-checked .sv-opt-text {
+  color: var(--sv-blue-strong);
+}
+
+/* ── 1번을 고르기 전 안내 · 갈라지는 문항 ────────────────────────────── */
+.sv-branch-hint {
+  margin: 13px 0 0;
+  padding: 12px 14px;
+  background: #F6FAFE;
+  border: 1px dashed var(--sv-blue-line);
+  border-radius: 10px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--sv-body);
+  text-align: center;
+  word-break: keep-all;
+}
+
+.sv-branch-hint[hidden],
+.sv-branch-hint.is-off {
+  display: none !important;
+}
+
+.sv-branch-hint::before {
+  content: "↓ ";
+  color: var(--sv-blue);
+  font-weight: 800;
+}
+
+.sv-track {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  animation: svTrackIn 0.28s ease both;
+}
+
+.sv-track[hidden] {
+  display: none !important;
+}
+
+@keyframes svTrackIn {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-track {
+    animation: none;
+  }
+}
+
+/* ── 2번: 1~5점 ──────────────────────────────────────────────────────── */
+.sv-score-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.sv-score {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 68px;
+  background: #FFFFFF;
+  border: 2px solid var(--nb-line-strong);
+  border-radius: 13px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sv-score:hover {
+  background: #F0F6FC;
+  border-color: #94A3B8;
+}
+
+.sv-score-num {
+  font-family: var(--nb-font-en);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--sv-ink);
+}
+
+.sv-score-p {
+  margin-left: 1px;
+  font-family: var(--nb-font-ko);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sv-hint);
+}
+
+.sv-score.is-checked {
+  background: var(--sv-blue);
+  border-color: var(--sv-blue);
+  box-shadow: 0 6px 16px rgba(30, 78, 140, 0.22);
+}
+
+.sv-score.is-checked .sv-score-num,
+.sv-score.is-checked .sv-score-p {
+  color: #FFFFFF;
+}
+
+.sv-score-caption {
+  margin: 11px 0 0;
+  min-height: 1.5em;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--sv-blue);
+  letter-spacing: -0.01em;
+}
+
+/* ── 3~5번: 주관식 ───────────────────────────────────────────────────── */
+.sv-textarea,
+.sv-input {
+  display: block;
+  width: 100%;
+  font-family: var(--nb-font-ko);
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--sv-ink);
+  background: #FFFFFF;
+  border: 2px solid var(--nb-line-strong);
+  border-radius: 12px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sv-textarea {
+  min-height: 112px;
+  padding: 14px 16px;
+  resize: vertical;
+}
+
+.sv-input {
+  min-height: 58px;
+  padding: 0 16px;
+  font-weight: 700;
+}
+
+.sv-textarea::placeholder,
+.sv-input::placeholder {
+  color: #5C6B80;
+  font-weight: 500;
+  opacity: 1;
+}
+
+.sv-textarea:focus,
+.sv-input:focus {
+  outline: none;
+  border-color: var(--sv-blue);
+  box-shadow: 0 0 0 4px rgba(30, 78, 140, 0.13);
+}
+
+.sv-counter {
+  margin: 7px 2px 0;
+  font-family: var(--nb-font-en);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--sv-hint);
+  text-align: right;
+}
+
+/* ── 보내기 ──────────────────────────────────────────────────────────── */
+.sv-submit-wrap {
+  margin-top: 4px;
+  padding-top: 22px;
+  border-top: 1px dashed var(--nb-line);
+}
+
+.sv-submit-wrap[hidden] {
+  display: none !important;
+}
+
+.sv-submit {
+  width: 100%;
+  min-height: 62px;
+  font-family: var(--nb-font-ko);
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  color: #FFFFFF;
+  background: var(--sv-blue);
+  border: 0;
+  border-radius: 14px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(30, 78, 140, 0.20);
+  transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+.sv-submit:hover {
+  background: var(--sv-blue-strong);
+  box-shadow: 0 10px 24px rgba(30, 78, 140, 0.26);
+}
+
+.sv-submit:active {
+  transform: translateY(1px);
+}
+
+.sv-submit:disabled {
+  opacity: 0.7;
+  cursor: progress;
+  box-shadow: none;
+}
+
+.sv-status {
+  margin: 11px 0 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--sv-teal);
+  word-break: keep-all;
+}
+
+.sv-status.is-error {
+  color: #B91C1C;
+}
+
+.sv-status:empty {
+  display: none;
+}
+
+.sv-privacy {
+  margin: 11px 0 0;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--sv-hint);
+  word-break: keep-all;
+}
+
+/* 필수 문항을 놓쳤을 때 */
+.sv-q.is-error .sv-legend {
+  color: #B91C1C;
+}
+
+.sv-q.is-error .sv-choice-row,
+.sv-q.is-error .sv-score-row {
+  border-radius: 14px;
+  box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.16);
+}
+
+/* ── 보낸 뒤 ─────────────────────────────────────────────────────────── */
+.sv-form[hidden],
+.sv-done[hidden] {
+  display: none !important;
+}
+
+.sv-done {
+  padding: 14px 4px 6px;
+  text-align: center;
+}
+
+.sv-done-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  background: var(--sv-teal-soft);
+  border: 2px solid #5EEAD4;
+  color: var(--sv-teal);
+  font-size: 27px;
+  font-weight: 900;
+}
+
+.sv-done-title {
+  margin: 0 0 9px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--sv-ink);
+}
+
+.sv-done-line {
+  margin: 0 auto;
+  max-width: 30em;
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--sv-body);
+  word-break: keep-all;
+}
+
+.sv-done-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 22px 0 0;
+}
+
+.sv-done-actions .n-btn {
+  font-size: 16px;
+  padding: 13px 22px;
+}
+
+.sv-done-hint {
+  margin: 15px 0 0;
+  font-size: 15.5px;
+  color: var(--sv-hint);
+  word-break: keep-all;
+}
+
+.sv-noscript {
+  margin: 18px 0 0;
+  padding: 13px 15px;
+  background: #FEF3C7;
+  border: 1px solid #F5D48A;
+  border-radius: 10px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #6B2E08;
+  word-break: keep-all;
+}
+
+/* 사이트 푸터도 이 페이지에서는 조금 크게 */
+.survey-body .notice-foot p {
+  font-size: 15px;
+  color: var(--sv-hint);
+}
+
+/* ── 좁은 화면 ───────────────────────────────────────────────────────── */
+@media (max-width: 720px) {
+  .sv-main {
+    max-width: none;
+    padding: 22px 16px 60px;
+  }
+
+  .sv-title {
+    font-size: 26px;
+    line-height: 1.38;
+  }
+
+  .sv-title-br {
+    display: inline;
+  }
+
+  .sv-lead {
+    font-size: 17.5px;
+    line-height: 1.82;
+  }
+
+  .sv-meta {
+    gap: 6px;
+  }
+
+  .sv-meta li {
+    font-size: 15px;
+    padding: 6px 11px;
+  }
+
+  .sv-card {
+    padding: 22px 17px 20px;
+    border-radius: 16px;
+  }
+
+  .sv-form {
+    gap: 22px;
+  }
+
+  .sv-track {
+    gap: 22px;
+  }
+
+  .sv-legend {
+    font-size: 17.5px;
+    gap: 8px;
+  }
+
+  .sv-num {
+    width: 25px;
+    height: 25px;
+    font-size: 13px;
+  }
+
+  .sv-opt {
+    min-height: 108px;
+    padding: 14px 8px;
+  }
+
+  .sv-opt-text {
+    font-size: 17px;
+  }
+
+  .sv-opt-mark {
+    font-size: 12.5px;
+    padding: 3px 7px;
+  }
+
+  .sv-branch-hint {
+    font-size: 16px;
+  }
+
+  .sv-score-row {
+    gap: 6px;
+  }
+
+  .sv-score {
+    min-height: 62px;
+  }
+
+  .sv-score-num {
+    font-size: 23px;
+  }
+
+  .sv-score-p {
+    font-size: 12.5px;
+  }
+
+  .sv-score-caption {
+    font-size: 16px;
+  }
+
+  .sv-textarea,
+  .sv-input {
+    font-size: 17px;
+  }
+
+  .sv-textarea {
+    min-height: 118px;
+  }
+
+  .sv-input {
+    min-height: 58px;
+  }
+
+  .sv-submit {
+    min-height: 62px;
+    font-size: 19px;
+  }
+
+  .sv-privacy {
+    font-size: 15.5px;
+  }
+
+  .sv-done-title {
+    font-size: 21px;
+  }
+
+  .sv-done-line {
+    font-size: 17.5px;
+  }
+
+  .sv-done-actions .n-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    font-size: 16.5px;
+    padding: 14px 18px;
+  }
+
+  .sv-preview {
+    font-size: 15px;
+    padding: 10px 12px;
+  }
+
+  .survey-body .notice-nav-inner {
+    padding: 0 16px;
+  }
+
+  .survey-body .notice-nav-link {
+    font-size: 15px;
+    padding: 8px 12px;
+  }
+
+  .survey-body .notice-foot {
+    padding: 24px 18px 36px;
+  }
+}
+
+@media (max-width: 380px) {
+  .sv-title {
+    font-size: 24px;
+  }
+
+  .sv-lead {
+    font-size: 17px;
+  }
+
+  .sv-legend {
+    font-size: 16.5px;
+  }
+
+  .sv-opt-text {
+    font-size: 16px;
+  }
+
+  .sv-score {
+    min-height: 58px;
+  }
+
+  .sv-score-num {
+    font-size: 21px;
+  }
+
+  .sv-score-p {
+    display: none;
+  }
+}

@@ -14,8 +14,8 @@
   --nb-line-strong: #CBD5E1;
   --nb-text: #334155;
   --nb-title: #0F172A;
-  --nb-muted: #475569;
-  --nb-dim: #64748B;
+  --nb-muted: #3A4757;
+  --nb-dim: #4A5769;
   --nb-amber: #B45309;
   --nb-mint: #0F766E;
   --nb-violet: #6D28D9;
@@ -1788,5 +1788,407 @@ body.notice-body a {
   .video-cta {
     grid-column: 2 / -1;
     font-size: 12px;
+  }
+}
+
+/* ==========================================================================
+   4. 노안 배려 — 휴대폰(≤720px) 글씨 크기·대비 확대
+   휴대폰 첫 화면에서 바로 읽히도록 본문 17.5px, 리드문 17.5px 기준으로 올린다.
+   (데스크톱 화면 값은 위 규칙 그대로 두고, 이 블록에서 모바일만 덮어쓴다)
+   ========================================================================== */
+@media (max-width: 720px) {
+
+  /* 기본 글씨 */
+  body.notice-body {
+    font-size: 17px;
+    line-height: 1.8;
+  }
+
+  /* 상단 바 */
+  .notice-brand {
+    font-size: 16.5px;
+  }
+
+  .notice-nav-link {
+    font-size: 14px;
+    padding: 8px 13px;
+  }
+
+  .notice-crumb {
+    font-size: 13.5px;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  /* ---------- 목록 페이지 ---------- */
+  .notice-eyebrow {
+    font-size: 12.5px;
+    letter-spacing: 0.14em;
+    margin-bottom: 8px;
+  }
+
+  .notice-page-title {
+    font-size: 27px;
+  }
+
+  .notice-page-lead {
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--nb-text);
+  }
+
+  /* 한글이 단어 중간에서 끊기지 않게 (주소·안내문) */
+  .notice-page-lead,
+  .notice-contact-text,
+  .notice-foot p,
+  .notice-quote {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  .notice-item {
+    padding: 16px 15px;
+    gap: 13px;
+  }
+
+  .notice-item-title {
+    font-size: 19px;
+    line-height: 1.42;
+  }
+
+  .notice-item-summary {
+    font-size: 16.5px;
+    line-height: 1.7;
+    -webkit-line-clamp: 3;
+  }
+
+  .notice-item-meta {
+    font-size: 14.5px;
+    column-gap: 12px;
+    row-gap: 2px;
+    word-spacing: 0.12em;
+  }
+
+  /* 작성일과 행사 일시를 두 줄로 나누고, 줄 끝에 가운뎃점만 남지 않게 한다 */
+  .notice-item-meta > span:first-child {
+    flex: 0 0 100%;
+  }
+
+  .notice-item-meta > span:first-child::before {
+    content: "작성 ";
+  }
+
+  .notice-item-meta .dot {
+    display: none;
+  }
+
+  /* 날짜와 장소가 붙어 보이지 않게 항목끼리 줄바꿈은 허용하되, 한 항목은 쪼개지 않는다 */
+  .notice-item-meta > span {
+    white-space: nowrap;
+  }
+
+  .nb-tag {
+    font-size: 12.5px;
+    padding: 3px 10px;
+  }
+
+  .nb-all-link {
+    font-size: 15.5px;
+  }
+
+  /* 메인 페이지 안의 게시판 목록 */
+  .nb-title {
+    font-size: 19px;
+  }
+
+  .nb-summary {
+    font-size: 17px;
+    line-height: 1.65;
+  }
+
+  .nb-date-day {
+    font-size: 16px;
+  }
+
+  .nb-date-dow {
+    font-size: 12px;
+  }
+
+  /* ---------- 상세 페이지 ---------- */
+  .notice-article {
+    padding: 24px 18px 30px;
+  }
+
+  .notice-article-head {
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+  }
+
+  .notice-article-title {
+    font-size: 26px;
+    line-height: 1.34;
+    margin: 9px 0 12px;
+  }
+
+  .notice-article-lead {
+    font-size: 17.5px;
+    line-height: 1.75;
+    color: var(--nb-text);
+    margin-bottom: 16px;
+  }
+
+  .notice-article-meta {
+    font-size: 14.5px;
+    column-gap: 12px;
+    row-gap: 2px;
+    line-height: 1.6;
+    word-spacing: 0.12em;
+  }
+
+  /* 작성일은 첫 줄에, 행사 일시·장소는 둘째 줄에 모아 읽기 쉽게.
+     줄이 바뀌 때 가운뎃점만 남거나 앞에 붙지 않도록 점은 감춘다. */
+  .notice-article-meta > span:first-child {
+    flex: 0 0 100%;
+  }
+
+  .notice-article-meta > span[aria-hidden="true"] {
+    display: none;
+  }
+
+  .notice-article-meta > span {
+    white-space: nowrap;
+  }
+
+  /* 정보표 */
+  .notice-info {
+    padding: 16px 16px;
+    margin-bottom: 26px;
+  }
+
+  .notice-info-row {
+    grid-template-columns: 74px minmax(0, 1fr);
+    gap: 9px;
+    padding: 9px 0;
+  }
+
+  .notice-info-row dt {
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  .notice-info-row dd {
+    font-size: 16.5px;
+    line-height: 1.7;
+  }
+
+  .notice-info-row dd .info-phone {
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  /* 본문 */
+  .notice-body-copy {
+    font-size: 17.5px;
+    line-height: 1.8;
+  }
+
+  .notice-body-copy p {
+    margin-bottom: 18px;
+  }
+
+  .notice-body-copy strong {
+    color: var(--nb-title);
+    font-weight: 700;
+  }
+
+  .notice-h2 {
+    font-size: 20px;
+    line-height: 1.45;
+    margin: 32px 0 13px;
+    padding-left: 11px;
+  }
+
+  .notice-quote {
+    font-size: 16px;
+    line-height: 1.75;
+    padding: 14px 16px;
+  }
+
+  /* 순서 목록 */
+  .prog-section {
+    margin: 20px 0 4px;
+  }
+
+  .prog-section-title {
+    font-size: 12.5px;
+    margin-bottom: 8px;
+  }
+
+  .prog-section-title span.ko {
+    font-size: 15px;
+  }
+
+  .prog-item {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 9px;
+    padding: 12px 2px;
+  }
+
+  .prog-num {
+    font-size: 14px;
+  }
+
+  .prog-piece {
+    font-size: 17px;
+    line-height: 1.55;
+  }
+
+  .prog-perf {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-top: 3px;
+  }
+
+  /* 신청 안내 박스 */
+  .apply-box {
+    padding: 18px 16px;
+  }
+
+  .apply-box h3 {
+    font-size: 17px;
+  }
+
+  .apply-list li {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* 사진 캡션 */
+  .poster-cap {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-top: 9px;
+  }
+
+  /* 저장/복사 안내 */
+  .save-hint {
+    font-size: 14.5px;
+    line-height: 1.7;
+    padding: 11px 13px;
+  }
+
+  .copy-note {
+    font-size: 14px;
+  }
+
+  /* 버튼 */
+  .n-btn {
+    font-size: 16px;
+    padding: 12px 18px;
+  }
+
+  /* 이전·다음 글 */
+  .notice-pager {
+    margin-top: 24px;
+    gap: 10px;
+  }
+
+  .notice-pager-link {
+    padding: 13px 14px;
+  }
+
+  .notice-pager-label {
+    font-size: 12px;
+  }
+
+  .notice-pager-title {
+    font-size: 16.5px;
+    line-height: 1.45;
+  }
+
+  .notice-pager-link.is-list {
+    font-size: 16.5px;
+    padding: 15px 20px;
+  }
+
+  /* 하단 문의 · 푸터 */
+  .notice-contact {
+    padding: 20px 18px;
+    gap: 12px;
+  }
+
+  .notice-contact-text {
+    font-size: 15.5px;
+    line-height: 1.7;
+  }
+
+  .notice-contact-text strong {
+    font-size: 17px;
+  }
+
+  .notice-foot p {
+    font-size: 13.5px;
+    line-height: 1.75;
+  }
+
+  /* 라이트박스 닫기 */
+  .lightbox-close {
+    font-size: 15px;
+    padding: 9px 18px;
+  }
+
+  /* RSVP (크리스마스 파티) */
+  .rsvp-eyebrow {
+    font-size: 13px;
+  }
+
+  .rsvp-lead {
+    font-size: 16.5px;
+    line-height: 1.7;
+  }
+
+  .rsvp-label {
+    font-size: 15px;
+  }
+
+  .rsvp-status {
+    font-size: 15px;
+  }
+
+  .rsvp-hint {
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .rsvp-done-sub {
+    font-size: 14.5px;
+  }
+
+  .rsvp-again {
+    font-size: 15px;
+  }
+
+  /* 영상 목록 (소리샘) */
+  .video-title {
+    font-size: 17px;
+  }
+
+  .video-title em {
+    font-size: 15.5px;
+  }
+
+  .video-perf {
+    font-size: 14.5px;
+  }
+
+  .video-cta {
+    font-size: 13.5px;
+  }
+
+  .video-note {
+    font-size: 14px;
   }
 }
