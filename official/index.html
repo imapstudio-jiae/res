@@ -110,7 +110,7 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=light_20261213d">
+  <link rel="stylesheet" href="style.css?v=light_20261215a">
 
   <!-- 야외 활동 사진 (운동회) -->
   <style>
@@ -205,9 +205,22 @@
         grid-column: auto;
       }
     }
+
+    /* 모바일 사진 캡션 글씨 확대 (본문 17.5px 기준에 맞춤) */
+    @media (max-width: 768px) {
+      .sd-shot figcaption {
+        padding: 11px 14px 13px;
+        font-size: 15px;
+        line-height: 1.55;
+      }
+
+      .sd-more {
+        font-size: 15.5px;
+      }
+    }
   </style>
   <!-- 공지사항 게시판 (목록 전용 스타일) -->
-  <link rel="stylesheet" href="/notice.css?v=light_20261214a">
+  <link rel="stylesheet" href="/notice.css?v=light_20261215a">
 </head>
 
 <body class="studio-body">
@@ -912,6 +925,10 @@
               <div class="quote-box">
                 혼자서는 망설였던 무대도 멤버들과의 협연과 응원의 시선이 함께하면 나의 첫 공연이 됩니다.
               </div>
+              <a class="card-recap-link" href="/notice/2026-12-house-concert/">
+                지난 12월 하우스 콘서트 현장 보기
+                <span class="card-recap-arrow" aria-hidden="true">→</span>
+              </a>
             </article>
 
             <article class="slate-card-steel stage-card">

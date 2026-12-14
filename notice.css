@@ -2192,3 +2192,29 @@ body.notice-body a {
     font-size: 14px;
   }
 }
+
+/* ==========================================================================
+   MAIN NEWS CARD — 모바일 라벨 글씨 통일 (≤ 768px)
+   - 요일·태그 라벨이 본문(17px)에 비해 작아 보이지 않게 한 단계 확대
+   ========================================================================== */
+@media (max-width: 768px) {
+  .nb-date-dow {
+    font-size: 13px;
+  }
+
+  .nb-tag {
+    padding: 3px 11px;
+    font-size: 13.5px;
+  }
+}
+
+/* 공지 게시판 라벨 글씨 통일 (≤ 768px) */
+@media (max-width: 768px) {
+  .notice-eyebrow {
+    font-size: 13.5px;
+  }
+
+  .notice-pager-label {
+    font-size: 13px;
+  }
+}
