@@ -628,7 +628,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     const nameVal = el.userName ? el.userName.value.trim() : '';
-    if (el.reviewName) el.reviewName.textContent = nameVal ? `${nameVal} 님` : '-';
+    if (el.reviewName) el.reviewName.textContent = nameVal ? `${nameVal}님` : '-';
     if (el.reviewMethod) el.reviewMethod.textContent = bookingState.contactMethod;
 
     const phoneVal = el.userPhone ? el.userPhone.value.trim() : '';
@@ -747,7 +747,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (el.ticketId) el.ticketId.textContent = `#${booking.id}`;
     if (el.ticketType) el.ticketType.textContent = booking.type;
     if (el.ticketDateTime) el.ticketDateTime.textContent = `${formatKoreanDate(booking.date)} ${booking.time}`;
-    if (el.ticketName) el.ticketName.textContent = `${booking.name} 님`;
+    if (el.ticketName) el.ticketName.textContent = `${booking.name}님`;
     if (el.ticketMethod) {
       const maskedPhone = booking.phone.replace(/(\d{3})-\d{4}-(\d{4})/, '$1-****-$2');
       el.ticketMethod.textContent = `${booking.contactMethod} (${maskedPhone})`;
@@ -1196,7 +1196,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       studio_address: STUDIO_ADDRESS,
       subject: isTest
         ? `[IMAP Studio 테스트] 관리자 이메일 알림 연동 테스트 (#${booking.id})`
-        : `[IMAP Studio 새 상담 예약] ${booking.name} 님 (${booking.date} ${booking.time})`,
+        : `[IMAP Studio 새 상담 예약] ${booking.name}님 (${booking.date} ${booking.time})`,
       message: [
         isTest ? '[IMAP Studio 관리자 이메일 알림 테스트]' : '[IMAP Studio 새로운 대면 상담 예약 접수]',
         `예약번호: #${booking.id}`,
@@ -1469,7 +1469,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             <span class="booking-created-sub">${escapeHtml(createdFormatted)}</span>
           </td>
           <td>
-            <strong>${escapeHtml(item.name)}</strong> 님
+            <strong>${escapeHtml(item.name)}</strong>님
             <span class="booking-created-sub">${escapeHtml(item.contactMethod)} · ${escapeHtml(item.phone)}</span>
           </td>
           <td>
@@ -1505,7 +1505,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!target) return;
 
     if (act === 'decline') {
-      if (!confirm(`[${target.name} 님] (${target.date} ${target.time}) 예약을 취소하시겠습니까?\n취소 시 해당 시간대가 방문자 예약 캘린더에 다시 복구됩니다.`)) {
+      if (!confirm(`[${target.name}님] (${target.date} ${target.time}) 예약을 취소하시겠습니까?\n취소 시 해당 시간대가 방문자 예약 캘린더에 다시 복구됩니다.`)) {
         return;
       }
     } else if (act === 'delete') {

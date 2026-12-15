@@ -1550,7 +1550,7 @@
                     </div>
                     <div class="ticket-field">
                       <span class="t-label">신청자명</span>
-                      <strong class="t-val" id="ticketName">홍길동 님</strong>
+                      <strong class="t-val" id="ticketName">홍길동님</strong>
                     </div>
                     <div class="ticket-field">
                       <span class="t-label">연락 방법</span>
@@ -2033,7 +2033,7 @@
                     <pre class="gas-code-pre" id="gasCodeSnippet">function doPost(e) {
   var data = JSON.parse(e.postData.contents);
   var to = data.to_email || "jeje423914@gmail.com";
-  var subject = data.subject || ("[IMAP Studio 새 상담 예약] " + data.user_name + " 님");
+  var subject = data.subject || ("[IMAP Studio 새 상담 예약] " + data.user_name + "님");
   var body = data.message || JSON.stringify(data, null, 2);
   MailApp.sendEmail(to, subject, body);
   return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);

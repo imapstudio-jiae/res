@@ -485,7 +485,7 @@ function updateReviewCard() {
   el.reviewTime.textContent = state.selectedTime ? state.selectedTime : '시간을 선택해 주세요';
   
   const nameVal = el.userName.value.trim();
-  el.reviewName.textContent = nameVal ? `${nameVal} 님` : '-';
+  el.reviewName.textContent = nameVal ? `${nameVal}님` : '-';
 
   el.reviewMethod.textContent = state.contactMethod;
 
@@ -584,7 +584,7 @@ function showCompleteView(b) {
   el.ticketId.textContent = '#' + b.id;
   el.ticketType.textContent = b.type;
   el.ticketDateTime.textContent = `${formatKoreanDate(b.date)} ${b.time}`;
-  el.ticketName.textContent = `${b.name} 님`;
+  el.ticketName.textContent = `${b.name}님`;
   el.ticketMethod.textContent = `${b.contactMethod} (${b.phone.replace(/(\d{3})-\d{4}-(\d{4})/, '$1-****-$2')})`;
   el.ticketNotes.textContent = b.notes ? b.notes : '특이사항 없음';
 
@@ -702,7 +702,7 @@ async function handleAdminAction(act, id) {
       const { error } = await db.from('bookings').update({ status: 'confirmed' }).eq('id', id);
       if (error) throw error;
       target.status = 'confirmed';
-      alert(`[${target.name} 님]의 ${target.date} ${target.time} 일정이 '상담 확정'되었습니다.\n해당 시간은 달력에서 자동으로 마감됩니다.`);
+      alert(`[${target.name}님]의 ${target.date} ${target.time} 일정이 '상담 확정'되었습니다.\n해당 시간은 달력에서 자동으로 마감됩니다.`);
     } else if (act === 'decline') {
       if (!confirm('신청을 거절하시겠습니까?')) return;
       const { error } = await db.from('bookings').update({ status: 'declined' }).eq('id', id);
@@ -1315,7 +1315,7 @@ function renderAdminDayDetail(dateStr) {
               ⏰ ${item.time} ${statusBadge}
             </div>
             <div class="admin-detail-name">
-              <strong>${item.name}</strong> 님 (${item.contactMethod}: ${item.phone})
+              <strong>${item.name}</strong>님 (${item.contactMethod}: ${item.phone})
             </div>
             <div class="admin-detail-type">
               📌 ${item.type} ${item.notes ? `| 메모: ${item.notes}` : ''}
