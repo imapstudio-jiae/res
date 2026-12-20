@@ -2218,3 +2218,617 @@ body.notice-body a {
     font-size: 13px;
   }
 }
+
+/* ==========================================================================
+   5. 행사·공연 공지 전용 테마 — 샴페인 골드 · 맑은 로즈 피치 (2026-12-20)
+   body.event-festive 가 붙은 행사·공연 공지 페이지에만 적용된다.
+   메인 홈페이지 · 일반 공지(쿨화이트 · 아이스 블루)에는 영향 없음.
+   ========================================================================== */
+html:has(body.event-festive) {
+  background-color: #FFF6EF;
+}
+
+body.event-festive {
+  --nb-bg-deep: #FFF8F1;
+  --nb-bg-alt: #FFF1EC;
+  --nb-nav: rgba(255, 250, 244, 0.94);
+  --nb-card: #FFFFFF;
+  --nb-card-soft: #FFFDFB;
+  --nb-line: #F0DCCB;
+  --nb-line-strong: #E2C3AE;
+  --nb-text: #2E2522;
+  --nb-title: #1F1A18;
+  --nb-muted: #54443F;
+  --nb-dim: #5E4C46;
+  --nb-amber: #A63D5E;
+  --nb-mint: #7A4E10;
+  --nb-violet: #A63D5E;
+  --nb-amber-soft: rgba(214, 108, 140, 0.12);
+  --nb-mint-soft: rgba(240, 200, 128, 0.20);
+  --nb-violet-soft: rgba(214, 108, 140, 0.12);
+
+  /* 크림 아이보리 바탕 + 맑은 로즈 · 피치 · 샴페인 골드 빛 번짐 + 스파클/보케 */
+  background-color: #FFF8F1;
+  background-image:
+    url("/images/notice/festive-sparkles.svg"),
+    radial-gradient(closest-side, rgba(255, 166, 191, 0.60), rgba(255, 166, 191, 0) 72%),
+    radial-gradient(closest-side, rgba(255, 192, 154, 0.55), rgba(255, 192, 154, 0) 72%),
+    radial-gradient(closest-side, rgba(244, 208, 134, 0.48), rgba(244, 208, 134, 0) 72%),
+    radial-gradient(closest-side, rgba(255, 176, 197, 0.50), rgba(255, 176, 197, 0) 72%),
+    radial-gradient(closest-side, rgba(250, 200, 150, 0.55), rgba(250, 200, 150, 0) 72%),
+    radial-gradient(closest-side, rgba(246, 210, 140, 0.42), rgba(246, 210, 140, 0) 72%),
+    linear-gradient(180deg, #FFF9F3 0%, #FFF3EC 48%, #FFF0EA 100%);
+  background-size:
+    520px 520px,
+    125vw 780px,
+    125vw 780px,
+    130vw 760px,
+    125vw 780px,
+    130vw 780px,
+    120vw 720px,
+    100% 100%;
+  background-position:
+    0 0,
+    -38vw 0,
+    46vw 8%,
+    -30vw 30%,
+    34vw 52%,
+    -36vw 74%,
+    20vw 96%,
+    0 0;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+}
+
+/* 상단 바 */
+body.event-festive .notice-nav {
+  background: rgba(255, 249, 243, 0.90);
+  border-bottom: 1px solid rgba(214, 150, 172, 0.40);
+  box-shadow: 0 2px 18px rgba(186, 116, 138, 0.10);
+}
+
+body.event-festive .notice-nav::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(246, 169, 190, 0) 0%, #F29DB7 18%, #F1CE92 50%, #F7B592 82%, rgba(246, 169, 190, 0) 100%);
+}
+
+body.event-festive .notice-brand {
+  color: #1F1A18;
+}
+
+body.event-festive .notice-brand span.brand-sub {
+  color: #5E4C46;
+}
+
+body.event-festive .notice-nav-link {
+  color: #2E2522;
+  font-weight: 600;
+}
+
+body.event-festive .notice-nav-link:hover,
+body.event-festive .notice-nav-link:focus-visible {
+  background: #FFEFF3;
+  border-color: #F3C9D5;
+  color: #1F1A18;
+}
+
+body.event-festive .notice-nav-link.is-primary {
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #A63D5E 0%, #B9506F 100%);
+  box-shadow: 0 4px 12px rgba(166, 61, 94, 0.25);
+}
+
+body.event-festive .notice-nav-link.is-primary:hover {
+  background: #8F3150;
+  color: #FFFFFF;
+}
+
+/* 위치 안내 */
+body.event-festive .notice-crumb {
+  font-size: 14px;
+  color: #6B554E;
+}
+
+body.event-festive .notice-crumb a {
+  color: #5A4640;
+  font-weight: 500;
+}
+
+body.event-festive .notice-crumb a:hover {
+  color: #1F1A18;
+}
+
+/* 본문 카드 — 밝고 깔끔한 아이보리 화이트 */
+body.event-festive .notice-article {
+  position: relative;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFDFB 34%, #FFFDFB 100%);
+  border: 1px solid #F1D7C5;
+  border-radius: 22px;
+  box-shadow: 0 22px 54px rgba(190, 116, 138, 0.16), 0 3px 12px rgba(190, 150, 90, 0.10);
+  overflow: hidden;
+}
+
+body.event-festive .notice-article::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 6px;
+  z-index: 2;
+  background: linear-gradient(90deg, #F5A3BC 0%, #F7C6A6 32%, #F1D08F 50%, #F7C6A6 68%, #F5A3BC 100%);
+}
+
+/* 상단 히어로(제목 영역)에 은은한 로즈 · 샴페인 워시와 스파클 */
+body.event-festive .notice-article-head {
+  position: relative;
+  margin: -40px -42px 26px;
+  padding: 36px 42px 24px;
+  border-bottom: 1px solid #F0D8C8;
+  background-color: #FFF9F4;
+  background-image:
+    url("/images/notice/festive-sparkles.svg"),
+    radial-gradient(120% 140% at 0% 0%, rgba(255, 184, 204, 0.34) 0%, rgba(255, 184, 204, 0) 58%),
+    radial-gradient(110% 130% at 100% 0%, rgba(249, 213, 148, 0.36) 0%, rgba(249, 213, 148, 0) 58%),
+    linear-gradient(180deg, #FFF7F2 0%, #FFFBF8 100%);
+  background-size: 300px 300px, auto, auto, auto;
+  background-position: 0 0, 0 0, 0 0, 0 0;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+}
+
+body.event-festive .nb-tag {
+  font-size: 13px;
+}
+
+body.event-festive .nb-tag-party {
+  color: #8E2F4F;
+  background: #FFE4EA;
+  border-color: #F3AFBF;
+  box-shadow: 0 2px 8px rgba(214, 108, 140, 0.14);
+}
+
+body.event-festive .notice-article-title {
+  color: #1F1A18;
+}
+
+body.event-festive .notice-article-lead {
+  font-size: 16.5px;
+  color: #352A27;
+}
+
+body.event-festive .notice-article-meta {
+  font-size: 14px;
+  color: #5E4C46;
+}
+
+body.event-festive .notice-article-meta strong {
+  color: #2E2522;
+}
+
+/* 팜플렛 */
+body.event-festive .poster-frame {
+  border: 1px solid #EFD4C2;
+  border-radius: 16px;
+  background: #FFF6EF;
+  box-shadow: 0 14px 34px rgba(120, 84, 66, 0.14);
+}
+
+body.event-festive .poster-cap {
+  font-size: 14px;
+  color: #5E4C46;
+}
+
+/* 버튼 */
+body.event-festive .n-btn.n-btn-primary {
+  background: linear-gradient(135deg, #A63D5E 0%, #B9506F 100%);
+  color: #FFFFFF;
+  box-shadow: 0 8px 18px rgba(166, 61, 94, 0.26);
+}
+
+body.event-festive .n-btn.n-btn-primary:hover {
+  background: #8F3150;
+  color: #FFFFFF;
+}
+
+body.event-festive .n-btn-outline {
+  background: #FFFFFF;
+  color: #1F1A18;
+  border-color: #E2C3AE;
+}
+
+body.event-festive .n-btn-outline:hover {
+  background: #FFF0F3;
+  border-color: #C9607F;
+  color: #1F1A18;
+}
+
+body.event-festive .n-btn-ghost {
+  background: #FFF4EA;
+  color: #3A2C28;
+  border-color: #EFD9C7;
+}
+
+body.event-festive .n-btn-ghost:hover {
+  background: #FFE8EE;
+  color: #1F1A18;
+}
+
+/* 저장 안내 */
+body.event-festive .save-hint {
+  font-size: 14px;
+  background: #FDF4DE;
+  border: 1px solid #EBCB8E;
+  border-radius: 12px;
+  color: #5C3D0E;
+}
+
+body.event-festive .copy-note {
+  font-size: 13.5px;
+  color: #7A4E10;
+}
+
+/* RSVP 카드 */
+body.event-festive .rsvp-card {
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(250, 200, 150, 0.30), rgba(250, 200, 150, 0) 58%),
+    radial-gradient(110% 90% at 0% 100%, rgba(255, 176, 198, 0.30), rgba(255, 176, 198, 0) 60%),
+    linear-gradient(165deg, #FFFFFF 0%, #FFF7F2 100%);
+  border: 1px solid #EFC9C0;
+  box-shadow: 0 14px 34px rgba(190, 118, 140, 0.15);
+}
+
+body.event-festive .rsvp-card::before {
+  height: 4px;
+  background: linear-gradient(90deg, #F29AB4 0%, #F4CE92 50%, #F7B18E 100%);
+}
+
+body.event-festive .rsvp-eyebrow {
+  font-size: 13px;
+  color: #A63D5E;
+}
+
+body.event-festive .rsvp-title {
+  color: #1F1A18;
+}
+
+body.event-festive .rsvp-lead {
+  font-size: 15.5px;
+  color: #54443F;
+}
+
+body.event-festive .rsvp-label {
+  font-size: 14.5px;
+  color: #A63D5E;
+}
+
+body.event-festive .rsvp-input {
+  border-color: #E2C3AE;
+  color: #1F1A18;
+}
+
+body.event-festive .rsvp-input::placeholder {
+  color: #7E6C66;
+}
+
+body.event-festive .rsvp-input:focus {
+  border-color: #C9607F;
+  box-shadow: 0 0 0 4px rgba(201, 96, 127, 0.16);
+}
+
+body.event-festive .rsvp-opt {
+  border-color: #E2C3AE;
+  color: #1F1A18;
+}
+
+body.event-festive .rsvp-opt:hover {
+  border-color: #D9A7B4;
+  background: #FFF1F4;
+}
+
+body.event-festive .rsvp-opt.is-yes[aria-checked="true"] {
+  background: #FFE3EA;
+  border-color: #C25572;
+  color: #7A2742;
+  box-shadow: 0 0 0 4px rgba(194, 85, 114, 0.14);
+}
+
+body.event-festive .rsvp-opt.is-no[aria-checked="true"] {
+  background: #FBEDC9;
+  border-color: #B8862F;
+  color: #5A3D10;
+  box-shadow: 0 0 0 4px rgba(184, 134, 47, 0.14);
+}
+
+body.event-festive .rsvp-submit {
+  background: linear-gradient(135deg, #A63D5E 0%, #B9506F 100%);
+  box-shadow: 0 8px 18px rgba(166, 61, 94, 0.24);
+}
+
+body.event-festive .rsvp-submit:hover {
+  background: #8F3150;
+}
+
+body.event-festive .rsvp-status {
+  font-size: 15px;
+  color: #7A4E10;
+}
+
+body.event-festive .rsvp-status.is-error {
+  color: #B42318;
+}
+
+body.event-festive .rsvp-hint {
+  font-size: 13.5px;
+  color: #54443F;
+}
+
+body.event-festive .rsvp-done {
+  background: #FFF1F4;
+  border-color: #F3BBC9;
+}
+
+body.event-festive .rsvp-done-title {
+  color: #8E2F4F;
+}
+
+body.event-festive .rsvp-done-line {
+  color: #1F1A18;
+}
+
+body.event-festive .rsvp-done-sub {
+  color: #54443F;
+}
+
+body.event-festive .rsvp-again {
+  color: #2E2522;
+  border-color: #E2C3AE;
+}
+
+body.event-festive .rsvp-again:hover {
+  border-color: #C9607F;
+  background: #FFF1F4;
+}
+
+/* 사실 정보 박스 · 본문 */
+body.event-festive .notice-info {
+  background: linear-gradient(180deg, #FFF7F0 0%, #FFF2F4 100%);
+  border: 1px solid #F1D6C5;
+  border-left: 4px solid #D4758F;
+  border-radius: 16px;
+  box-shadow: 0 8px 22px rgba(190, 118, 140, 0.09);
+}
+
+body.event-festive .notice-info-row {
+  border-bottom-color: #F0DCCF;
+}
+
+body.event-festive .notice-info-row dt {
+  font-size: 13.5px;
+  color: #A63D5E;
+}
+
+body.event-festive .notice-info-row dd {
+  font-size: 15.5px;
+  color: #2E2522;
+}
+
+body.event-festive .notice-info-row dd strong {
+  color: #1F1A18;
+}
+
+body.event-festive .notice-info-row dd .info-phone a {
+  color: #1F1A18;
+  border-bottom-color: rgba(166, 61, 94, 0.55);
+}
+
+body.event-festive .notice-body-copy {
+  font-size: 15.5px;
+  color: #2E2522;
+}
+
+body.event-festive .notice-body-copy strong {
+  color: #1F1A18;
+}
+
+body.event-festive .notice-h2 {
+  color: #1F1A18;
+  border-left-color: #C9607F;
+}
+
+body.event-festive .notice-quote {
+  background: #FFF4EC;
+  border-color: #F1D3C2;
+  color: #4A3028;
+}
+
+body.event-festive .prog-item {
+  border-bottom-color: #F0DCCB;
+}
+
+/* 이전·다음 글 */
+body.event-festive .notice-pager-link {
+  background: #FFF6F0;
+  border-color: #F0D8C8;
+}
+
+body.event-festive .notice-pager-link:hover {
+  border-color: #D4758F;
+  background: #FFEFF3;
+}
+
+body.event-festive .notice-pager-label {
+  font-size: 13px;
+  color: #6B554E;
+}
+
+body.event-festive .notice-pager-title {
+  color: #1F1A18;
+}
+
+body.event-festive .notice-pager-link.is-list {
+  background: linear-gradient(135deg, #A63D5E 0%, #B9506F 100%);
+  border-color: #A63D5E;
+  box-shadow: 0 8px 18px rgba(166, 61, 94, 0.22);
+}
+
+body.event-festive .notice-pager-link.is-list:hover {
+  background: #8F3150;
+  border-color: #8F3150;
+}
+
+body.event-festive .notice-pager-link.is-list .notice-pager-label {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+body.event-festive .notice-pager-link.is-list .notice-pager-title {
+  color: #FFFFFF;
+}
+
+/* 하단 문의 · 푸터 */
+body.event-festive .notice-contact {
+  background: linear-gradient(180deg, #FFF7F0 0%, #FFF2F4 100%);
+  border-color: #F0D8C8;
+  border-radius: 18px;
+  box-shadow: 0 8px 22px rgba(190, 118, 140, 0.09);
+}
+
+body.event-festive .notice-contact-text {
+  font-size: 14.5px;
+  color: #54443F;
+}
+
+body.event-festive .notice-contact-text strong {
+  color: #1F1A18;
+}
+
+body.event-festive .notice-foot {
+  border-top-color: rgba(214, 150, 172, 0.36);
+}
+
+body.event-festive .notice-foot p {
+  color: #5E4C46;
+}
+
+body.event-festive .notice-foot a {
+  color: #4A3A35;
+  border-bottom-color: #D9B7A6;
+}
+
+body.event-festive .lightbox {
+  background: rgba(31, 20, 18, 0.94);
+}
+
+/* 모바일 — 노안 배려 글씨 크기 규칙 유지 (본문 17.5px 이상 · 보조/메타 15px 이상 · 진한 대비) */
+@media (max-width: 720px) {
+  body.event-festive {
+    background-size:
+      400px 400px,
+      140vw 620px,
+      140vw 620px,
+      150vw 600px,
+      140vw 620px,
+      150vw 620px,
+      140vw 600px,
+      100% 100%;
+  }
+
+  body.event-festive .notice-crumb {
+    font-size: 15px;
+  }
+
+  body.event-festive .notice-nav-link {
+    font-size: 15px;
+  }
+
+  body.event-festive .nb-tag {
+    font-size: 15px;
+  }
+
+  body.event-festive .notice-article {
+    border-radius: 18px;
+  }
+
+  body.event-festive .notice-article-head {
+    margin: -24px -18px 22px;
+    padding: 28px 18px 18px;
+    background-size: 240px 240px, auto, auto, auto;
+  }
+
+  body.event-festive .notice-article-lead {
+    font-size: 17.5px;
+  }
+
+  body.event-festive .notice-article-meta {
+    font-size: 15.5px;
+  }
+
+  body.event-festive .poster-frame {
+    border-radius: 14px;
+  }
+
+  body.event-festive .poster-cap {
+    font-size: 15px;
+  }
+
+  body.event-festive .save-hint {
+    font-size: 15.5px;
+  }
+
+  body.event-festive .copy-note {
+    font-size: 15px;
+  }
+
+  body.event-festive .rsvp-eyebrow {
+    font-size: 15px;
+  }
+
+  body.event-festive .rsvp-lead {
+    font-size: 16.5px;
+  }
+
+  body.event-festive .rsvp-label {
+    font-size: 15px;
+  }
+
+  body.event-festive .rsvp-hint {
+    font-size: 15px;
+  }
+
+  body.event-festive .rsvp-status {
+    font-size: 15.5px;
+  }
+
+  body.event-festive .rsvp-done-sub {
+    font-size: 15px;
+  }
+
+  body.event-festive .notice-info-row dt {
+    font-size: 15px;
+  }
+
+  body.event-festive .notice-info-row dd {
+    font-size: 17px;
+  }
+
+  body.event-festive .notice-info-row dd .info-phone {
+    font-size: 17.5px;
+  }
+
+  body.event-festive .notice-body-copy {
+    font-size: 17.5px;
+  }
+
+  body.event-festive .notice-pager-label {
+    font-size: 15px;
+  }
+
+  body.event-festive .notice-contact-text {
+    font-size: 16.5px;
+  }
+
+  body.event-festive .notice-foot p {
+    font-size: 15px;
+  }
+}
