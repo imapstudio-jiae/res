@@ -80,7 +80,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="/notice.css?v=festive_20261220a">
+  <link rel="stylesheet" href="/notice.css?v=festive_20261220b">
 </head>
 
 <body class="notice-body event-festive">
@@ -209,6 +209,34 @@
           <p>인원 파악을 위해 위에서 참석 여부를 미리 알려 주시면 준비에 큰 도움이 됩니다.</p>
         </div>
 
+        <div class="poster-gallery" role="group" aria-label="크리스마스 파티 포스터 2종">
+          <figure class="poster-card">
+            <button type="button" class="poster-frame" data-lightbox-open
+              data-lightbox-src="/images/notice/2026-12-christmas-party-program.jpg"
+              data-lightbox-alt="공연 프로그램 순서표 포스터" aria-label="공연 프로그램 순서표 크게 보기">
+              <img src="/images/notice/2026-12-christmas-party-program.jpg" width="955" height="1350" loading="lazy" decoding="async"
+                alt="크리스마스 파티 공연 프로그램 순서표 — 2026.12.25 오후 2시 진명지역아동센터, 주최 IMAPstudio·진명교회·진명지역아동센터. 1. 기타 연주, 2. 다 함께 캐럴, 3. 밴드 공연, 4. 댄스 타임, 5. 다 같이 신나게 노래, 6. 먹고 마시는 시간. 각 무대마다 추첨 5명(5번은 10명)">
+            </button>
+            <figcaption class="poster-cap poster-cap-center">
+              <span class="poster-cap-title">공연 프로그램 순서표</span>
+              <span class="poster-cap-sub">무대 순서와 추첨 인원</span>
+            </figcaption>
+          </figure>
+          <figure class="poster-card">
+            <button type="button" class="poster-frame" data-lightbox-open
+              data-lightbox-src="/images/notice/2026-12-christmas-party-food.jpg"
+              data-lightbox-alt="센터장이 쏜다!! 포스터 — 선물과 먹거리 안내" aria-label="센터장이 쏜다 포스터 크게 보기">
+              <img src="/images/notice/2026-12-christmas-party-food.jpg" width="955" height="1350" loading="lazy" decoding="async"
+                alt="센터장이 쏜다!! 크리스마스 파티 포스터 — 2026.12.25(금) 오후 2시 진명지역아동센터. 선물로 상품권, 다양한 경품 선물, 쌀을 드리고, 순살 치킨 메뉴로 바삭바삭 크리스피 치킨, 기분충실 추억의 양념치킨, 매콤양념 땡땡 양념치킨, 달콤하니 뿌링스 치킨, 달콤 간장치킨, 수원왕갈비치킨, 양념+슈프림 슈프림 레드치킨, 올할매 국물떡볶이">
+            </button>
+            <figcaption class="poster-cap poster-cap-center">
+              <span class="poster-cap-title">먹고 마시는 시간 · 경품 안내</span>
+              <span class="poster-cap-sub">선물·경품과 순살 치킨 7종, 떡볶이</span>
+            </figcaption>
+          </figure>
+        </div>
+        <p class="poster-gallery-hint">포스터를 누르면 크게 볼 수 있어요</p>
+
         <div class="btn-row">
           <a class="n-btn n-btn-outline" href="#rsvp">↑ 참석 여부 알려주기</a>
           <a class="n-btn n-btn-primary" href="/#booking">온라인 문의하기</a>
@@ -255,8 +283,26 @@
       var box = document.getElementById('posterLightbox');
       var openers = document.querySelectorAll('[data-lightbox-open]');
       if (openers.length && box) {
+        // 누른 포스터의 이미지를 라이트박스에 보여 준다.
+        // data-lightbox-src 가 없는 버튼(위쪽 팜플렛)은 기본 팜플렛 이미지를 그대로 쓴다.
+        var boxImg = box.querySelector('img');
+        var boxLink = box.querySelector('.lightbox-bar a.lightbox-close');
+        var boxLabel = box.getAttribute('aria-label') || '';
+        var defaultSrc = boxImg ? boxImg.getAttribute('src') : '';
+        var defaultAlt = boxImg ? boxImg.getAttribute('alt') : '';
+        var defaultHref = boxLink ? boxLink.getAttribute('href') : '';
         openers.forEach(function (opener) {
           opener.addEventListener('click', function () {
+            var src = opener.getAttribute('data-lightbox-src');
+            var alt = opener.getAttribute('data-lightbox-alt');
+            if (boxImg) {
+              boxImg.setAttribute('src', src || defaultSrc);
+              boxImg.setAttribute('alt', alt || defaultAlt);
+            }
+            if (boxLink) {
+              boxLink.setAttribute('href', src || defaultHref);
+            }
+            box.setAttribute('aria-label', alt || boxLabel);
             box.classList.add('open');
             document.body.style.overflow = 'hidden';
           });

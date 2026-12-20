@@ -2832,3 +2832,126 @@ body.event-festive .lightbox {
     font-size: 15px;
   }
 }
+
+/* ==========================================================================
+   6. 이날의 포스터 2종 — 공연 프로그램 순서표 · 먹고 마시는 시간·경품 (2026-12-20)
+   body.event-festive 범위에서만 적용. PC 2열 / 모바일 1열 카드형 갤러리.
+   ========================================================================== */
+body.event-festive .poster-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+  margin: 22px 0 12px;
+}
+
+body.event-festive .poster-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: 12px 12px 16px;
+  border: 1px solid #F0D3C3;
+  border-radius: 20px;
+  background:
+    radial-gradient(120% 70% at 100% 0%, rgba(250, 200, 150, 0.26), rgba(250, 200, 150, 0) 60%),
+    radial-gradient(110% 70% at 0% 100%, rgba(255, 176, 198, 0.22), rgba(255, 176, 198, 0) 62%),
+    linear-gradient(180deg, #FFFFFF 0%, #FFF6F1 100%);
+  box-shadow: 0 12px 28px rgba(190, 118, 140, 0.13);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+body.event-festive .poster-card:hover {
+  transform: translateY(-2px);
+  border-color: #D4758F;
+  box-shadow: 0 16px 34px rgba(190, 118, 140, 0.20);
+}
+
+body.event-festive .poster-card .poster-frame {
+  border: 1px solid #EFD4C2;
+  border-radius: 12px;
+  background: #FFF9F4;
+  box-shadow: 0 6px 16px rgba(120, 84, 66, 0.12);
+}
+
+body.event-festive .poster-card .poster-frame:focus-visible {
+  outline: 3px solid #C9607F;
+  outline-offset: 3px;
+}
+
+body.event-festive .poster-card .poster-cap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-top: 14px;
+  text-align: center;
+  line-height: 1.45;
+}
+
+body.event-festive .poster-card .poster-cap-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1F1A18;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+}
+
+body.event-festive .poster-card .poster-cap-sub {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #6B554E;
+  word-break: keep-all;
+}
+
+body.event-festive .poster-gallery-hint {
+  margin: 0 0 22px;
+  text-align: center;
+  font-size: 13.5px;
+  color: #6B554E;
+}
+
+/* 라이트박스 상단 '원본 크게 열기' 링크 — body.notice-body a(color: inherit)에 묻히지 않게 흰 글씨 유지 */
+body.event-festive .lightbox a.lightbox-close {
+  color: #FFFFFF;
+}
+
+body.event-festive .lightbox a.lightbox-close:hover {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+body.event-festive .lightbox .lightbox-close:focus-visible {
+  outline: 2px solid #F7D9A6;
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  body.event-festive .poster-gallery {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin: 18px 0 10px;
+  }
+
+  body.event-festive .poster-card {
+    padding: 10px 10px 14px;
+    border-radius: 18px;
+  }
+
+  body.event-festive .poster-card:hover {
+    transform: none;
+  }
+
+  body.event-festive .poster-card .poster-cap-title {
+    font-size: 17.5px;
+  }
+
+  body.event-festive .poster-card .poster-cap-sub {
+    font-size: 15px;
+  }
+
+  body.event-festive .poster-gallery-hint {
+    margin-bottom: 20px;
+    font-size: 15px;
+  }
+}
