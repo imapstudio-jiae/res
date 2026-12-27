@@ -105,7 +105,7 @@
       <span>크리스마스 파티 안내</span>
     </nav>
 
-    <article class="notice-article">
+    <article class="notice-article" id="top">
       <header class="notice-article-head">
         <div class="notice-item-tags"><span class="nb-tag nb-tag-party">스튜디오 행사</span></div>
         <h1 class="notice-article-title">크리스마스 파티 안내</h1>
@@ -143,44 +143,12 @@
         <p class="save-hint">핸드폰에서는 버튼을 누르면 사진첩(갤러리)에 바로 저장돼요. 저장한 이미지는 카톡으로 그대로 보낼 수 있습니다.<br>
           위 팜플렛 그림을 길게 눌러 '이미지 저장'을 눌러도 똑같이 저장됩니다.</p>
         <p class="copy-note" role="status" aria-live="polite"></p>
-        <section class="rsvp-card" id="rsvp" aria-labelledby="rsvpTitle">
+        <section class="rsvp-card is-closed" id="rsvp" aria-labelledby="rsvpTitle">
           <p class="rsvp-eyebrow">RSVP · 참석 여부</p>
-          <h2 class="rsvp-title" id="rsvpTitle">🎄 파티에 오시나요?</h2>
-          <p class="rsvp-lead">이름과 참석 여부만 골라 주시면 다과와 선물 준비에 큰 도움이 됩니다.
-            한 30초면 끝나요.</p>
-
-          <form class="rsvp-form" id="rsvpForm" novalidate>
-            <div class="rsvp-field">
-              <label class="rsvp-label" for="rsvpName">이름</label>
-              <input class="rsvp-input" id="rsvpName" name="name" type="text" maxlength="20"
-                autocomplete="name" placeholder="예: 김나나">
-            </div>
-
-            <fieldset class="rsvp-choice">
-              <legend class="rsvp-label">참석 여부</legend>
-              <div class="rsvp-choice-row" role="radiogroup" aria-label="참석 여부 선택">
-                <button type="button" class="rsvp-opt is-yes" data-attend="true" role="radio" aria-checked="false">
-                  <span class="rsvp-opt-icon" aria-hidden="true">🎉</span>
-                  <span class="rsvp-opt-text">참석할게요</span>
-                </button>
-                <button type="button" class="rsvp-opt is-no" data-attend="false" role="radio" aria-checked="false">
-                  <span class="rsvp-opt-icon" aria-hidden="true">🙏</span>
-                  <span class="rsvp-opt-text">이번엔 못 가요</span>
-                </button>
-              </div>
-            </fieldset>
-
-            <button type="submit" class="rsvp-submit" id="rsvpSubmit">보내기</button>
-            <p class="rsvp-status" id="rsvpStatus" role="status" aria-live="polite"></p>
-            <p class="rsvp-hint">같은 이름으로 다시 보내면 마지막에 고른 답으로 바뀝니다.
-              보내신 응답은 이 화면에 보이지 않고, 선생님 운영 화면에만 모입니다.</p>
-          </form>
-
-          <div class="rsvp-done" id="rsvpDone" hidden>
-            <p class="rsvp-done-title">응답이 등록되었습니다</p>
-            <p class="rsvp-done-line" id="rsvpDoneLine"></p>
-            <p class="rsvp-done-sub">시간이 바뀌면 같은 이름으로 다시 보내 주세요.</p>
-            <button type="button" class="rsvp-again" id="rsvpAgain">다른 이름으로 보내기</button>
+          <h2 class="rsvp-title" id="rsvpTitle">🎄 크리스마스 파티</h2>
+          <div class="rsvp-done">
+            <p class="rsvp-done-line">종료된 행사 · 참석 신청이 마감되었습니다</p>
+            <p class="rsvp-done-sub">지난 12월 25일(금) 크리스마스 파티는 잘 마쳤어요. 함께해 주셔서 감사합니다^^</p>
           </div>
         </section>
 
@@ -206,7 +174,7 @@
         <div class="notice-body-copy">
           <p><strong>솔로 기타 연주와 듀엣, 밴드 공연</strong>이 준비되어 있고, <strong>댄스 무대와 다 함께 즐기는 랜덤 플레이 댄스</strong>도 이어집니다.</p>
           <p>무대 뒤에는 맛있는 <strong>치킨·피자 파티</strong>로 따뜻하게 어울리는 시간도 마련했습니다.</p>
-          <p>인원 파악을 위해 위에서 참석 여부를 미리 알려 주시면 준비에 큰 도움이 됩니다.</p>
+          <p>참석 신청은 마감되었어요. 함께해 주신 학생·가족·이웃 여러분, 감사합니다^^</p>
         </div>
 
         <div class="poster-gallery" role="group" aria-label="크리스마스 파티 포스터 2종">
@@ -238,7 +206,7 @@
         <p class="poster-gallery-hint">포스터를 누르면 크게 볼 수 있어요</p>
 
         <div class="btn-row">
-          <a class="n-btn n-btn-outline" href="#rsvp">↑ 참석 여부 알려주기</a>
+          <a class="n-btn n-btn-outline" href="#top">↑ 행사 안내 맨 위로</a>
           <a class="n-btn n-btn-primary" href="/#booking">온라인 문의하기</a>
         </div>
 
@@ -343,6 +311,6 @@
     })();
   </script>
 
-  <script src="/notice-rsvp.js"></script></body>
+  <script src="/notice-rsvp.js?v=20261227a"></script></body>
 
 </html>

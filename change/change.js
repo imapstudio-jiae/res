@@ -3,6 +3,8 @@
  * ─────────────────────────────────────────────────────────────
  * 수강생이 「결석 알림 / 수업 변경 요청 / 당일 취소」를 앱(웹)으로 미리 접수합니다.
  *   · 요청 종류에서 「수업 변경 요청」을 고르면 「희망 변경 날짜·시간」 칸이 부드럽게 나타납니다.
+ *   · 화면 번호: 「수업 변경 요청」 미선택이면 사유가 4번, 선택이면 희망 변경이 4번·사유가 5번으로
+ *     자동으로 바뀝니다(#reasonNum).
  *   · 제출하면 접수 시각(YYYY-MM-DD HH:mm)과 접수 요약을 보여 주고, 확정 전까지는
  *     원래 수업 시간 기준임을 안내합니다.
  *
@@ -74,6 +76,7 @@
   var memoInput = document.getElementById('memo');
   var origPicked = document.getElementById('origPicked');
   var newPicked = document.getElementById('newPicked');
+  var reasonNum = document.getElementById('reasonNum');
 
   if (!form) return;
 
@@ -242,7 +245,9 @@
   }
 
   // 「희망 변경 날짜·시간」은 「수업 변경 요청」을 골랐을 때만 보여 줍니다
+  // - 사유 번호는 「희망 변경」이 4번으로 나타나면 5번, 아니면 4번입니다.
   function showNewField(on) {
+    if (reasonNum) reasonNum.textContent = on ? '5' : '4';
     if (!newSection) return;
     var wasHidden = newSection.hidden;
     newSection.hidden = !on;

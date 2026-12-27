@@ -2,6 +2,8 @@
  * IMAP Studio · 공지사항 참석 여부(RSVP) 응답
  * ─────────────────────────────────────────────
  * 대상: /notice/2026-12-christmas-party/ 페이지의 「참석 여부 알려주기」 카드
+ *   → 2026-12-25(금) 크리스마스 파티는 끝났습니다. 참석 신청(RSVP)은 마감(CLOSED = true)이라
+ *     페이지에서 폼을 빼 두었고, 폼이 없으면 아무 일도 하지 않고 바로 끝납니다.
  *
  * 저장 위치: 기존 Supabase 프로젝트(kntrffydktjflvgttnlt)의 studio_schedule 테이블
  *   key  : rsvp.christmas2026.v1.<이름(정규화)>
@@ -22,8 +24,12 @@
   var LAST_KEY = 'imap.rsvp.christmas2026.last';
   var MIN_GAP_MS = 20000; // 같은 이름을 연달아 두 번 보낼 때만 막습니다 (가족이 이어서 보내는 건 통과)
 
+  // 마감 플래그: 크리스마스 파티(2026-12-25) 종료로 참석 신청을 닫았습니다.
+  // 폼을 없앤 지금은 아래 form 가드로 바로 끝나지만, 폼을 되살리더라도 이 값이 true인 동안에는 보내지 않습니다.
+  var CLOSED = true;
+
   var form = document.getElementById('rsvpForm');
-  if (!form) return;
+  if (CLOSED || !form) return;
 
   var nameInput = document.getElementById('rsvpName');
   var submitBtn = document.getElementById('rsvpSubmit');
