@@ -2955,3 +2955,123 @@ body.event-festive .lightbox .lightbox-close:focus-visible {
     font-size: 15px;
   }
 }
+
+/* ==========================================================================
+   고정 안내 카드 — 결석 · 수업 변경 접수 (공지 목록 맨 위 상시 링크)
+   ========================================================================== */
+.notice-pin {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 0 0 18px;
+  padding: 20px 22px 20px 26px;
+  background: linear-gradient(160deg, #FFFBF2 0%, #FFFFFF 64%);
+  border: 1px solid rgba(180, 83, 9, 0.34);
+  border-radius: var(--nb-radius);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.notice-pin::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: linear-gradient(180deg, #D97706 0%, #B45309 100%);
+}
+
+.notice-pin:hover,
+.notice-pin:focus-visible {
+  border-color: rgba(180, 83, 9, 0.62);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.10);
+  outline: none;
+}
+
+.notice-pin:focus-visible {
+  outline: 2px solid var(--nb-amber);
+  outline-offset: 2px;
+}
+
+.notice-pin-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 11px;
+  border-radius: 9999px;
+  background: var(--nb-amber-soft);
+  border: 1px solid rgba(180, 83, 9, 0.30);
+  color: #92400E;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+.notice-pin-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--nb-title);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+}
+
+.notice-pin-desc {
+  font-size: 16.5px;
+  color: var(--nb-text);
+  line-height: 1.65;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+}
+
+.notice-pin-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 5px;
+  padding: 10px 18px;
+  border-radius: 9999px;
+  background: var(--nb-amber);
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  transition: background-color 0.2s ease;
+}
+
+.notice-pin:hover .notice-pin-cta,
+.notice-pin:focus-visible .notice-pin-cta {
+  background: #92400E;
+}
+
+.notice-pin-arrow {
+  display: inline-block;
+  line-height: 1;
+}
+
+@media (max-width: 720px) {
+  .notice-pin {
+    margin-bottom: 16px;
+    padding: 18px 18px 18px 22px;
+  }
+
+  .notice-pin-title {
+    font-size: 19px;
+  }
+
+  .notice-pin-desc {
+    font-size: 17px;
+    line-height: 1.62;
+  }
+
+  .notice-pin-cta {
+    padding: 11px 20px;
+    font-size: 16.5px;
+  }
+}

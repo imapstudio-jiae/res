@@ -2630,6 +2630,52 @@ button {
   color: var(--text-dim);
 }
 
+/* 푸터 상시 링크 — 결석·변경 접수 (/change/) */
+.footer-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 4px;
+}
+
+.footer-change-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(180, 83, 9, 0.42);
+  background: #FFF8EC;
+  color: #92400E;
+  font-family: var(--font-ko);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.footer-change-link:hover,
+.footer-change-link:focus-visible {
+  background: #FEF3C7;
+  border-color: var(--amber-point);
+  color: #78350F;
+  outline: none;
+}
+
+.footer-change-link:focus-visible {
+  outline: 2px solid var(--amber-point);
+  outline-offset: 2px;
+}
+
+.footer-change-arrow {
+  display: inline-block;
+  line-height: 1;
+}
+
 .footer-right {
   display: flex;
   align-items: center;
