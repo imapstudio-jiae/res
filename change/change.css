@@ -1,0 +1,1155 @@
+/* ==========================================================================
+   IMAP STUDIO — 결석 · 수업 변경 접수 (/change/)
+   쿨화이트 & 아이스 블루 라이트 테마 · notice.css의 토큰과 버튼을 그대로 씁니다.
+   노안 배려: 글씨는 크고 진하게(본문 17~18px, 힌트 15px 이상),
+   버튼·입력칸은 넉넉하게(최소 56~62px), 대비는 높게.
+   ========================================================================== */
+
+.change-body {
+  --ch-blue: #1E4E8C;
+  --ch-blue-strong: #163B6B;
+  --ch-blue-soft: #EAF2FC;
+  --ch-blue-line: #BBD3EE;
+  --ch-teal: #0F766E;
+  --ch-teal-soft: #F0FDFA;
+  --ch-ink: #16233A;
+  --ch-body: #26364E;
+  --ch-hint: #44546B;
+  --ch-warn-bg: #FFF6E2;
+  --ch-warn-line: #EFC169;
+  --ch-warn-ink: #5B2A06;
+  --ch-warn-icon: #B45309;
+  --ch-error: #B91C1C;
+}
+
+.ch-main {
+  max-width: 760px;
+  padding-top: 34px;
+}
+
+/* 이 페이지에서는 상단 버튼도 페이지 색(아이스 블루)으로 맞춥니다 */
+.change-body .notice-nav-link.is-primary {
+  background: var(--ch-blue);
+}
+
+.change-body .notice-nav-link.is-primary:hover,
+.change-body .notice-nav-link.is-primary:focus-visible {
+  background: var(--ch-blue-strong);
+  color: #FFFFFF;
+}
+
+.change-body .notice-nav-link {
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.change-body .notice-brand span.brand-sub {
+  font-size: 12.5px;
+}
+
+/* 스크롤로 이동할 때 붙박이 머리말에 글자가 가리지 않게 */
+.ch-q,
+.ch-guide,
+.ch-done {
+  scroll-margin-top: 86px;
+}
+
+/* ── 미리보기 안내 (운영 도메인에서는 JS가 숨김) ─────────────────────── */
+.ch-preview {
+  margin: 0;
+  padding: 11px 18px;
+  background: #FEF3C7;
+  border-bottom: 1px solid #F5D48A;
+  color: #6B2E08;
+  font-size: 15px;
+  line-height: 1.6;
+  text-align: center;
+  word-break: keep-all;
+}
+
+.ch-preview[hidden] {
+  display: none !important;
+}
+
+.ch-preview strong {
+  font-weight: 800;
+}
+
+/* ── 상단 안내 카드 ──────────────────────────────────────────────────── */
+.ch-guide {
+  position: relative;
+  margin: 0 0 18px;
+  padding: 28px 26px 24px;
+  border-radius: 20px;
+  background:
+    radial-gradient(130% 80% at 100% 0%, rgba(30, 78, 140, 0.08), rgba(30, 78, 140, 0) 60%),
+    linear-gradient(170deg, #FFFFFF 0%, #F6FAFE 100%);
+  border: 1px solid var(--nb-line);
+  box-shadow: 0 14px 38px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+
+.ch-guide::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, var(--ch-blue) 0%, #2F7BB8 55%, var(--ch-teal) 100%);
+}
+
+.ch-eyebrow {
+  margin: 0 0 8px;
+  font-family: var(--nb-font-en);
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  color: var(--ch-blue);
+}
+
+.ch-title {
+  margin: 0 0 13px;
+  font-size: 31px;
+  line-height: 1.32;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ch-ink);
+  word-break: keep-all;
+}
+
+.ch-lead {
+  margin: 0;
+  font-size: 17.5px;
+  line-height: 1.8;
+  color: var(--ch-body);
+  word-break: keep-all;
+}
+
+.ch-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ch-meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  border: 1px solid var(--nb-line);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ch-hint);
+  white-space: nowrap;
+}
+
+.ch-meta li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ch-blue-line);
+}
+
+/* 강조 안내 — 당일 취소·변경 회차 차감 원칙 */
+.ch-rule-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin: 16px 0 0;
+  padding: 14px 16px;
+  background: var(--ch-warn-bg);
+  border: 1px solid var(--ch-warn-line);
+  border-left: 5px solid var(--ch-warn-icon);
+  border-radius: 12px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  color: var(--ch-warn-ink);
+  word-break: keep-all;
+}
+
+.ch-rule-lines {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ch-rule-line {
+  display: block;
+  font-weight: 700;
+}
+
+.ch-rule-line-strong {
+  font-weight: 800;
+}
+
+.ch-rule-icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--ch-warn-icon);
+  color: #FFFFFF;
+  font-family: var(--nb-font-en);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* ── 입력 카드 ───────────────────────────────────────────────────────── */
+.ch-card {
+  position: relative;
+  margin: 0 0 26px;
+  padding: 28px 26px 26px;
+  border-radius: 20px;
+  background:
+    radial-gradient(130% 80% at 100% 0%, rgba(30, 78, 140, 0.07), rgba(30, 78, 140, 0) 60%),
+    linear-gradient(170deg, #FFFFFF 0%, #F6FAFE 100%);
+  border: 1px solid var(--nb-line);
+  box-shadow: 0 14px 38px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+
+.ch-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, var(--ch-blue) 0%, #2F7BB8 55%, var(--ch-teal) 100%);
+}
+
+.ch-sr-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.ch-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ── 문항 공통 ───────────────────────────────────────────────────────── */
+.ch-q {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ch-legend {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  margin: 0 0 12px;
+  padding: 0;
+  font-size: 17.5px;
+  font-weight: 800;
+  line-height: 1.55;
+  letter-spacing: -0.02em;
+  color: var(--ch-ink);
+  word-break: keep-all;
+  cursor: default;
+}
+
+label.ch-legend {
+  cursor: pointer;
+}
+
+.ch-num {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--ch-blue-soft);
+  border: 1px solid var(--ch-blue-line);
+  color: var(--ch-blue);
+  font-family: var(--nb-font-en);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.ch-q-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ch-req,
+.ch-opt-mark {
+  flex: 0 0 auto;
+  margin-top: 4px;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.ch-req {
+  background: var(--ch-blue);
+  color: #FFFFFF;
+}
+
+.ch-opt-mark {
+  background: #F1F5F9;
+  border: 1px solid var(--nb-line);
+  color: #334155;
+}
+
+/* 라디오·체크박스는 보이지 않게 감추되 키보드 포커스는 살립니다 */
+.ch-radio,
+.ch-checkbox {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── 글자 입력칸 (이름 · 메모 · 날짜 · 시간) ─────────────────────────── */
+.ch-input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 58px;
+  padding: 0 16px;
+  font-family: var(--nb-font-ko);
+  font-size: 17.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ch-ink);
+  background: #FFFFFF;
+  border: 2px solid var(--nb-line-strong);
+  border-radius: 12px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ch-input::placeholder {
+  color: #5C6B80;
+  font-weight: 500;
+  opacity: 1;
+}
+
+.ch-input:focus {
+  outline: none;
+  border-color: var(--ch-blue);
+  box-shadow: 0 0 0 4px rgba(30, 78, 140, 0.13);
+}
+
+/* 날짜·시간은 두 칸을 나란히 */
+.ch-dt-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 10px;
+}
+
+.ch-dt {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.ch-dt-label {
+  padding-left: 2px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ch-hint);
+}
+
+.ch-date,
+.ch-time {
+  padding: 0 10px 0 12px;
+  font-family: var(--nb-font-ko);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.ch-date::-webkit-date-and-time-value {
+  text-align: left;
+}
+
+/* 시간은 정각·30분 단위 <select> — 기본 화살표 대신 깔끔한 커스텀 화살표 */
+select.ch-time {
+  -webkit-appearance: none;
+  appearance: none;
+  padding: 0 36px 0 12px;
+  background-color: #FFFFFF;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1.5 1.5 7 7l5.5-5.5' fill='none' stroke='%231E4E8C' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+  background-size: 14px 9px;
+  cursor: pointer;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+select.ch-time::-ms-expand {
+  display: none;
+}
+
+select.ch-time.is-empty {
+  color: #5C6B80;
+  font-weight: 500;
+}
+
+select.ch-time option {
+  color: var(--ch-ink);
+  font-weight: 700;
+  background: #FFFFFF;
+}
+
+select.ch-time option[value=""] {
+  color: #5C6B80;
+}
+
+/* 골라 주신 날짜·시간을 한글로 확인시켜 주는 줄 */
+.ch-picked {
+  margin: 9px 2px 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ch-blue);
+  word-break: keep-all;
+}
+
+.ch-picked:empty {
+  display: none;
+}
+
+/* ── 2번: 요청 종류 (큰 버튼 3택) ────────────────────────────────────── */
+.ch-type-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ch-opt {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 76px;
+  padding: 13px 14px;
+  text-align: left;
+  background: #FFFFFF;
+  border: 2px solid var(--nb-line-strong);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ch-opt:hover {
+  background: #F0F6FC;
+  border-color: #94A3B8;
+}
+
+.ch-opt-dot {
+  flex: 0 0 auto;
+  position: relative;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  border: 2px solid #64748B;
+  background: #FFFFFF;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.ch-opt-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ch-opt-title {
+  display: block;
+  font-size: 18.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+  color: var(--ch-ink);
+  word-break: keep-all;
+}
+
+.ch-opt-desc {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ch-hint);
+  word-break: keep-all;
+}
+
+.ch-opt-check {
+  flex: 0 0 auto;
+  width: 24px;
+  font-size: 19px;
+  font-weight: 900;
+  line-height: 1;
+  text-align: center;
+  color: var(--ch-blue);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.ch-opt.is-checked {
+  background: var(--ch-blue-soft);
+  border-color: var(--ch-blue);
+  box-shadow: 0 0 0 4px rgba(30, 78, 140, 0.12);
+}
+
+.ch-opt.is-checked .ch-opt-dot {
+  border-color: var(--ch-blue);
+  background: var(--ch-blue);
+}
+
+.ch-opt.is-checked .ch-opt-dot::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  background: #FFFFFF;
+}
+
+.ch-opt.is-checked .ch-opt-title {
+  color: var(--ch-blue-strong);
+}
+
+.ch-opt.is-checked .ch-opt-check {
+  opacity: 1;
+}
+
+/* 키보드로 고를 때도 테두리가 보이게 */
+.ch-radio:focus-visible+.ch-opt-dot,
+.ch-chip .ch-radio:focus-visible+span {
+  outline: 3px solid rgba(30, 78, 140, 0.45);
+  outline-offset: 2px;
+  border-radius: 9999px;
+}
+
+/* ── 4번: 희망 변경 날짜 · 시간 (수업 변경 요청일 때만) ──────────────── */
+.ch-conditional {
+  padding: 15px 14px 14px;
+  background: #F4F9FF;
+  border: 1px dashed var(--ch-blue-line);
+  border-radius: 14px;
+  animation: chReveal 0.3s ease both;
+}
+
+.ch-conditional[hidden] {
+  display: none !important;
+}
+
+@keyframes chReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ch-conditional {
+    animation: none;
+  }
+}
+
+.ch-sub-hint {
+  margin: -4px 0 11px;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--ch-body);
+  word-break: keep-all;
+}
+
+/* ── 5번: 사유 칩 + 한 줄 메모 ───────────────────────────────────────── */
+.ch-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ch-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 17px;
+  background: #FFFFFF;
+  border: 2px solid var(--nb-line-strong);
+  border-radius: 9999px;
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ch-ink);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ch-chip:hover {
+  background: #F0F6FC;
+  border-color: #94A3B8;
+}
+
+.ch-chip.is-checked {
+  background: var(--ch-blue);
+  border-color: var(--ch-blue);
+  color: #FFFFFF;
+  box-shadow: 0 6px 14px rgba(30, 78, 140, 0.20);
+}
+
+.ch-memo-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0 8px;
+  font-size: 16.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--ch-ink);
+  cursor: pointer;
+}
+
+.ch-memo-label .ch-opt-mark {
+  margin-top: 0;
+}
+
+/* ── 6번: 규정 확인 체크박스 ─────────────────────────────────────────── */
+.ch-check {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px 14px;
+  background: #FFFFFF;
+  border: 2px solid var(--nb-line-strong);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ch-check:hover {
+  background: #F0F6FC;
+  border-color: #94A3B8;
+}
+
+.ch-check-box {
+  flex: 0 0 auto;
+  position: relative;
+  width: 28px;
+  height: 28px;
+  margin-top: 1px;
+  border-radius: 8px;
+  border: 2px solid #64748B;
+  background: #FFFFFF;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.ch-check-box::after {
+  content: "✓";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1;
+  color: #FFFFFF;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.ch-check-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.62;
+  letter-spacing: -0.01em;
+  color: var(--ch-ink);
+  word-break: keep-all;
+}
+
+.ch-check.is-checked {
+  background: var(--ch-blue-soft);
+  border-color: var(--ch-blue);
+  box-shadow: 0 0 0 4px rgba(30, 78, 140, 0.12);
+}
+
+.ch-check.is-checked .ch-check-box {
+  border-color: var(--ch-blue);
+  background: var(--ch-blue);
+}
+
+.ch-check.is-checked .ch-check-box::after {
+  opacity: 1;
+  transform: none;
+}
+
+.ch-checkbox:focus-visible+.ch-check-box {
+  outline: 3px solid rgba(30, 78, 140, 0.45);
+  outline-offset: 2px;
+}
+
+/* ── 접수 요청하기 ───────────────────────────────────────────────────── */
+.ch-submit-wrap {
+  margin-top: 2px;
+  padding-top: 22px;
+  border-top: 1px dashed var(--nb-line);
+}
+
+.ch-submit {
+  width: 100%;
+  min-height: 62px;
+  font-family: var(--nb-font-ko);
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  color: #FFFFFF;
+  background: var(--ch-blue);
+  border: 0;
+  border-radius: 14px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(30, 78, 140, 0.20);
+  transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+.ch-submit:hover {
+  background: var(--ch-blue-strong);
+  box-shadow: 0 10px 24px rgba(30, 78, 140, 0.26);
+}
+
+.ch-submit:active {
+  transform: translateY(1px);
+}
+
+.ch-submit:disabled {
+  opacity: 0.7;
+  cursor: progress;
+  box-shadow: none;
+}
+
+.ch-status {
+  margin: 11px 0 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--ch-teal);
+  word-break: keep-all;
+}
+
+.ch-status.is-error {
+  color: var(--ch-error);
+}
+
+.ch-status:empty {
+  display: none;
+}
+
+.ch-privacy {
+  margin: 11px 0 0;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--ch-hint);
+  word-break: keep-all;
+}
+
+/* 필수 항목을 놓쳤을 때 */
+.ch-q.is-error .ch-legend {
+  color: var(--ch-error);
+}
+
+.ch-q.is-error .ch-input,
+.ch-q.is-error .ch-check {
+  border-color: #DC2626;
+  box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.14);
+}
+
+.ch-q.is-error .ch-type-list {
+  border-radius: 14px;
+  box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.16);
+}
+
+/* ── 접수 완료 화면 ──────────────────────────────────────────────────── */
+.ch-form[hidden],
+.ch-done[hidden] {
+  display: none !important;
+}
+
+.ch-done {
+  padding: 12px 2px 6px;
+  text-align: center;
+}
+
+.ch-done-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: var(--ch-teal-soft);
+  border: 2px solid #5EEAD4;
+  color: var(--ch-teal);
+  font-size: 27px;
+  font-weight: 900;
+}
+
+.ch-done-title {
+  margin: 0 0 9px;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+  color: var(--ch-ink);
+  word-break: keep-all;
+}
+
+.ch-done-title:focus {
+  outline: none;
+}
+
+.ch-done-line {
+  margin: 0 auto;
+  max-width: 26em;
+  font-size: 17.5px;
+  line-height: 1.8;
+  color: var(--ch-body);
+  word-break: keep-all;
+}
+
+.ch-summary {
+  margin: 20px 0 0;
+  padding: 2px 16px;
+  text-align: left;
+  background: #F8FBFF;
+  border: 1px solid var(--nb-line);
+  border-radius: 14px;
+}
+
+.ch-summary-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--nb-line);
+}
+
+.ch-summary-row:last-child {
+  border-bottom: 0;
+}
+
+.ch-summary-row[hidden] {
+  display: none !important;
+}
+
+.ch-summary-row dt {
+  flex: 0 0 auto;
+  min-width: 68px;
+  padding-top: 2px;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.55;
+  color: var(--ch-hint);
+  white-space: nowrap;
+}
+
+.ch-summary-row dd {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.5;
+  color: var(--ch-ink);
+  word-break: keep-all;
+}
+
+.ch-sum-memo {
+  display: block;
+  margin-top: 3px;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--ch-body);
+}
+
+.ch-sum-memo[hidden] {
+  display: none !important;
+}
+
+.ch-done-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 22px 0 0;
+}
+
+.ch-done-actions .n-btn {
+  font-size: 16px;
+  padding: 13px 22px;
+}
+
+.ch-noscript {
+  margin: 18px 0 0;
+  padding: 13px 15px;
+  background: #FEF3C7;
+  border: 1px solid #F5D48A;
+  border-radius: 10px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #6B2E08;
+  word-break: keep-all;
+}
+
+/* 사이트 푸터도 이 페이지에서는 조금 크게 */
+.change-body .notice-foot p {
+  font-size: 15px;
+  color: var(--ch-hint);
+}
+
+/* ── 좁은 화면 ───────────────────────────────────────────────────────── */
+@media (max-width: 720px) {
+  .ch-main {
+    max-width: none;
+    padding: 20px 16px 60px;
+  }
+
+  .ch-guide {
+    padding: 22px 17px 18px;
+    border-radius: 16px;
+  }
+
+  .ch-eyebrow {
+    font-size: 14px;
+    margin-bottom: 7px;
+  }
+
+  .ch-title {
+    font-size: 26px;
+    line-height: 1.36;
+    margin-bottom: 11px;
+  }
+
+  .ch-lead {
+    font-size: 17.5px;
+    line-height: 1.78;
+  }
+
+  .ch-meta {
+    gap: 6px;
+  }
+
+  .ch-meta li {
+    font-size: 15px;
+    padding: 6px 11px;
+  }
+
+  .ch-rule-note {
+    font-size: 17px;
+    padding: 13px 13px;
+    gap: 10px;
+  }
+
+  .ch-card {
+    padding: 22px 17px 20px;
+    border-radius: 16px;
+  }
+
+  .ch-form {
+    gap: 22px;
+  }
+
+  .ch-legend {
+    font-size: 17.5px;
+    gap: 8px;
+  }
+
+  .ch-num {
+    width: 26px;
+    height: 26px;
+    font-size: 14px;
+  }
+
+  .ch-opt {
+    min-height: 74px;
+    padding: 12px 13px;
+    gap: 11px;
+  }
+
+  .ch-opt-title {
+    font-size: 18px;
+  }
+
+  .ch-opt-desc {
+    font-size: 15.5px;
+  }
+
+  .ch-dt-row {
+    gap: 8px;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+
+  input.ch-date {
+    padding: 0 4px 0 9px;
+    font-size: 17px;
+  }
+
+  select.ch-time {
+    padding: 0 32px 0 10px;
+    background-position: right 11px center;
+    font-size: 17px;
+  }
+
+  .ch-conditional {
+    padding: 14px 12px 13px;
+  }
+
+  .ch-input {
+    font-size: 17.5px;
+  }
+
+  .ch-chip {
+    font-size: 16.5px;
+    padding: 0 15px;
+    min-height: 48px;
+  }
+
+  .ch-check {
+    padding: 14px 13px;
+    gap: 11px;
+  }
+
+  .ch-check-text {
+    font-size: 16.5px;
+  }
+
+  .ch-submit {
+    min-height: 62px;
+    font-size: 19px;
+  }
+
+  .ch-done-title {
+    font-size: 22px;
+  }
+
+  .ch-done-line {
+    font-size: 17.5px;
+  }
+
+  .ch-summary {
+    padding: 2px 13px;
+  }
+
+  .ch-summary-row {
+    gap: 10px;
+  }
+
+  .ch-summary-row dd {
+    font-size: 16.5px;
+  }
+
+  .ch-done-actions .n-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    font-size: 16.5px;
+    padding: 14px 18px;
+  }
+
+  .ch-preview {
+    font-size: 15px;
+    padding: 10px 12px;
+  }
+
+  .change-body .notice-nav-inner {
+    padding: 0 16px;
+  }
+
+  .change-body .notice-nav-link {
+    font-size: 15px;
+    padding: 8px 12px;
+  }
+
+  .change-body .notice-foot {
+    padding: 24px 18px 36px;
+  }
+}
+
+@media (max-width: 360px) {
+  .ch-title {
+    font-size: 24px;
+  }
+
+  .ch-opt-title {
+    font-size: 17.5px;
+  }
+
+  .ch-opt-desc {
+    font-size: 15px;
+  }
+
+  .ch-dt-row {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+
+  input.ch-date {
+    padding: 0 3px 0 8px;
+  }
+
+  select.ch-time {
+    padding: 0 28px 0 9px;
+    background-position: right 9px center;
+  }
+
+  .ch-conditional {
+    padding: 13px 10px 12px;
+  }
+
+  .ch-chip {
+    padding: 0 13px;
+  }
+}

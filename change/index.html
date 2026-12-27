@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>결석 · 수업 변경 접수 | IMAP Studio</title>
+  <meta name="description" content="IMAP Studio 결석·수업 변경 접수 화면입니다. 원활한 수업 준비를 위해 결석·시간 변경은 이 화면으로 미리 접수해 주세요.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+  <!-- Open Graph (카톡으로 링크를 보냈을 때 미리보기) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="IMAP STUDIO">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://imap.jistage.kr/change/">
+  <meta property="og:title" content="결석 · 수업 변경 접수">
+  <meta property="og:description" content="원활한 수업 준비를 위해 결석·시간 변경은 이 화면으로 미리 접수해 주세요. 접수된 시각을 기준으로 확인 후 답변드립니다.">
+  <meta property="og:image" content="https://imap.jistage.kr/images/hero-signwall.jpg">
+  <meta property="og:image:alt" content="IMAP Studio">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="결석 · 수업 변경 접수">
+  <meta name="twitter:description" content="원활한 수업 준비를 위해 결석·시간 변경은 이 화면으로 미리 접수해 주세요.">
+  <meta name="twitter:image" content="https://imap.jistage.kr/images/hero-signwall.jpg">
+
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/notice.css?v=light_20261215a">
+  <link rel="stylesheet" href="/change/change.css?v=20261227c">
+</head>
+
+<body class="notice-body change-body">
+  <div class="ch-preview" id="chPreview" hidden>
+    <strong>미리보기 화면이에요.</strong> 여기서 보낸 접수는 실제로 저장되지 않습니다.
+  </div>
+
+  <header class="notice-nav">
+    <div class="notice-nav-inner">
+      <a class="notice-brand" href="/">
+        IMAP STUDIO<span class="brand-sub">수업 변경 접수</span>
+      </a>
+      <nav class="notice-nav-links" aria-label="상단 메뉴">
+        <a class="notice-nav-link" href="/notice/">공지사항</a>
+        <a class="notice-nav-link is-primary" href="/">홈페이지</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="notice-main ch-main">
+    <!-- 상단 안내 카드 -->
+    <header class="ch-guide">
+      <p class="ch-eyebrow">IMAP Studio</p>
+      <h1 class="ch-title">결석 · 수업 변경 접수</h1>
+      <p class="ch-lead">
+        원활한 수업 준비를 위해 결석·시간 변경은 이 화면으로 미리 접수해 주세요.
+        접수된 시각을 기준으로 확인 후 답변드립니다.
+      </p>
+      <p class="ch-rule-note">
+        <span class="ch-rule-icon" aria-hidden="true">!</span>
+        <span class="ch-rule-lines">
+          <span class="ch-rule-line ch-rule-line-strong">수업 변경·결석은 최소 하루 전까지 접수해 주세요.</span>
+          <span class="ch-rule-line">당일 취소·변경은 회차 차감 원칙이 적용됩니다.</span>
+          <span class="ch-rule-line">당일 부득이한 사정이 있으셔도 이 화면으로 먼저 접수해 주세요.</span>
+        </span>
+      </p>
+    </header>
+
+    <section class="ch-card" id="change" aria-labelledby="changeCardTitle">
+      <h2 class="ch-sr-title" id="changeCardTitle">결석 · 수업 변경 접수서</h2>
+
+      <form class="ch-form" id="changeForm" novalidate>
+        <!-- 1 · 수강생 이름 -->
+        <div class="ch-q" id="q-name">
+          <label class="ch-legend" for="studentName">
+            <span class="ch-num" aria-hidden="true">1</span>
+            <span class="ch-q-text">수강생 이름</span>
+            <span class="ch-req" aria-hidden="true">필수</span>
+          </label>
+          <input class="ch-input" id="studentName" name="name" type="text" maxlength="20" autocomplete="name"
+            placeholder="이름을 적어 주세요" required>
+        </div>
+
+        <!-- 2 · 요청 종류 -->
+        <fieldset class="ch-q" id="q-type">
+          <legend class="ch-legend">
+            <span class="ch-num" aria-hidden="true">2</span>
+            <span class="ch-q-text">요청 종류</span>
+            <span class="ch-req" aria-hidden="true">필수</span>
+          </legend>
+          <div class="ch-type-list">
+            <label class="ch-opt">
+              <input class="ch-radio" type="radio" name="type" value="absence" required>
+              <span class="ch-opt-dot" aria-hidden="true"></span>
+              <span class="ch-opt-body">
+                <span class="ch-opt-title">결석 알림</span>
+                <span class="ch-opt-desc">수업에 참석하기 어려운 날을 미리 알려 주세요</span>
+              </span>
+              <span class="ch-opt-check" aria-hidden="true">✓</span>
+            </label>
+            <label class="ch-opt">
+              <input class="ch-radio" type="radio" name="type" value="change">
+              <span class="ch-opt-dot" aria-hidden="true"></span>
+              <span class="ch-opt-body">
+                <span class="ch-opt-title">수업 변경 요청</span>
+                <span class="ch-opt-desc">다른 날짜·시간으로 옮기고 싶을 때 골라 주세요</span>
+              </span>
+              <span class="ch-opt-check" aria-hidden="true">✓</span>
+            </label>
+            <label class="ch-opt">
+              <input class="ch-radio" type="radio" name="type" value="same_day_cancel">
+              <span class="ch-opt-dot" aria-hidden="true"></span>
+              <span class="ch-opt-body">
+                <span class="ch-opt-title">당일 취소</span>
+                <span class="ch-opt-desc">당일 취소·변경은 회차 차감 원칙이 적용됩니다</span>
+              </span>
+              <span class="ch-opt-check" aria-hidden="true">✓</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- 3 · 원래 수업 날짜 · 시간 -->
+        <fieldset class="ch-q" id="q-orig">
+          <legend class="ch-legend">
+            <span class="ch-num" aria-hidden="true">3</span>
+            <span class="ch-q-text">원래 수업 날짜 · 시간</span>
+            <span class="ch-req" aria-hidden="true">필수</span>
+          </legend>
+          <div class="ch-dt-row">
+            <label class="ch-dt">
+              <span class="ch-dt-label">날짜</span>
+              <input class="ch-input ch-date" id="origDate" name="origDate" type="date" required>
+            </label>
+            <label class="ch-dt">
+              <span class="ch-dt-label">시간</span>
+              <select class="ch-input ch-time is-empty" id="origTime" name="origTime" required>
+                <option value="" selected>시간 선택</option>
+                <option value="10:00">10:00</option>
+                <option value="10:30">10:30</option>
+                <option value="11:00">11:00</option>
+                <option value="11:30">11:30</option>
+                <option value="12:00">12:00</option>
+                <option value="12:30">12:30</option>
+                <option value="13:00">13:00</option>
+                <option value="13:30">13:30</option>
+                <option value="14:00">14:00</option>
+                <option value="14:30">14:30</option>
+                <option value="15:00">15:00</option>
+                <option value="15:30">15:30</option>
+                <option value="16:00">16:00</option>
+                <option value="16:30">16:30</option>
+                <option value="17:00">17:00</option>
+                <option value="17:30">17:30</option>
+                <option value="18:00">18:00</option>
+                <option value="18:30">18:30</option>
+                <option value="19:00">19:00</option>
+                <option value="19:30">19:30</option>
+                <option value="20:00">20:00</option>
+                <option value="20:30">20:30</option>
+                <option value="21:00">21:00</option>
+              </select>
+            </label>
+          </div>
+          <p class="ch-picked" id="origPicked" aria-live="polite"></p>
+        </fieldset>
+
+        <!-- 4 · 희망 변경 날짜 · 시간 (수업 변경 요청일 때만 표시) -->
+        <fieldset class="ch-q ch-conditional" id="q-new" hidden>
+          <legend class="ch-legend">
+            <span class="ch-num" aria-hidden="true">4</span>
+            <span class="ch-q-text">희망 변경 날짜 · 시간</span>
+            <span class="ch-req" aria-hidden="true">필수</span>
+          </legend>
+          <p class="ch-sub-hint">옮기고 싶은 날짜와 시간을 골라 주세요.</p>
+          <div class="ch-dt-row">
+            <label class="ch-dt">
+              <span class="ch-dt-label">날짜</span>
+              <input class="ch-input ch-date" id="newDate" name="newDate" type="date">
+            </label>
+            <label class="ch-dt">
+              <span class="ch-dt-label">시간</span>
+              <select class="ch-input ch-time is-empty" id="newTime" name="newTime">
+                <option value="" selected>시간 선택</option>
+                <option value="10:00">10:00</option>
+                <option value="10:30">10:30</option>
+                <option value="11:00">11:00</option>
+                <option value="11:30">11:30</option>
+                <option value="12:00">12:00</option>
+                <option value="12:30">12:30</option>
+                <option value="13:00">13:00</option>
+                <option value="13:30">13:30</option>
+                <option value="14:00">14:00</option>
+                <option value="14:30">14:30</option>
+                <option value="15:00">15:00</option>
+                <option value="15:30">15:30</option>
+                <option value="16:00">16:00</option>
+                <option value="16:30">16:30</option>
+                <option value="17:00">17:00</option>
+                <option value="17:30">17:30</option>
+                <option value="18:00">18:00</option>
+                <option value="18:30">18:30</option>
+                <option value="19:00">19:00</option>
+                <option value="19:30">19:30</option>
+                <option value="20:00">20:00</option>
+                <option value="20:30">20:30</option>
+                <option value="21:00">21:00</option>
+              </select>
+            </label>
+          </div>
+          <p class="ch-picked" id="newPicked" aria-live="polite"></p>
+        </fieldset>
+
+        <!-- 5 · 사유 -->
+        <div class="ch-q" id="q-reason">
+          <div class="ch-legend">
+            <span class="ch-num" aria-hidden="true">5</span>
+            <span class="ch-q-text">사유</span>
+            <span class="ch-opt-mark">선택</span>
+          </div>
+          <div class="ch-chips" role="radiogroup" aria-label="사유 선택">
+            <label class="ch-chip">
+              <input class="ch-radio" type="radio" name="reason" value="개인 일정">
+              <span>개인 일정</span>
+            </label>
+            <label class="ch-chip">
+              <input class="ch-radio" type="radio" name="reason" value="학교·학원 일정">
+              <span>학교·학원 일정</span>
+            </label>
+            <label class="ch-chip">
+              <input class="ch-radio" type="radio" name="reason" value="건강·컨디션">
+              <span>건강·컨디션</span>
+            </label>
+            <label class="ch-chip">
+              <input class="ch-radio" type="radio" name="reason" value="기타">
+              <span>기타</span>
+            </label>
+          </div>
+          <label class="ch-memo-label" for="memo">
+            한 줄 메모
+            <span class="ch-opt-mark">선택</span>
+          </label>
+          <input class="ch-input" id="memo" name="memo" type="text" maxlength="100"
+            placeholder="간단히 적어 주세요 (선택)">
+        </div>
+
+        <div class="ch-submit-wrap">
+          <button type="submit" class="ch-submit" id="changeSubmit">접수 요청하기</button>
+          <p class="ch-status" id="changeStatus" role="status" aria-live="polite"></p>
+          <p class="ch-privacy">
+            접수하신 내용은 수업 일정 확인과 답변에만 사용합니다.
+          </p>
+        </div>
+      </form>
+
+      <!-- 접수 완료 화면 -->
+      <div class="ch-done" id="changeDone" hidden>
+        <div class="ch-done-icon" aria-hidden="true">✓</div>
+        <p class="ch-done-title" id="changeDoneTitle">접수되었어요.</p>
+        <p class="ch-done-line">확정 전까지 수업은 원래 시간 기준이며, 확인 후 안내드릴게요.</p>
+
+        <dl class="ch-summary" aria-label="접수 요약">
+          <div class="ch-summary-row">
+            <dt>접수 시각</dt>
+            <dd id="sumTime"></dd>
+          </div>
+          <div class="ch-summary-row">
+            <dt>수강생</dt>
+            <dd id="sumName"></dd>
+          </div>
+          <div class="ch-summary-row">
+            <dt>요청 종류</dt>
+            <dd id="sumType"></dd>
+          </div>
+          <div class="ch-summary-row">
+            <dt>원래 수업</dt>
+            <dd id="sumOrig"></dd>
+          </div>
+          <div class="ch-summary-row" id="sumNewRow" hidden>
+            <dt>희망 변경</dt>
+            <dd id="sumNew"></dd>
+          </div>
+          <div class="ch-summary-row">
+            <dt>사유</dt>
+            <dd>
+              <span id="sumReason"></span>
+              <span class="ch-sum-memo" id="sumMemo" hidden></span>
+            </dd>
+          </div>
+        </dl>
+
+        <div class="ch-done-actions">
+          <a class="n-btn n-btn-outline" href="/">스튜디오 홈페이지</a>
+          <button type="button" class="n-btn n-btn-ghost" id="changeAgain">새로 접수하기</button>
+        </div>
+      </div>
+
+      <noscript>
+        <p class="ch-noscript">지금 화면에서는 접수를 보낼 수 없어요. 스튜디오 홈페이지의 문의하기로 편하게 알려 주세요.</p>
+      </noscript>
+    </section>
+  </main>
+
+  <footer class="notice-foot">
+    <p>IMAP Studio</p>
+    <p>경기도 광명시 도덕로 56, 중앙하이츠상가동 3층 304호</p>
+    <p><a href="/">스튜디오 홈페이지</a> · <a href="/notice/">공지사항 전체 보기</a></p>
+    <p>© 2026 IMAP STUDIO. All rights reserved. · Managed by Jiae Kim</p>
+  </footer>
+
+  <script src="/change/change.js?v=20261227c"></script>
+</body>
+
+</html>
