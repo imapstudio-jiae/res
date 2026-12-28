@@ -3075,3 +3075,147 @@ body.event-festive .lightbox .lightbox-close:focus-visible {
     font-size: 16.5px;
   }
 }
+
+/* ==========================================================================
+   휴가 안내 카드 — 이번 주 전체 휴가 (공지 목록 상단 · 고정 안내 카드 아래)
+   ========================================================================== */
+.notice-vacation {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 0 0 18px;
+  padding: 20px 22px 20px 26px;
+  background: linear-gradient(160deg, #EAF3FF 0%, #FFFFFF 66%);
+  border: 1px solid rgba(29, 78, 216, 0.36);
+  border-radius: var(--nb-radius);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+  overflow: hidden;
+}
+
+.notice-vacation::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: linear-gradient(180deg, #3B82F6 0%, #1D4ED8 100%);
+}
+
+.notice-vacation-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 12px;
+  border-radius: 9999px;
+  background: #DBEAFE;
+  border: 1px solid rgba(29, 78, 216, 0.34);
+  color: #1E3A8A;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+.notice-vacation-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--nb-title);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+}
+
+.notice-vacation-period {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 7px;
+  row-gap: 0;
+  margin: 2px 0 2px;
+  color: #1E3A8A;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+.notice-vacation-date {
+  white-space: nowrap;
+}
+
+.notice-vacation-desc {
+  margin: 0;
+  font-size: 17px;
+  color: var(--nb-text);
+  line-height: 1.65;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+}
+
+.notice-vacation-desc + .notice-vacation-desc {
+  margin-top: -1px;
+}
+
+.notice-vacation-desc strong {
+  color: var(--nb-title);
+  font-weight: 700;
+}
+
+body.notice-body .notice-vacation .notice-vacation-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 5px;
+  padding: 11px 20px;
+  border-radius: 9999px;
+  background: #1D4ED8;
+  color: #FFFFFF;
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  transition: background-color 0.2s ease;
+}
+
+body.notice-body .notice-vacation .notice-vacation-cta:hover,
+body.notice-body .notice-vacation .notice-vacation-cta:focus-visible {
+  background: #1E3A8A;
+  color: #FFFFFF;
+}
+
+body.notice-body .notice-vacation .notice-vacation-cta:focus-visible {
+  outline: 2px solid #1D4ED8;
+  outline-offset: 2px;
+}
+
+.notice-vacation-arrow {
+  display: inline-block;
+  line-height: 1;
+}
+
+@media (max-width: 720px) {
+  .notice-vacation {
+    margin-bottom: 16px;
+    padding: 18px 18px 18px 22px;
+  }
+
+  .notice-vacation-title {
+    font-size: 19px;
+  }
+
+  .notice-vacation-period {
+    font-size: 18px;
+  }
+
+  .notice-vacation-desc {
+    font-size: 17px;
+    line-height: 1.62;
+  }
+
+  .notice-vacation-cta {
+    padding: 11px 20px;
+  }
+}
