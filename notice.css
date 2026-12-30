@@ -3219,3 +3219,203 @@ body.notice-body .notice-vacation .notice-vacation-cta:focus-visible {
     padding: 11px 20px;
   }
 }
+
+/* ==========================================================================
+   1월 공지 카드 — 2027년 1월 공개용 팜플렛 + 온라인 접수·상담 문의 버튼
+   (공지 목록 상단 · 고정 안내 카드 아래, 휴가 안내 카드 위)
+   ========================================================================== */
+.notice-month {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  margin: 0 0 18px;
+  padding: 22px 24px 24px 28px;
+  background: linear-gradient(165deg, #EDF3FB 0%, #FFFFFF 62%);
+  border: 1px solid rgba(19, 43, 74, 0.34);
+  border-radius: var(--nb-radius);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+  overflow: hidden;
+}
+
+.notice-month::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: linear-gradient(180deg, #3E6E9E 0%, #13213A 100%);
+}
+
+.notice-month-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.notice-month-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 12px;
+  border-radius: 9999px;
+  background: #DCE8F6;
+  border: 1px solid rgba(19, 43, 74, 0.34);
+  color: #143251;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+.notice-month-title {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--nb-title);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+}
+
+.notice-month-lead {
+  margin: 0;
+  font-size: 17px;
+  color: var(--nb-text);
+  line-height: 1.65;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+}
+
+.notice-month-fig {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 2px 0 0;
+  padding: 0;
+}
+
+.notice-month-frame {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  padding: 0;
+  border: 1px solid var(--nb-line-strong);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #F1F5F9;
+  box-shadow: 0 10px 28px rgba(19, 43, 74, 0.14);
+  cursor: zoom-in;
+}
+
+.notice-month-frame:focus-visible {
+  outline: 2px solid #163A5F;
+  outline-offset: 3px;
+}
+
+.notice-month-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.notice-month-cap {
+  margin-top: 10px;
+  font-size: 15px;
+  color: var(--nb-dim);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.notice-month-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+body.notice-body .notice-month .notice-month-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 13px 22px;
+  border-radius: 9999px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+body.notice-body .notice-month .notice-month-btn.is-primary {
+  background: #163A5F;
+  border: 1px solid #163A5F;
+  color: #FFFFFF;
+}
+
+body.notice-body .notice-month .notice-month-btn.is-primary:hover,
+body.notice-body .notice-month .notice-month-btn.is-primary:focus-visible {
+  background: #0E2742;
+  border-color: #0E2742;
+  color: #FFFFFF;
+}
+
+body.notice-body .notice-month .notice-month-btn.is-outline {
+  background: #FFFFFF;
+  border: 1px solid rgba(22, 58, 95, 0.5);
+  color: #163A5F;
+}
+
+body.notice-body .notice-month .notice-month-btn.is-outline:hover,
+body.notice-body .notice-month .notice-month-btn.is-outline:focus-visible {
+  background: #EDF3FB;
+  border-color: #163A5F;
+  color: #10304F;
+}
+
+body.notice-body .notice-month .notice-month-btn:focus-visible {
+  outline: 2px solid #163A5F;
+  outline-offset: 2px;
+}
+
+.notice-month-arrow {
+  display: inline-block;
+  line-height: 1;
+}
+
+@media (max-width: 720px) {
+  .notice-month {
+    margin-bottom: 16px;
+    padding: 18px 16px 20px 22px;
+    gap: 12px;
+  }
+
+  .notice-month-title {
+    font-size: 21px;
+  }
+
+  .notice-month-lead {
+    font-size: 17px;
+    line-height: 1.62;
+  }
+
+  .notice-month-cap {
+    font-size: 15px;
+  }
+
+  .notice-month-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  body.notice-body .notice-month .notice-month-btn {
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 17px;
+  }
+}

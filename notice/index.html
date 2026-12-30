@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>공지사항 | IMAP STUDIO</title>
-  <meta name="description" content="IMAP Studio의 공연·행사·휴강·영상 소식을 모아 둔 공지사항 게시판입니다. 12월 하우스 콘서트, 크리스마스 파티, 소리샘 노래 영상 모음, 가을 운동회 소식을 확인하세요.">
+  <meta name="description" content="IMAP Studio의 공연·행사·휴강·영상 소식을 모아 둔 공지사항 게시판입니다. 2027년 1월 공지, 12월 하우스 콘서트, 크리스마스 파티, 소리샘 노래 영상 모음, 가을 운동회 소식을 확인하세요.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://imap.jistage.kr/notice/">
 
@@ -61,7 +61,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="/notice.css?v=light_20261228a">
+  <link rel="stylesheet" href="/notice.css?v=light_20261230a">
 </head>
 
 <body class="notice-body">
@@ -91,6 +91,29 @@
       <span class="notice-pin-desc">원활한 수업 준비를 위해 결석·시간 변경은 여기서 미리 접수해 주세요.</span>
       <span class="notice-pin-cta">접수하러 가기 <span class="notice-pin-arrow" aria-hidden="true">→</span></span>
     </a>
+
+    <!-- 2027년 1월 공지 카드 · 공개용 팜플렛 (개인 휴대폰 번호 없이 홈페이지 문의로 연결) -->
+    <section class="notice-month" id="notice-january-2027" aria-labelledby="notice-month-title">
+      <div class="notice-month-head">
+        <span class="notice-month-tag">1월 공지</span>
+        <h2 class="notice-month-title" id="notice-month-title">2027년 1월 공지사항</h2>
+        <p class="notice-month-lead">새해 복 많이 받으세요. 1월 일정과 안내사항을 한 장에 정리했습니다.</p>
+      </div>
+
+      <figure class="notice-month-fig">
+        <button type="button" class="notice-month-frame" data-lightbox-open
+          aria-label="2027년 1월 공지 팜플렛 크게 보기">
+          <img src="/images/notice/2027-01-january-notice-web.png" width="1200" height="2401"
+            alt="IMAP STUDIO 2027년 1월 공지 팜플렛 — 01 1월 일정안내(~1월 2일(토) 겨울방학 휴가 재안내, 1월 8일(금)·9일(토) 레슨진행 안내, 1월 23일(토) 성인앙상블 넷째주), 02 안내사항(결석·수업변경 온라인접수 1월 시행, 2월 학생발표회 예고 추후안내, 12월·설연휴 보강안내 1월중 완료)">
+        </button>
+        <figcaption class="notice-month-cap">이미지를 누르면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <div class="notice-month-actions">
+        <a class="notice-month-btn is-primary" href="/change/">결석·수업변경 온라인접수 <span class="notice-month-arrow" aria-hidden="true">→</span></a>
+        <a class="notice-month-btn is-outline" href="/#booking">레슨·상담 문의 <span class="notice-month-arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
 
     <!-- 휴가 안내 카드 · 이번 주 전체 휴가 (2026.12.28 월 ~ 2027.01.03 일) -->
     <section class="notice-vacation" aria-labelledby="notice-vacation-title">
@@ -159,6 +182,60 @@
     <p><a href="/">스튜디오 홈페이지로 돌아가기</a> · <a href="/notice/">공지사항 전체 보기</a></p>
     <p>© 2026 IMAP STUDIO. All rights reserved. · Managed by Jiae Kim</p>
   </footer>
+
+  <!-- 포스터 크게 보기 -->
+  <div class="lightbox" id="posterLightbox" role="dialog" aria-modal="true" aria-label="2027년 1월 공지 팜플렛 크게 보기">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <button type="button" class="lightbox-close" data-lightbox-close>✕ 닫기</button>
+        <a class="lightbox-close" href="/images/notice/2027-01-january-notice-web.png" target="_blank" rel="noopener">원본 크게 열기 ↗</a>
+      </div>
+      <img src="/images/notice/2027-01-january-notice-web.png" alt="2027년 1월 공지 팜플렛">
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var box = document.getElementById('posterLightbox');
+      var openers = document.querySelectorAll('[data-lightbox-open]');
+      if (openers.length && box) {
+        var boxImg = box.querySelector('img');
+        var boxLink = box.querySelector('.lightbox-bar a.lightbox-close');
+        var boxLabel = box.getAttribute('aria-label') || '';
+        var defaultSrc = boxImg ? boxImg.getAttribute('src') : '';
+        var defaultAlt = boxImg ? boxImg.getAttribute('alt') : '';
+        var defaultHref = boxLink ? boxLink.getAttribute('href') : '';
+        openers.forEach(function (opener) {
+          opener.addEventListener('click', function () {
+            var src = opener.getAttribute('data-lightbox-src');
+            var alt = opener.getAttribute('data-lightbox-alt');
+            if (boxImg) {
+              boxImg.setAttribute('src', src || defaultSrc);
+              boxImg.setAttribute('alt', alt || defaultAlt);
+            }
+            if (boxLink) {
+              boxLink.setAttribute('href', src || defaultHref);
+            }
+            box.setAttribute('aria-label', alt || boxLabel);
+            box.classList.add('open');
+            document.body.style.overflow = 'hidden';
+          });
+        });
+        box.addEventListener('click', function (e) {
+          if (e.target === box || e.target.hasAttribute('data-lightbox-close')) {
+            box.classList.remove('open');
+            document.body.style.overflow = '';
+          }
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && box.classList.contains('open')) {
+            box.classList.remove('open');
+            document.body.style.overflow = '';
+          }
+        });
+      }
+    })();
+  </script>
 
 </body>
 
