@@ -2957,7 +2957,7 @@ body.event-festive .lightbox .lightbox-close:focus-visible {
 }
 
 /* ==========================================================================
-   고정 안내 카드 — 결석 · 수업 변경 접수 (공지 목록 맨 위 상시 링크)
+   상시 안내 카드 — 결석 · 수업 변경 접수 (공지 목록 맨 아래 작은 링크)
    ========================================================================== */
 .notice-pin {
   position: relative;
@@ -3076,8 +3076,83 @@ body.event-festive .lightbox .lightbox-close:focus-visible {
   }
 }
 
+/* 맨 아래 작은 카드(.is-compact) — 목록 끝 · 문의 박스 바로 위 */
+.notice-pin.is-compact {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 22px 0 0;
+  padding: 16px 20px 16px 24px;
+  background: linear-gradient(160deg, #FFFBF2 0%, #FFFFFF 70%);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+}
+
+.notice-pin.is-compact::before {
+  width: 5px;
+}
+
+.notice-pin.is-compact .notice-pin-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.notice-pin.is-compact .notice-pin-tag {
+  padding: 2px 10px;
+  font-size: 14px;
+}
+
+.notice-pin.is-compact .notice-pin-title {
+  font-size: 18px;
+}
+
+.notice-pin.is-compact .notice-pin-desc {
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.notice-pin.is-compact .notice-pin-cta {
+  flex-shrink: 0;
+  margin-top: 0;
+  padding: 9px 16px;
+  font-size: 15.5px;
+}
+
+@media (max-width: 720px) {
+  .notice-pin.is-compact {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin: 20px 0 0;
+    padding: 16px 16px 18px 22px;
+  }
+
+  .notice-pin.is-compact .notice-pin-tag {
+    padding: 3px 11px;
+    font-size: 15px;
+  }
+
+  .notice-pin.is-compact .notice-pin-title {
+    font-size: 19px;
+  }
+
+  .notice-pin.is-compact .notice-pin-desc {
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  .notice-pin.is-compact .notice-pin-cta {
+    align-self: flex-start;
+    padding: 11px 20px;
+    font-size: 16.5px;
+  }
+}
+
 /* ==========================================================================
-   휴가 안내 카드 — 이번 주 전체 휴가 (공지 목록 상단 · 고정 안내 카드 아래)
+   휴가 안내 카드 — 이번 주 전체 휴가 (1월 공지 카드 아래)
    ========================================================================== */
 .notice-vacation {
   position: relative;
@@ -3222,7 +3297,7 @@ body.notice-body .notice-vacation .notice-vacation-cta:focus-visible {
 
 /* ==========================================================================
    1월 공지 카드 — 2027년 1월 공개용 팜플렛 + 온라인 접수·상담 문의 버튼
-   (공지 목록 상단 · 고정 안내 카드 아래, 휴가 안내 카드 위)
+   (공지 목록 맨 위 · 휴가 안내 카드 위)
    ========================================================================== */
 .notice-month {
   position: relative;
